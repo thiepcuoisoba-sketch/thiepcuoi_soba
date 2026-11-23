@@ -471,6 +471,45 @@
         ]),
       ];
     }
+    if (o.style === 'vom') {
+      // Vòm hai cánh (23/11/2026): khung vòm lồng nhau, ảnh trái tim viền mờ, "Kính gửi" tên khách, nút mở;
+      // cả khung tách đôi trượt sang hai bên khi mở. Vẽ hai bản giống hệt nhau, mỗi nửa màn hình hiện một nửa.
+      var art = function (copy) {
+        return h('div', { class: 'cvo-vm-art', 'aria-hidden': copy ? 'true' : null }, [
+          h('span', { class: 'cvo-vm-ring r1' }),
+          h('span', { class: 'cvo-vm-ring r2' }),
+          h('span', { class: 'cvo-vm-ring r3' }),
+          h('img', { class: 'cvo-vm-leaf l', src: '/img/deco/hoa-net.svg', alt: '' }),
+          h('img', { class: 'cvo-vm-leaf r', src: '/img/deco/hoa-net.svg', alt: '' }),
+          h('div', { class: 'cvo-vm-card' }, [
+            h('div', { class: 'cvo-vm-pre', text: 'Kính gửi' }),
+            h('div', { class: 'cvo-to', text: to }),
+            photo ? h('div', { class: 'cvo-vm-pic' }, [h('img', { src: photo, alt: '' })]) : null,
+            h('div', { class: 'cvo-names cvo-names-stack' }, [h('span', { text: gName() }), h('i', { text: '&' }), h('span', { text: bName() })]),
+            h('span', { class: 'cvo-btn', text: 'Ấn mở thiệp' }),
+          ]),
+        ]);
+      };
+      return [h('div', { class: 'cvo-vm-half l' }, [art(false)]), h('div', { class: 'cvo-vm-half r' }, [art(true)])];
+    }
+    if (o.style === 'poster') {
+      // Ảnh lớn tràn màn hình kiểu bìa tạp chí (23/11/2026): Save the date, LỄ THÀNH HÔN, tên cô dâu chú rể;
+      // mở thì cả tấm ảnh kéo lên như vén màn
+      return [
+        h('div', { class: 'cvo-ps' }, [
+          photo ? h('img', { class: 'cvo-ps-img', src: photo, alt: '' }) : null,
+          h('span', { class: 'cvo-ps-shade' }),
+          h('div', { class: 'cvo-ps-top' }, [h('span', { text: 'Save the date' }), h('i'), h('span', { text: dateDots.replace(/ · /g, '.') })]),
+          h('div', { class: 'cvo-ps-title', text: 'Lễ Thành Hôn' }),
+          h('div', { class: 'cvo-ps-bot' }, [
+            h('div', { class: 'cvo-names cvo-names-stack' }, [h('span', { text: gName() }), h('i', { text: '&' }), h('span', { text: bName() })]),
+            h('div', { class: 'cvo-sub', text: 'Trân trọng kính mời' }),
+            h('div', { class: 'cvo-to', text: to }),
+            h('span', { class: 'cvo-btn', text: 'Mở thiệp' }),
+          ]),
+        ]),
+      ];
+    }
     var stack = function () {
       return h('div', { class: 'cvo-names cvo-names-stack' }, [h('span', { text: gName() }), h('i', { text: '&' }), h('span', { text: bName() })]);
     };
@@ -636,7 +675,7 @@
       if (doc.music && doc.music.autoplay) playMusic(); // trình duyệt cho phát vì đây là thao tác của khách
       root.classList.add('opening');
       if (o.style === 'curtain' && !reduced) butterflies();
-      var WAIT = { fingerprint: 1100, doors: 1100, curtain: 700, stars: 700, stamp: 900, letter: 1100, ribbon: 1000, news: 1000, oval: 800, savedate: 900, scroll: 1000, cinema: 900, lantern: 1100, pill: 800, orbit: 900 };
+      var WAIT = { fingerprint: 1100, doors: 1100, curtain: 700, stars: 700, stamp: 900, letter: 1100, ribbon: 1000, news: 1000, oval: 800, savedate: 900, scroll: 1000, cinema: 900, lantern: 1100, pill: 800, orbit: 900, vom: 1100, poster: 1000 };
       var wait = reduced ? 50 : WAIT[o.style] || 250;
       setTimeout(function () {
         root.classList.add('open');

@@ -87,6 +87,11 @@ Luồng chính: khách đăng ký → chọn mẫu → tự chỉnh thiệp (edi
 - Mục "Thiệp khách hàng" (trang chủ + /thiep-khach-hang) hiện được thiệp canvas: ảnh bìa + tên cặp đôi (`partials/show-thumb.ejs`).
 - Trang khách canvas: thẻ "Bài hát đã được phát cho bạn nghe" hiện một lần khi nhạc bắt đầu (`boot.songName`, lớp `.cv-song`).
 
+### 2.4g. Bộ mẫu ảnh lớn a52–a56 (23/11/2026, `src/services/canvas-starters-e.js`)
+- 5 mẫu Basic (50 ảnh, 20 trang), `featured: 5` → đứng đầu hàng phổ biến: Tình Ca Trắng Đen (a52, bìa `magazine` đúng kiểu ảnh chủ dự án gửi, mở `poster`, Canon In Love), Phố Đêm Hẹn Ước (a53, bìa `poster`, mở `vom`, Beautiful in White), Tim Đỏ Rực Rỡ (a54, bìa `block`, mở `poster`, Thành Thân), Vườn Đèn Lấp Lánh (a55, bìa `ribbon` kiểu ziulove, mở `vom`, Canon In Love), Nắng Vàng Lâu Đài (a56, bìa `palace`, mở `vom`, Beautiful in White).
+- Ảnh bìa theo đúng tệp chủ dự án chỉ định: a52 #16, a53 #11, a54 #1, a55 #22, a56 #11. Nhiều ảnh a52/a53 có chữ studio (VIVIENDA, AOUD, MELEVO, YVES ROSE), a54 có SIEN MARGE.
+- Kiểu mở mới: `vom` (vòm lồng nhau, ảnh trái tim viền mờ, nút Ấn mở thiệp, tách đôi sang hai bên – theo invio.click), `poster` (ảnh tràn màn hình Save the date / Lễ Thành Hôn, kéo lên – theo ziulove.com).
+
 ### 2.5. Nhạc nền
 - **Thư viện 18 bài** trong `public/music/` (~74MB; 5 bài thêm 18/11/2026: Bến Đỗ Hạnh Phúc, Love Like a Dream, Thế Giới Của Anh, Thành Thân, Canon In Love), khai báo `SONGS` trong `src/services/canvas.js`, lưu `music.url = '/music/<tệp>'`. Chủ dự án xác nhận **đã có giấy phép** (17/11/2026). Mỗi mẫu ảnh gắn 1 bài (`song:` trong `DEFS`, lặp lại giữa các mẫu). Editor có nhóm “Nhạc cưới” (chọn + nghe thử), mọi gói đều dùng được.
 - 7 giai điệu gốc phát bằng Web Audio (`public/js/soba-music.js`, `builtin:<key>`) vẫn giữ.

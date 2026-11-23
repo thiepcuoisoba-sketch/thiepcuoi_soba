@@ -1213,6 +1213,9 @@ DEFS.push(...SET_C.defs);
 // Bố cục "Thiệp 91" (thiệp HTML chủ dự án tự làm) – mẫu a51 + dựng thiệp cưới thật của chủ dự án (scripts/tao-thiep-91.js)
 const SET_D = require('./canvas-starters-d')({ T, I, S, G, sec, W });
 DEFS.push(...SET_D.defs);
+// Bộ mẫu thứ năm (a52–a56, 23/11/2026): mở đầu bằng ảnh lớn kiểu bìa tạp chí, kiểu mở vom / poster
+const SET_E = require('./canvas-starters-e')({ T, I, S, G, sec, W, ...DEFS_B.lib });
+DEFS.push(...SET_E.defs);
 
 function futureDate() {
   const d = new Date();

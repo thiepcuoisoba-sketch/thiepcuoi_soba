@@ -14,7 +14,7 @@ const canvas = require('../services/canvas');
 /** Mẫu thiết kế tự do có ảnh thật – đưa ra trang chủ */
 // Mẫu "featured" (mẫu mới nổi bật) đứng đầu hàng "Mẫu thiết kế phổ biến"
 // featured: 3 = bộ mẫu mới nhất, 2 = được chủ dự án chọn đẩy lên đầu, 1 = mẫu mới nổi bật
-// featured: 4 = bộ mẫu a47–a50 (19/11/2026)
+// featured: 4 = bộ mẫu a47–a50 (19/11/2026), 5 = bộ mẫu ảnh lớn a52–a56 (23/11/2026)
 const sortedStarters = canvas.STARTERS.filter((s) => s.thumb).sort((a, b) => Number(b.featured || 0) - Number(a.featured || 0));
 /** Mẫu tông đỏ – chủ dự án muốn xen kẽ lên đầu cho khách dễ chọn (19/11/2026) */
 const RED_KEYS = ['do-son-song-hy', 'hoa-hong-do', 'do-do-chu-vang', 'phong-bi-do-nhung', 'hy-su-vui-nhon', 'bao-cuoi'];

@@ -83,6 +83,9 @@ const OPENERS = [
   { key: 'lantern', name: 'Đèn lồng & mây vàng' },
   { key: 'pill', name: 'Khung viên thuốc (chữ Hỷ khi nền đậm)' },
   { key: 'orbit', name: 'Quỹ đạo ngân hà' },
+  // Thêm 23/11/2026
+  { key: 'vom', name: 'Vòm hai cánh – ảnh trái tim' },
+  { key: 'poster', name: 'Ảnh lớn bìa tạp chí – kéo lên' },
 ];
 const OPENER_KEYS = OPENERS.map((o) => o.key);
 // spin: xoay liên tục (đĩa nhạc) – chạy khi nhạc đang phát
@@ -288,6 +291,9 @@ function parseDoc(card) {
 function docFontsUrl(doc) {
   const names = new Set(['Be Vietnam Pro']);
   if (doc.opener && doc.opener.style !== 'none') names.add(doc.opener.font);
+  // Kiểu mở vom / poster dùng chữ tiêu đề Playfair / Cormorant
+  if (doc.opener && doc.opener.style === 'vom') names.add('Playfair Display');
+  if (doc.opener && doc.opener.style === 'poster') names.add('Cormorant Garamond');
   for (const s of doc.sections) for (const e of s.els) if (e.font) names.add(e.font);
   return fontsUrl([...names]);
 }
