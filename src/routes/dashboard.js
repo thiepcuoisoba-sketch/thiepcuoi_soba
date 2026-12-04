@@ -68,7 +68,7 @@ router.get('/thiep/tao', requireAuth, (req, res) => {
     layout: 'layouts/app',
     meta: { title: 'Chọn mẫu thiệp – SOBA' },
     templates: [], // mẫu vẽ dạng form đã gỡ khỏi kho (18/11/2026)
-    starters: canvas.STARTERS,
+    starters: canvas.orderedStarters(),
     planKey: effectivePlanKey(req.user),
     selected: req.query.mau || '',
   });
@@ -249,7 +249,7 @@ router.post('/thiep/:id/nhan-ban', requireAuth, loadCard, async (req, res) => {
   const src = req.card;
   const now = Date.now();
   const slug = await cards.uniqueSlug(src.title);
-  await db.run('INSERT INTO cards (user_id, slug, template, title, data, status, views, is_showcase, created_at, updated_at, kind) VALUES (?, ?, ?, ?, ?, ?, 0, 0, ?, ?, ?)', [
+  const ins = await db.run('INSERT INTO cards (user_id, slug, template, title, data, status, views, is_showcase, created_at, updated_at, kind) VALUES (?, ?, ?, ?, ?, ?, 0, 0, ?, ?, ?)', [
     req.user.id,
     slug,
     src.template,
@@ -260,7 +260,12 @@ router.post('/thiep/:id/nhan-ban', requireAuth, loadCard, async (req, res) => {
     now,
     src.kind || 'form',
   ]);
-  req.flash('success', 'Đã nhân bản thiệp.');
+  // Nút "Sao chép để sửa" (edit=1) → mở ngay bản sao trong trình chỉnh sửa
+  if (req.body && req.body.edit === '1' && ins.insertId) {
+    req.flash('success', 'Đã tạo bản sao – bạn đang chỉnh sửa bản sao, thiệp gốc giữ nguyên.');
+    return res.redirect('/thiep/' + ins.insertId + '/sua');
+  }
+  req.flash('success', 'Đã sao chép thiệp.');
   res.redirect('/tai-khoan');
 });
 

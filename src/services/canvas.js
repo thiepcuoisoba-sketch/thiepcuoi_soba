@@ -53,6 +53,12 @@ const SONGS = [
   { key: 'golden-hour', name: 'Golden Hour (violin cover)', file: 'golden-hour.mp3' },
   { key: 'in-love', name: 'In Love – Low G ft. JustaTee', file: 'in-love.mp3' },
   { key: 'one-day-at-a-time', name: 'One Day at a Time', file: 'one-day-at-a-time.mp3' },
+  // Thêm 04/12/2026 (chủ dự án xác nhận có bản quyền nhạc)
+  { key: 'one-day-wedding', name: 'One Day – Marry Me (bản cưới)', file: 'one-day-wedding.mp3' },
+  { key: 'your-name-wedding', name: 'Your Name × Suzume (mashup cưới)', file: 'your-name-wedding.mp3' },
+  { key: 'ordinary-wedding', name: 'Ordinary – Alex Warren (bản cưới)', file: 'ordinary-wedding.mp3' },
+  { key: 'call-of-silence', name: 'Call of Silence (dàn nhạc cưới)', file: 'call-of-silence.mp3' },
+  { key: 'sweet-dream', name: 'Sweet Dream (pop rock cover)', file: 'sweet-dream.mp3' },
 ].map((s) => ({ ...s, url: '/music/' + s.file }));
 const songUrl = (key) => (SONGS.find((s) => s.key === key) || {}).url || '';
 const musicUrl = (u) => {
@@ -86,6 +92,9 @@ const OPENERS = [
   // Thêm 23/11/2026
   { key: 'vom', name: 'Vòm hai cánh – ảnh trái tim' },
   { key: 'poster', name: 'Ảnh lớn bìa tạp chí – kéo lên' },
+  // Thêm 04/12/2026
+  { key: 'thiepmoi', name: 'Phong bì “Thiệp mời” – dấu sáp' },
+  { key: 'hyxua', name: 'Vòm đỏ Song Hỷ' },
 ];
 const OPENER_KEYS = OPENERS.map((o) => o.key);
 // spin: xoay liên tục (đĩa nhạc) – chạy khi nhạc đang phát
@@ -294,6 +303,8 @@ function docFontsUrl(doc) {
   // Kiểu mở vom / poster dùng chữ tiêu đề Playfair / Cormorant
   if (doc.opener && doc.opener.style === 'vom') names.add('Playfair Display');
   if (doc.opener && doc.opener.style === 'poster') names.add('Cormorant Garamond');
+  if (doc.opener && doc.opener.style === 'thiepmoi') names.add('Cormorant Garamond');
+  if (doc.opener && doc.opener.style === 'hyxua') names.add('Noto Serif');
   for (const s of doc.sections) for (const e of s.els) if (e.font) names.add(e.font);
   return fontsUrl([...names]);
 }
@@ -568,5 +579,26 @@ function pageLocals(card, { owner, guestName = '', preview = false, wishes = [],
   };
 }
 
+// ===== Thứ tự mẫu trong kho mẫu / trang chọn mẫu =====
+// featured: 6 = bộ a57–a60 (04/12/2026), 5 = bộ ảnh lớn a52–a56, 4 = a47–a51, 3 = bộ 18/11/2026,
+// 2 = chủ dự án chọn đẩy lên đầu (17/11/2026), 1 = mẫu mới nổi bật
+/** Mẫu tông đỏ xen kẽ lên đầu – 04/12/2026 chủ dự án đổi sang các mẫu đỏ mới thay cho mẫu đỏ cũ */
+const RED_KEYS = ['song-hy-do-tham', 'tim-do-ruc-ro', 'love-story-do-son', 'do-son-song-hy', 'do-do-chu-vang', 'hoa-hong-do'];
+function orderedStarters() {
+  const list = STARTERS.map((s, i) => ({ s, i }))
+    .sort((a, b) => Number(b.s.featured || 0) - Number(a.s.featured || 0) || a.i - b.i)
+    .map((x) => x.s);
+  const reds = RED_KEYS.map((k) => list.find((s) => s.key === k)).filter(Boolean);
+  const rest = list.filter((s) => !RED_KEYS.includes(s.key));
+  const out = [];
+  // 1 mẫu thường, 1 mẫu đỏ, rồi cứ 2 mẫu thường lại 1 mẫu đỏ
+  out.push(...rest.splice(0, 1));
+  while (reds.length) {
+    out.push(reds.shift());
+    out.push(...rest.splice(0, 2));
+  }
+  return out.concat(rest);
+}
+
 module.exports = {
-  coupleNames, stripWishes, pageLocals, W, FONTS, WIDGETS, LIMITS, BANKS, OPENERS, FALLS, SONGS, songUrl, STARTERS, starterOf, blankDoc, sanitizeDoc, parseDoc, viewDoc, docFontsUrl, safeJson };
+  RED_KEYS, orderedStarters, coupleNames, stripWishes, pageLocals, W, FONTS, WIDGETS, LIMITS, BANKS, OPENERS, FALLS, SONGS, songUrl, STARTERS, starterOf, blankDoc, sanitizeDoc, parseDoc, viewDoc, docFontsUrl, safeJson };

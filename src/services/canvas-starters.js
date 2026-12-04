@@ -1216,6 +1216,9 @@ DEFS.push(...SET_D.defs);
 // Bộ mẫu thứ năm (a52–a56, 23/11/2026): mở đầu bằng ảnh lớn kiểu bìa tạp chí, kiểu mở vom / poster
 const SET_E = require('./canvas-starters-e')({ T, I, S, G, sec, W, ...DEFS_B.lib });
 DEFS.push(...SET_E.defs);
+// Bộ mẫu thứ sáu (a57–a60, 04/12/2026): cửa nguyệt, khung phim, Save the Date, vòm đỏ Song Hỷ; kiểu mở thiepmoi / hyxua
+const SET_F = require('./canvas-starters-f')({ T, I, S, G, sec, W, ...DEFS_B.lib, E: SET_E.lib });
+DEFS.push(...SET_F.defs);
 
 function futureDate() {
   const d = new Date();

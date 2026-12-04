@@ -12,25 +12,10 @@ const { parseData } = require('../services/cards');
 const canvas = require('../services/canvas');
 
 /** Mẫu thiết kế tự do có ảnh thật – đưa ra trang chủ */
-// Mẫu "featured" (mẫu mới nổi bật) đứng đầu hàng "Mẫu thiết kế phổ biến"
-// featured: 3 = bộ mẫu mới nhất, 2 = được chủ dự án chọn đẩy lên đầu, 1 = mẫu mới nổi bật
-// featured: 4 = bộ mẫu a47–a50 (19/11/2026), 5 = bộ mẫu ảnh lớn a52–a56 (23/11/2026)
-const sortedStarters = canvas.STARTERS.filter((s) => s.thumb).sort((a, b) => Number(b.featured || 0) - Number(a.featured || 0));
-/** Mẫu tông đỏ – chủ dự án muốn xen kẽ lên đầu cho khách dễ chọn (19/11/2026) */
-const RED_KEYS = ['do-son-song-hy', 'hoa-hong-do', 'do-do-chu-vang', 'phong-bi-do-nhung', 'hy-su-vui-nhon', 'bao-cuoi'];
-function interleaveRed(list) {
-  const reds = RED_KEYS.map((k) => list.find((s) => s.key === k)).filter(Boolean);
-  const rest = list.filter((s) => !RED_KEYS.includes(s.key));
-  const out = [];
-  // 1 mẫu thường, 1 mẫu đỏ, rồi cứ 2 mẫu thường lại 1 mẫu đỏ
-  out.push(...rest.splice(0, 1));
-  while (reds.length) {
-    out.push(reds.shift());
-    out.push(...rest.splice(0, 2));
-  }
-  return out.concat(rest);
-}
-const photoStarters = interleaveRed(sortedStarters);
+// Thứ tự mẫu (mẫu mới nhất đứng đầu, mẫu đỏ xen kẽ) dùng chung với trang chọn mẫu – xem canvas.orderedStarters
+const { RED_KEYS } = canvas;
+const sortedStarters = canvas.orderedStarters().filter((s) => s.thumb);
+const photoStarters = sortedStarters;
 /** Danh mục của mẫu ảnh – suy ra từ nhãn (tags) */
 const TAG_CAT = {
   'lang-man': ['Lãng mạn', 'Pastel', 'Hoa', 'Phong bì', 'Khung vòm', 'Thiên nhiên', 'Ngoài trời', 'Hoàng hôn'],

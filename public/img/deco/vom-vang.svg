@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="520" viewBox="0 0 360 520">
+  <!-- Khung vòm chỉ vàng hai lớp + sao nhỏ (SOBA tự vẽ) – dùng cho mẫu Song Hỷ Đỏ Thắm -->
+  <g fill="none" stroke="#e7c47c" stroke-linecap="round">
+    <path d="M10 515V180C10 86 86 10 180 10s170 76 170 170v335" stroke-width="2"/>
+    <path d="M22 515V182C22 94 93 23 180 23s158 71 158 159v333" stroke-width="1" stroke-opacity=".7"/>
+    <path d="M150 12c10-8 20-10 30-10s20 2 30 10" stroke-width="1.2"/>
+  </g>
+  <g fill="#f3dca4">
+    <path d="M180 0l3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/>
+    <path d="M40 92l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+    <path d="M320 92l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/>
+    <circle cx="10" cy="515" r="3"/>
+    <circle cx="350" cy="515" r="3"/>
+  </g>
+</svg>

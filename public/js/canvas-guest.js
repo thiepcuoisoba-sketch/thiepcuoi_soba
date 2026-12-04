@@ -492,6 +492,46 @@
       };
       return [h('div', { class: 'cvo-vm-half l' }, [art(false)]), h('div', { class: 'cvo-vm-half r' }, [art(true)])];
     }
+    if (o.style === 'thiepmoi') {
+      // Phong bì "Thiệp mời" dọc (04/12/2026, tham khảo ziulove.com – vẽ lại bằng CSS của SOBA):
+      // nắp phong bì in chữ, dấu sáp chữ cái đầu tên hai bạn, hoa sen nét mảnh; mở thì nắp lật lên,
+      // tấm thiệp có ảnh tròn trượt ra rồi cả màn mờ dần
+      var ini = (gName().trim().charAt(0) || 'G').toUpperCase() + (bName().trim().charAt(0) || 'B').toUpperCase();
+      return [
+        h('div', { class: 'cvo-tm' }, [
+          h('div', { class: 'cvo-tm-pre', text: 'Một mùa chung đôi' }),
+          h('div', { class: 'cvo-tm-env' }, [
+            h('div', { class: 'cvo-tm-back' }),
+            h('div', { class: 'cvo-tm-card' }, [img('cvo-tm-pic'), h('div', { class: 'cvo-names', text: coupleName })]),
+            h('div', { class: 'cvo-tm-front' }, [
+              h('img', { class: 'cvo-tm-lotus', src: '/img/deco/sen-net.svg', alt: '' }),
+              h('div', { class: 'cvo-tm-to' }, [h('span', { text: 'Trân trọng kính mời' }), h('b', { text: to })]),
+            ]),
+            h('div', { class: 'cvo-tm-flap' }, [h('span', { text: 'Thiệp mời' })]),
+            h('div', { class: 'cvo-tm-seal', text: ini }),
+          ]),
+          h('div', { class: 'cvo-tm-names' }, [h('span', { text: coupleName }), h('small', { text: dateDots.replace(/ · /g, '.') })]),
+          h('div', { class: 'cvo-hint', text: 'Chạm để mở thiệp' }),
+        ]),
+      ];
+    }
+    if (o.style === 'hyxua') {
+      // Vòm đỏ Song Hỷ (04/12/2026, tham khảo ziulove.com "Hỷ Xưa" – vẽ lại): nền đỏ thắm, vòm chỉ vàng hai lớp ôm ảnh,
+      // tên viết tay, dấu 囍 làm nút mở; mở thì vòm phóng to và mờ đi, hai dải đỏ kéo sang hai bên
+      return [
+        h('div', { class: 'cvo-hx-side l' }),
+        h('div', { class: 'cvo-hx-side r' }),
+        h('div', { class: 'cvo-hx' }, [
+          h('div', { class: 'cvo-hx-pre', text: 'Lễ thành hôn' }),
+          h('div', { class: 'cvo-hx-arch' }, [img('cvo-hx-pic')]),
+          h('div', { class: 'cvo-names', text: coupleName }),
+          h('div', { class: 'cvo-date', text: dateDots.replace(/ · /g, '.') }),
+          h('div', { class: 'cvo-hx-to' }, [h('span', { text: 'Kính mời' }), h('b', { text: to })]),
+          h('span', { class: 'cvo-hx-seal', text: '囍' }),
+          h('div', { class: 'cvo-hint', text: 'Chạm chữ Hỷ để mở thiệp' }),
+        ]),
+      ];
+    }
     if (o.style === 'poster') {
       // Ảnh lớn tràn màn hình kiểu bìa tạp chí (23/11/2026): Save the date, LỄ THÀNH HÔN, tên cô dâu chú rể;
       // mở thì cả tấm ảnh kéo lên như vén màn
@@ -675,7 +715,7 @@
       if (doc.music && doc.music.autoplay) playMusic(); // trình duyệt cho phát vì đây là thao tác của khách
       root.classList.add('opening');
       if (o.style === 'curtain' && !reduced) butterflies();
-      var WAIT = { fingerprint: 1100, doors: 1100, curtain: 700, stars: 700, stamp: 900, letter: 1100, ribbon: 1000, news: 1000, oval: 800, savedate: 900, scroll: 1000, cinema: 900, lantern: 1100, pill: 800, orbit: 900, vom: 1100, poster: 1000 };
+      var WAIT = { fingerprint: 1100, doors: 1100, curtain: 700, stars: 700, stamp: 900, letter: 1100, ribbon: 1000, news: 1000, oval: 800, savedate: 900, scroll: 1000, cinema: 900, lantern: 1100, pill: 800, orbit: 900, vom: 1100, poster: 1000, thiepmoi: 1500, hyxua: 1000 };
       var wait = reduced ? 50 : WAIT[o.style] || 250;
       setTimeout(function () {
         root.classList.add('open');

@@ -321,5 +321,5 @@ module.exports = function make(kit) {
     },
   ];
 
-  return { defs };
+  return { defs, lib: { story, family, tiles, events, vinyl, breakQ, mosaic, COVERS } };
 };

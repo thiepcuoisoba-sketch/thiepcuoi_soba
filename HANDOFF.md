@@ -92,8 +92,18 @@ Luồng chính: khách đăng ký → chọn mẫu → tự chỉnh thiệp (edi
 - Ảnh bìa theo đúng tệp chủ dự án chỉ định: a52 #16, a53 #11, a54 #1, a55 #22, a56 #11. Nhiều ảnh a52/a53 có chữ studio (VIVIENDA, AOUD, MELEVO, YVES ROSE), a54 có SIEN MARGE.
 - Kiểu mở mới: `vom` (vòm lồng nhau, ảnh trái tim viền mờ, nút Ấn mở thiệp, tách đôi sang hai bên – theo invio.click), `poster` (ảnh tràn màn hình Save the date / Lễ Thành Hôn, kéo lên – theo ziulove.com).
 
+### 2.4h. Bộ mẫu a57–a60 & quản lý thiệp (04/12/2026, `src/services/canvas-starters-f.js`)
+- 4 mẫu Basic (50 ảnh, 20 trang), `featured: 6` → đứng đầu kho mẫu, trang chủ và trang chọn mẫu `/thiep/tao`: **Song Hỷ Đỏ Thắm** (a60, bìa `vomdo` – vòm chỉ vàng ôm ảnh in viền trắng giữ trọn ảnh ghép, mở `hyxua`, nhạc Sweet Dream), **Cửa Nguyệt Hoa Sen** (a57, bìa `nguyet` – ảnh tròn, hoa sen, lục bát, mở `thiepmoi`, One Day – Marry Me), **Thước Phim Hẹn Ước** (a58, bìa `phim` – khung phim nền tối + ngày ba cột, mở `poster`, Call of Silence), **Khu Vườn Hẹn Ngày** (a59, bìa `hengay` – SAVE THE DATE trên ảnh, mở `vom`, Ordinary).
+- Ảnh bìa đúng tệp chủ dự án chỉ định: a57 #1, a58 #18, a59 #9, a60 #4. Ảnh bỏ không dùng: a57 #9–14, 21, 25 (chữ Trung in trên ảnh); a59 #1–3 (logo người đăng lại), 16, 18, 23 (ROI HOUSE); a60 #12–20 (PRINCE VISION), 22–24 (chữ in ảnh). a57 #1/#2/#4/#5 có chữ nhỏ SOUVENIR PHOTO.
+- Trang mới: `about` (chú rể / cô dâu khung vòm so le), `filmDay` (ảnh trong khung phim + giờ tiệc + ngày ba cột + nhà hàng); dùng lại trang của bộ e qua `SET_E.lib`. Hoạ tiết mới `/img/deco/sen-net.svg`, `/img/deco/vom-vang.svg`.
+- Kiểu mở mới (tham khảo ziulove.com Sen Ngọc / Hỷ Xưa – vẽ lại): `thiepmoi` (phong bì dọc chữ "Thiệp mời", dấu sáp chữ cái đầu tên, hoa sen; mở nắp, thiệp ảnh tròn trượt lên), `hyxua` (nền đỏ, vòm chỉ vàng ôm ảnh, nút 囍; vòm phóng to, hai dải đỏ tách đôi).
+- **Thứ tự mẫu dùng chung**: `canvas.orderedStarters()` (featured giảm dần, mẫu đỏ xen kẽ theo `canvas.RED_KEYS`) cho kho mẫu, trang chủ và `/thiep/tao`. `RED_KEYS` đổi sang mẫu đỏ mới: Song Hỷ Đỏ Thắm, Tim Đỏ Rực Rỡ, Love Story Đỏ Son, Đỏ Son Song Hỷ, Đỏ Đô Chữ Vàng, Hoa Hồng Đỏ (bỏ Phong Bì Đỏ Nhung, Hỷ Sự Vui Nhộn, Báo Cưới khỏi nhóm ưu tiên).
+- **Thiệp của tôi** (`/tai-khoan`): mỗi thẻ có hàng nút hiện sẵn **Copy thiệp để sửa** (nhân bản → mở ngay trình chỉnh sửa bản sao, `POST /thiep/:id/nhan-ban` với `edit=1`) và **Xoá thiệp** (hỏi xác nhận). Menu ⋯ vẫn có "Sao chép (giữ ở danh sách)".
+- Sửa lỗi hiển thị: khung ngoài phần tử chữ từng cao bằng cả trang (`.cv-text { min-height: 100% }`) nên dòng chữ cuối trang (vd. tên khách ở bìa) không chạy hiệu ứng xuất hiện → `.cv-el.cv-text { min-height: 0 }`.
+
 ### 2.5. Nhạc nền
 - **Thư viện 18 bài** trong `public/music/` (~74MB; 5 bài thêm 18/11/2026: Bến Đỗ Hạnh Phúc, Love Like a Dream, Thế Giới Của Anh, Thành Thân, Canon In Love), khai báo `SONGS` trong `src/services/canvas.js`, lưu `music.url = '/music/<tệp>'`. Chủ dự án xác nhận **đã có giấy phép** (17/11/2026). Mỗi mẫu ảnh gắn 1 bài (`song:` trong `DEFS`, lặp lại giữa các mẫu). Editor có nhóm “Nhạc cưới” (chọn + nghe thử), mọi gói đều dùng được.
+- **04/12/2026** thêm 5 bài (chủ dự án xác nhận có bản quyền): One Day – Marry Me (`one-day-wedding`), Your Name × Suzume (`your-name-wedding`, chưa gắn mẫu nào), Ordinary (`ordinary-wedding`), Call of Silence (`call-of-silence`), Sweet Dream (`sweet-dream`) → 26 bài.
 - 7 giai điệu gốc phát bằng Web Audio (`public/js/soba-music.js`, `builtin:<key>`) vẫn giữ.
 - Nhạc tự tải lên: gói Basic+.
 

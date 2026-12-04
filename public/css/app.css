@@ -542,6 +542,10 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .my-card-stats span { display: inline-flex; align-items: center; gap: 5px; }
 .my-card-stats .ic { width: 16px; height: 16px; }
 .my-card-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: auto; }
+.my-card-actions-2 { margin-top: 8px; padding-top: 10px; border-top: 1px dashed var(--line); justify-content: space-between; }
+.my-card-actions-2 form { margin: 0; }
+.btn-danger-text { color: #c0392b; }
+.btn-danger-text:hover { background: #fdecea; color: #a93226; }
 .new-card { display: grid; place-items: center; text-align: center; gap: 10px; min-height: 320px; border: 2px dashed var(--pink-200); border-radius: var(--r-lg); color: var(--primary); text-decoration: none; background: var(--pink-25); font-weight: 600; transition: background .2s, border-color .2s; }
 .new-card:hover { background: var(--pink-50); border-color: var(--pink-300); }
 .new-card .ic { width: 40px; height: 40px; }

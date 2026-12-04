@@ -66,10 +66,13 @@
           <div class="dropdown-menu">
             <% if (c.status === 'published') { %><a href="/t/<%= c.slug %>" target="_blank" rel="noopener"><svg class="ic"><use href="#i-eye"/></svg>Mở thiệp</a><% } %>
             <a href="/thiep/<%= c.id %>/phan-hoi.csv"><svg class="ic"><use href="#i-download"/></svg>Tải phản hồi (CSV)</a>
-            <form method="post" action="/thiep/<%= c.id %>/nhan-ban"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button type="submit"><svg class="ic"><use href="#i-copy"/></svg>Nhân bản</button></form>
-            <form method="post" action="/thiep/<%= c.id %>/xoa" data-confirm="Xoá vĩnh viễn thiệp “<%= c.title %>” cùng toàn bộ phản hồi, lời chúc và ảnh? Không thể hoàn tác."><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button type="submit" class="danger"><svg class="ic"><use href="#i-trash"/></svg>Xoá thiệp</button></form>
+            <form method="post" action="/thiep/<%= c.id %>/nhan-ban"><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button type="submit"><svg class="ic"><use href="#i-copy"/></svg>Sao chép (giữ ở danh sách)</button></form>
           </div>
         </div>
+      </div>
+      <div class="my-card-actions my-card-actions-2">
+        <form method="post" action="/thiep/<%= c.id %>/nhan-ban" data-confirm="Tạo một bản sao của thiệp “<%= c.title %>” (giữ nguyên ảnh, chữ, nhạc) rồi mở bản sao để chỉnh sửa? Thiệp gốc không thay đổi."><input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="edit" value="1"><button type="submit" class="btn btn-soft btn-sm" title="Tạo bản sao của thiệp này rồi chỉnh thành thiệp mới"><svg class="ic"><use href="#i-copy"/></svg>Copy thiệp để sửa</button></form>
+        <form method="post" action="/thiep/<%= c.id %>/xoa" data-confirm="Xoá vĩnh viễn thiệp “<%= c.title %>” cùng toàn bộ phản hồi, lời chúc và ảnh? Không thể hoàn tác."><input type="hidden" name="_csrf" value="<%= csrfToken %>"><button type="submit" class="btn btn-ghost btn-sm btn-danger-text"><svg class="ic"><use href="#i-trash"/></svg>Xoá thiệp</button></form>
       </div>
     </div>
   </article>
