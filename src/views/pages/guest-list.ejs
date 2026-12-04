@@ -1,0 +1,52 @@
+<section class="page-hero">
+  <div class="container">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Trang chủ</a><span>/</span><span>Danh sách khách mời</span></nav>
+    <h1 class="h1" style="font-size:clamp(34px,5vw,56px)">File mẫu <span class="accent-italic">danh sách khách mời</span></h1>
+    <p class="lead">Bảng tính lên danh sách khách, theo dõi ai đã nhận thiệp, ai chắc chắn đi – tự tính số người và số mâm cỗ cần đặt. Dùng được trên Excel và Google Sheets.</p>
+  </div>
+</section>
+<section class="section" style="padding-top:24px">
+  <div class="container container-sm">
+    <div class="gl-card">
+      <div class="gl-file">
+        <span class="gl-ic" aria-hidden="true">XLSX</span>
+        <div>
+          <h2 class="gl-title">Danh sách mời cưới – SOBA</h2>
+          <p class="gl-sub">3 trang: Danh sách khách · Tổng hợp khách &amp; cỗ bàn · Danh mục (nhóm bạn, xác nhận, hình thức mời)</p>
+        </div>
+      </div>
+      <% if (!user) { %>
+        <p class="gl-note">Dành cho thành viên gói <b>Basic</b> trở lên. Đăng nhập để tải file.</p>
+        <a class="btn btn-primary btn-lg" href="/dang-nhap">Đăng nhập để tải</a>
+      <% } else if (!canDownload) { %>
+        <p class="gl-note">Tài khoản của bạn đang dùng gói <b><%= planName %></b>. File mẫu dành cho gói <b>Basic</b> trở lên.</p>
+        <a class="btn btn-primary btn-lg" href="/nang-cap?goi=basic">Nâng cấp gói Basic</a>
+      <% } else { %>
+        <a class="btn btn-primary btn-lg" href="/danh-sach-khach-moi/tai-ve" download><svg class="ic"><use href="#i-download"/></svg>Tải file Excel (.xlsx)</a>
+        <p class="gl-note" style="margin-top:12px">Gói <b><%= planName %></b> của bạn được tải miễn phí, không giới hạn.</p>
+      <% } %>
+    </div>
+
+    <div class="prose" style="margin-top:36px">
+      <h2>File có gì?</h2>
+      <ul>
+        <li><b>Danh sách khách</b>: tên khách, nhóm bạn, khách của cô dâu hay chú rể, số người đi cùng, số điện thoại, hình thức mời, xác nhận, đã gửi thiệp chưa, ghi chú. Cột STT tự đánh số, các cột có sẵn danh sách để chọn.</li>
+        <li><b>Tổng hợp</b>: số lượt mời và số người theo từng nhóm, số người dự kiến đến, số mâm cần đặt (có dự phòng) và chi phí ước tính.</li>
+        <li><b>Danh mục</b>: sửa hoặc thêm tên nhóm bạn – danh sách chọn và bảng tổng hợp tự cập nhật.</li>
+      </ul>
+      <h2>Cách dùng</h2>
+      <ol>
+        <li>Tải file về. Dòng 5 là dòng ví dụ – sửa hoặc xoá đi rồi nhập khách thật từ dòng 5 trở xuống.</li>
+        <li>Chỉ nhập vào các ô nền vàng nhạt; các ô còn lại tự tính.</li>
+        <li>Ở trang <b>Tổng hợp</b>, sửa số người/mâm, tỉ lệ dự phòng và đơn giá mâm theo nơi đặt tiệc.</li>
+      </ol>
+      <h2>Mở bằng Google Sheets</h2>
+      <ol>
+        <li>Vào <a href="https://sheets.google.com" target="_blank" rel="noopener">sheets.google.com</a> → tạo bảng tính trống.</li>
+        <li>Chọn <b>Tệp → Nhập → Tải lên</b> và chọn file vừa tải → <b>Thay thế bảng tính</b>.</li>
+        <li>Bấm <b>Chia sẻ</b> để cả hai bên gia đình cùng điền danh sách.</li>
+      </ol>
+      <p>Mẹo: sau khi có danh sách, vào mục <b>Khách mời</b> của thiệp để tạo link có tên riêng từng khách và gửi qua Zalo, Messenger.</p>
+    </div>
+  </div>
+</section>

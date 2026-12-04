@@ -139,6 +139,10 @@ router.get('/thiep/:id/thiet-ke', requireAuth, loadCard, async (req, res) => {
       falls: canvas.FALLS,
       songs: canvas.SONGS.map((s) => ({ key: s.key, name: s.name, url: s.url })),
       starters: canvas.STARTERS.map((s) => ({ key: s.key, name: s.name })),
+      // Quản trị viên được sửa trực tiếp chữ có biến {chu_re}… (khách thường thì khoá – xem designer.js)
+      admin: req.user.role === 'admin',
+      // Tên mẫu mặc định – nhắc khách đổi trước khi xuất bản
+      sampleNames: ['Minh Anh', 'Thu Hà', 'Chú rể', 'Cô dâu'],
     }),
   });
 });

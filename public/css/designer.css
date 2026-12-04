@@ -200,3 +200,13 @@ body.dz { margin: 0; font: 14px/1.45 'Be Vietnam Pro', system-ui, sans-serif; co
 
 /* Dòng 2 cột: ô màu + tên (Dresscode) */
 .dz-row2 { display: grid; grid-template-columns: auto 1fr; gap: 8px; align-items: center; margin-bottom: 6px; }
+
+/* Chữ tự động bị khoá & hộp xác nhận xuất bản (04/12/2026) */
+.dz-locked { display: grid; gap: 4px; padding: 12px 14px; border-radius: 12px; background: #fff6f8; border: 1px dashed #e7a3b6; font-size: 13px; line-height: 1.5; color: #5b4a4f; margin-bottom: 10px; }
+.dz-locked b { color: #c43d67; font-size: 13.5px; }
+.dz-hint-strong { color: #c43d67 !important; font-weight: 600; }
+.dz-cf { display: grid; gap: 6px; margin: 12px 0; padding: 12px 14px; border-radius: 12px; background: #fbf7f5; border: 1px solid #eee3df; }
+.dz-cf-row { display: flex; justify-content: space-between; gap: 12px; font-size: 14px; }
+.dz-cf-row span { color: #7a6b70; flex-shrink: 0; white-space: nowrap; }
+.dz-cf-row b { min-width: 0; text-align: right; overflow-wrap: anywhere; }
+.dz-cf-warn { margin: 0 0 12px; padding: 10px 12px; border-radius: 10px; background: #fff4e5; color: #8a5300; font-size: 13px; }

@@ -10,6 +10,9 @@ const util = require('../services/util');
 const { clean, vnd, removeDiacritics } = util;
 const { parseData } = require('../services/cards');
 const canvas = require('../services/canvas');
+const path = require('path');
+const { requireAuth } = require('../middleware');
+const { planOf, effectivePlanKey } = require('../services/plans');
 
 /** Mẫu thiết kế tự do có ảnh thật – đưa ra trang chủ */
 // Thứ tự mẫu (mẫu mới nhất đứng đầu, mẫu đỏ xen kẽ) dùng chung với trang chọn mẫu – xem canvas.orderedStarters
@@ -223,6 +226,24 @@ router.get('/huong-dan', (req, res) => {
   res.render('pages/guide', { meta: { title: 'Hướng dẫn tạo thiệp cưới online – SOBA', description: 'Hướng dẫn từng bước tạo và gửi thiệp cưới online trên SOBA.' }, STEPS });
 });
 
+// ===== File mẫu danh sách khách mời (04/12/2026) – tải về cho gói Basic trở lên =====
+const GUEST_XLSX = path.join(__dirname, '..', '..', 'tai-lieu', 'danh-sach-moi-cuoi-soba.xlsx');
+const canGuestList = (user) => Boolean(user) && (user.role === 'admin' || effectivePlanKey(user) !== 'free');
+router.get('/danh-sach-khach-moi', (req, res) => {
+  res.render('pages/guest-list', {
+    meta: { title: 'File mẫu danh sách khách mời cưới (Excel, Google Sheets) – SOBA', description: 'Bảng tính lên danh sách khách mời, theo dõi xác nhận tham dự và tự tính số mâm cỗ – dành cho thành viên SOBA gói Basic trở lên.' },
+    canDownload: canGuestList(req.user),
+    planName: req.user ? planOf(req.user).name : '',
+  });
+});
+router.get('/danh-sach-khach-moi/tai-ve', requireAuth, (req, res) => {
+  if (!canGuestList(req.user)) {
+    req.flash('error', 'File mẫu danh sách khách mời dành cho gói Basic trở lên.');
+    return res.redirect('/nang-cap?goi=basic');
+  }
+  res.download(GUEST_XLSX, 'danh-sach-moi-cuoi-soba.xlsx');
+});
+
 router.get('/cam-nang', (req, res) => {
   res.render('pages/blog', { meta: { title: 'Cẩm nang cưới hỏi – SOBA', description: 'Kinh nghiệm chuẩn bị đám cưới, gửi thiệp và quản lý khách mời.' }, articles: ARTICLES });
 });
@@ -265,7 +286,7 @@ router.get('/robots.txt', (req, res) => {
 });
 
 router.get('/sitemap.xml', (req, res) => {
-  const urls = ['/', '/gioi-thieu', '/mau-thiep', '/bang-gia', '/tinh-nang', '/thiep-khach-hang', '/huong-dan', '/cam-nang', '/cau-hoi-thuong-gap', '/lien-he']
+  const urls = ['/', '/gioi-thieu', '/mau-thiep', '/bang-gia', '/tinh-nang', '/thiep-khach-hang', '/huong-dan', '/cam-nang', '/danh-sach-khach-moi', '/cau-hoi-thuong-gap', '/lien-he']
     .concat(ARTICLES.map((a) => `/cam-nang/${a.slug}`));
   res
     .type('application/xml')

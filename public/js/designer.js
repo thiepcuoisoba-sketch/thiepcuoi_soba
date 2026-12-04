@@ -65,6 +65,28 @@
   function ctx() {
     return { doc: doc, mode: 'edit', banks: boot.banks, wishes: [] };
   }
+  // ===== Chữ tự động (04/12/2026) =====
+  // Dòng chữ có biến {chu_re}, {co_dau}, {ten_khach}… lấy dữ liệu từ mục Thông tin → khách không sửa trực tiếp,
+  // tránh gõ đè tên cô dâu chú rể vào đây (tên thật quyết định link thiệp khi xuất bản). Quản trị viên vẫn sửa được.
+  var TOKEN_NAMES = { ten_khach: 'Tên khách mời', chu_re: 'Tên chú rể', co_dau: 'Tên cô dâu', ngay: 'Ngày cưới', gio: 'Giờ', thu: 'Thứ', ngay_so: 'Ngày', thang: 'Tháng', nam: 'Năm', am_lich: 'Ngày âm lịch' };
+  function autoTokens(el) {
+    if (!el || el.type !== 'text' || !el.text) return [];
+    var out = [];
+    (el.text.match(/\{([a-z_]+)\}/g) || []).forEach(function (t) {
+      var k = t.slice(1, -1);
+      if (TOKEN_NAMES[k] && out.indexOf(k) < 0) out.push(k);
+    });
+    return out;
+  }
+  function isLockedText(el) {
+    return !boot.admin && autoTokens(el).length > 0;
+  }
+  function lockedNotice(el) {
+    var toks = autoTokens(el);
+    var names = toks.indexOf('chu_re') >= 0 || toks.indexOf('co_dau') >= 0;
+    toast(names ? 'Dòng chữ này tự lấy tên cô dâu, chú rể – hãy sửa tên ở mục Thông tin.' : 'Dòng chữ này được điền tự động – sửa ở mục Thông tin.', 3600);
+    openTool('info', true);
+  }
   function toast(msg, ms) {
     var t = h('div', { class: 'dz-toast', role: 'status' });
     t.textContent = msg;
@@ -302,7 +324,7 @@
     };
     if (S.crop) b('crop-done', '✓', 'Xong cắt ảnh');
     else {
-      if (el.type === 'text') b('edit', '✎', 'Sửa chữ');
+      if (el.type === 'text') b('edit', isLockedText(el) ? '🔒' : '✎', isLockedText(el) ? 'Chữ tự động – sửa ở mục Thông tin' : 'Sửa chữ');
       if (el.type === 'image') b('replace', '🖼', 'Thay ảnh');
       b('props', '⚙', 'Tuỳ chỉnh');
       b('dup', '⧉', 'Nhân bản (Ctrl+D)');
@@ -412,6 +434,7 @@
     var f = find(id);
     if (!f || f.el.type !== 'text') return;
     if (S.sel !== id) select(id, f.sec.id);
+    if (isLockedText(f.el)) return lockedNotice(f.el);
     var node = nodeOf(id);
     var inner = node.firstChild;
     S.editing = id;
@@ -1376,7 +1399,7 @@
         renderAll();
       };
       body.appendChild(group('Cô dâu & chú rể', [
-        h('p', { class: 'dz-hint', text: 'Dùng cho tiêu đề khi chia sẻ link và các chữ tự động {chu_re}, {co_dau}.' }),
+        h('p', { class: 'dz-hint dz-hint-strong', text: 'Chỉ nhập tên ở đây – tên tự đồng bộ vào mọi chỗ trong thiệp và dùng để tạo link thiệp khi xuất bản.' }),
         field('Tên chú rể', textInput(doc.groom, 'name', { max: 60 }, all)),
         field('Tên cô dâu', textInput(doc.bride, 'name', { max: 60 }, all)),
       ]));
@@ -1587,7 +1610,32 @@
     ui.propsTitle.textContent = el.type === 'widget' ? wnames[el.widget] : names[el.type];
 
     if (el.type === 'text') {
-      body.appendChild(group('Nội dung', [field('Chữ (có thể dùng {ten_khach}, {chu_re}…)', textInput(el, 'text', { multi: true, max: 2000 }, re))]));
+      if (isLockedText(el)) {
+        var toks = autoTokens(el);
+        var goInfo = h('button', { type: 'button', class: 'dz-btn dz-btn-primary dz-btn-block', text: toks.indexOf('chu_re') >= 0 || toks.indexOf('co_dau') >= 0 ? 'Sửa tên cô dâu, chú rể…' : 'Mở mục Thông tin…' });
+        goInfo.addEventListener('click', function () {
+          openTool('info', true);
+        });
+        body.appendChild(
+          group('Nội dung', [
+            h('div', { class: 'dz-locked' }, [
+              h('b', { text: '🔒 Chữ tự động' }),
+              h('span', {
+                text:
+                  'Dòng chữ này tự điền: ' +
+                  toks
+                    .map(function (k) {
+                      return TOKEN_NAMES[k];
+                    })
+                    .join(', ') +
+                  '. Bạn chỉ cần nhập ở mục Thông tin, mọi chỗ trong thiệp sẽ tự đồng bộ.',
+              }),
+            ]),
+            goInfo,
+            h('p', { class: 'dz-hint', text: 'Vẫn đổi được phông chữ, cỡ chữ, màu và vị trí ở bên dưới.' }),
+          ])
+        );
+      } else body.appendChild(group('Nội dung', [field(boot.admin ? 'Chữ (quản trị viên – có thể dùng {ten_khach}, {chu_re}…)' : 'Chữ', textInput(el, 'text', { multi: true, max: 2000 }, re))]));
       var fonts = boot.fonts.map(function (n) {
         return [n, n, 'font-family:' + CV.font(n)];
       });
@@ -1873,7 +1921,67 @@
       });
     });
   }
+  /** Lần xuất bản đầu: hiện lại tên, ngày cưới và link sẽ tạo để chủ thiệp kiểm tra (04/12/2026) */
+  function slugPreview(t) {
+    return String(t || '')
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/đ/gi, 'd')
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '')
+      .slice(0, 40);
+  }
+  function confirmPublish() {
+    return new Promise(function (resolve) {
+      var g = (doc.groom.name || '').trim();
+      var b = (doc.bride.name || '').trim();
+      var sample = (boot.sampleNames || []).indexOf(g) >= 0 || (boot.sampleNames || []).indexOf(b) >= 0;
+      var dt = doc.date ? doc.date.split('-').reverse().join('/') : 'chưa đặt';
+      var row = function (k, v) {
+        return h('div', { class: 'dz-cf-row' }, [h('span', { text: k }), h('b', { text: v || '(chưa nhập)' })]);
+      };
+      var ok = h('button', { type: 'button', class: 'dz-btn dz-btn-primary dz-btn-sm', text: 'Đúng rồi, xuất bản' });
+      var edit = h('button', { type: 'button', class: 'dz-btn dz-btn-soft dz-btn-sm', text: 'Sửa thông tin' });
+      var cancel = h('button', { type: 'button', class: 'dz-btn dz-btn-ghost dz-btn-sm', text: 'Huỷ' });
+      var m = h('div', { class: 'dz-modal', role: 'dialog', 'aria-modal': 'true' }, [
+        h('div', null, [
+          h('h3', { text: 'Kiểm tra lần cuối trước khi xuất bản' }),
+          h('p', { class: 'dz-hint', text: 'Link thiệp được tạo theo tên cô dâu chú rể và sẽ không đổi sau khi gửi cho khách. Hãy chắc chắn tên đã đúng.' }),
+          h('div', { class: 'dz-cf' }, [row('Chú rể', g), row('Cô dâu', b), row('Ngày cưới', dt + (doc.time ? ' · ' + doc.time : '')), row('Link thiệp', location.host + '/t/' + (slugPreview(g + ' ' + b) || 'thiep-cuoi') + '-xxxx')]),
+          sample || !g || !b ? h('p', { class: 'dz-cf-warn', text: '⚠ Tên đang là tên mẫu hoặc còn trống. Bấm “Sửa thông tin” để nhập tên thật của hai bạn.' }) : null,
+          h('div', { class: 'dz-row', style: 'justify-content:flex-end;gap:8px;flex-wrap:wrap' }, [cancel, edit, ok]),
+        ]),
+      ]);
+      document.body.appendChild(m);
+      var done = function (v) {
+        m.remove();
+        resolve(v);
+      };
+      ok.addEventListener('click', function () {
+        done(true);
+      });
+      cancel.addEventListener('click', function () {
+        done(false);
+      });
+      edit.addEventListener('click', function () {
+        done(false);
+        openTool('info', true);
+      });
+      m.addEventListener('click', function (e) {
+        if (e.target === m) done(false);
+      });
+    });
+  }
   function publishDialog() {
+    if (S.status !== 'published' && !S.confirmed) {
+      return confirmPublish().then(function (yes) {
+        if (!yes) return;
+        S.confirmed = true;
+        publishDialog();
+        S.confirmed = false;
+      });
+    }
     var run = S.status === 'published' ? Promise.resolve() : publish(true);
     run
       .then(function () {
