@@ -1,0 +1,65 @@
+<link rel="stylesheet" href="/css/vendors.css?v=<%= assetVersion %>">
+<div class="page-title">
+  <div><h1>Nhà cung cấp</h1><p>Duyệt đăng ký, thêm mới, nhập hàng loạt từ CSV. Chỉ đăng thông tin và ảnh có quyền sử dụng.</p></div>
+  <a class="btn btn-primary" href="/nha-cung-cap/dang-ky">＋ Thêm nhà cung cấp</a>
+</div>
+
+<div class="card" style="padding:16px;margin-bottom:16px">
+  <form method="get" action="/quan-tri/nha-cung-cap" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+    <a class="btn btn-sm <%= !st ? 'btn-primary' : 'btn-outline' %>" href="/quan-tri/nha-cung-cap">Tất cả</a>
+    <% Object.keys(STATUS_LABEL).forEach(function (k) { %><a class="btn btn-sm <%= st === k ? 'btn-primary' : 'btn-outline' %>" href="/quan-tri/nha-cung-cap?st=<%= k %>"><%= STATUS_LABEL[k] %> (<%= counts[k] || 0 %>)</a><% }) %>
+    <input class="input" name="q" value="<%= q %>" placeholder="Tên hoặc số điện thoại" style="flex:1;min-width:180px">
+  </form>
+</div>
+
+<% if (typeof result !== "undefined" && result) { %>
+  <div class="card" style="padding:16px;margin-bottom:16px">
+    <b>Kết quả nhập CSV:</b> thêm <%= result.added %>, trùng bỏ qua <%= result.dup %>, lỗi <%= result.errors.length %>.
+    <% if (result.errors.length) { %><ul class="small"><% result.errors.slice(0, 30).forEach(function (e) { %><li><%= e %></li><% }) %></ul><% } %>
+  </div>
+<% } %>
+
+<% if (!vendors.length) { %>
+  <div class="card empty"><p>Chưa có nhà cung cấp nào.</p></div>
+<% } else { %>
+<div class="table-wrap card">
+  <table class="table">
+    <thead><tr><th>Nhà cung cấp</th><th>Danh mục · khu vực</th><th>Liên hệ</th><th>Trạng thái</th><th></th></tr></thead>
+    <tbody>
+      <% vendors.forEach(function (v) { %>
+        <tr>
+          <td style="display:flex;gap:10px;align-items:center;min-width:220px">
+            <% if (v.cover) { %><img src="<%= v.cover %>" alt="" style="width:56px;height:42px;object-fit:cover;border-radius:8px"><% } %>
+            <span><a href="/nha-cung-cap/<%= v.slug %>" target="_blank"><b><%= v.name %></b></a><% if (v.featured) { %> ★<% } %><br><small class="muted"><%= v.owner_email || 'Quản trị nhập' %> · <%= v.views %> lượt xem</small></span>
+          </td>
+          <td class="small"><%= v.cat.name %><br><%= v.area %></td>
+          <td class="small"><%= v.phone || '' %><%= v.zalo && v.zalo !== v.phone ? ' · Zalo ' + v.zalo : '' %></td>
+          <td><span class="vd-st <%= v.status %>"><%= STATUS_LABEL[v.status] || v.status %></span></td>
+          <td>
+            <form method="post" action="/quan-tri/nha-cung-cap/<%= v.id %>" style="display:flex;gap:6px;flex-wrap:wrap" data-confirm-delete>
+              <input type="hidden" name="_csrf" value="<%= csrfToken %>"><input type="hidden" name="st" value="<%= st %>">
+              <% if (v.status !== 'approved') { %><button class="btn btn-sm btn-primary" name="act" value="approve">Duyệt</button><% } %>
+              <% if (v.status !== 'hidden') { %><button class="btn btn-sm btn-outline" name="act" value="hide">Ẩn</button><% } %>
+              <button class="btn btn-sm btn-outline" name="act" value="feature"><%= v.featured ? 'Bỏ nổi bật' : 'Nổi bật' %></button>
+              <a class="btn btn-sm btn-outline" href="/nha-cung-cap/sua/<%= v.id %>">Sửa</a>
+              <button class="btn btn-sm btn-outline" name="act" value="delete">Xoá</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>
+<% } %>
+
+<div class="card" style="padding:20px;margin-top:20px">
+  <h2 style="font-size:18px;margin:0 0 6px">Nhập hàng loạt từ CSV</h2>
+  <p class="small muted" style="margin:0 0 10px">Cột: <code><%= V.CSV_COLS.join(', ') %></code>. Cột <code>anh</code> là link ảnh https, nhiều ảnh cách nhau bằng dấu <code>|</code>. Danh mục dùng mã hoặc tên (<%= V.CATEGORIES.map(function (c) { return c.key; }).join(', ') %>). <a href="/quan-tri/nha-cung-cap/mau.csv">Tải file mẫu</a>.</p>
+  <form method="post" action="/quan-tri/nha-cung-cap/nhap-csv">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+    <textarea class="input" name="csv" rows="8" style="width:100%;font-family:monospace;font-size:12.5px" placeholder="Dán nội dung CSV (mở file bằng Excel → Lưu thành CSV UTF-8, rồi mở bằng Notepad và copy)"></textarea>
+    <label class="small" style="display:flex;gap:6px;align-items:center;margin:8px 0"><input type="checkbox" name="publish"> Hiện công khai ngay (không cần duyệt)</label>
+    <button class="btn btn-primary" type="submit">Nhập</button>
+  </form>
+</div>
+<script src="/js/vendors.js?v=<%= assetVersion %>" defer></script>

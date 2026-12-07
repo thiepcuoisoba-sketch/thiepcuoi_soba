@@ -13,7 +13,7 @@
     <aside class="app-side" data-side aria-label="Thanh điều hướng">
       <a class="logo" href="/"><%- include('../partials/logo') %></a>
       <% if (isAdminArea) { %>
-        <% [['/quan-tri','chart','Tổng quan'],['/quan-tri/nguoi-dung','users','Người dùng'],['/quan-tri/don-hang','receipt','Đơn hàng'],['/quan-tri/thiep','cards','Thiệp'],['/quan-tri/lien-he','inbox','Liên hệ']].forEach(function (l) { %>
+        <% [['/quan-tri','chart','Tổng quan'],['/quan-tri/nguoi-dung','users','Người dùng'],['/quan-tri/don-hang','receipt','Đơn hàng'],['/quan-tri/thiep','cards','Thiệp'],['/quan-tri/lien-he','inbox','Liên hệ'],['/quan-tri/nha-cung-cap','users','Nhà cung cấp']].forEach(function (l) { %>
           <a class="side-link" href="<%= l[0] %>" <%- path === l[0] || (path === '/quan-tri/' && l[0] === '/quan-tri') ? 'aria-current="page"' : '' %>><svg class="ic"><use href="#i-<%= l[1] %>"/></svg><%= l[2] %></a>
         <% }) %>
         <div class="side-sep">Người dùng</div>

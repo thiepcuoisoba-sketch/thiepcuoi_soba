@@ -16,7 +16,7 @@ const PLANS = {
     // Số ảnh theo gói (chủ dự án chốt 18/11/2026): Free 10 · Basic 30 · Premium 60 – mẫu ảnh cũng xếp gói theo số ảnh
     limits: { cards: 1, photos: 10, views: 300, storageMonths: 6, guests: 50 },
     // Gói miễn phí: không có màn mở thiệp, không có hộp mừng cưới QR (chủ dự án chốt 16/11/2026)
-    features: { watermark: true, customMusic: false, guestNames: true, gift: false, rsvp: true, wishes: false, effects: false },
+    features: { watermark: true, customMusic: false, guestNames: true, gift: false, rsvp: true, wishes: false, effects: false, plan: false },
   },
   basic: {
     key: 'basic',
@@ -27,7 +27,7 @@ const PLANS = {
     durationMonths: 12,
     popular: true,
     limits: { cards: 3, photos: 50, views: 10000, storageMonths: 24, guests: 500 },
-    features: { watermark: false, customMusic: true, guestNames: true, gift: true, rsvp: true, wishes: true, effects: true },
+    features: { watermark: false, customMusic: true, guestNames: true, gift: true, rsvp: true, wishes: true, effects: true, plan: true },
   },
   premium: {
     key: 'premium',
@@ -37,7 +37,7 @@ const PLANS = {
     originalPrice: 599000,
     durationMonths: 12,
     limits: { cards: 10, photos: 100, views: 50000, storageMonths: 60, guests: 2000 },
-    features: { watermark: false, customMusic: true, guestNames: true, gift: true, rsvp: true, wishes: true, effects: true },
+    features: { watermark: false, customMusic: true, guestNames: true, gift: true, rsvp: true, wishes: true, effects: true, plan: true },
   },
 };
 
@@ -60,6 +60,14 @@ const COMPARE_ROWS = [
   { label: 'Thanh tiện ích: lời chúc bay, bắn tim, hộp quà', get: (p) => p.features.effects },
   { label: 'Tải nhạc nền riêng', get: (p) => p.features.customMusic },
   { label: 'Xoá logo SOBA trên thiệp', get: (p) => !p.features.watermark },
+  { group: 'Plan Cưới – lập kế hoạch đám cưới' },
+  { plan: true, label: 'Đếm ngược, Tính Kim Lâu, Xem tuổi vợ chồng', get: () => true },
+  { plan: true, label: 'Việc cần làm theo 6 giai đoạn', get: (p) => (p.features.plan ? 'Đầy đủ 50 việc + tự thêm' : 'Dùng thử giai đoạn 1') },
+  { plan: true, label: 'Ngân sách cưới chia hai nhà', get: (p) => (p.features.plan ? 'Không giới hạn' : 'Tối đa 5 khoản') },
+  { plan: true, label: 'Bảng nhà cung cấp & lịch hẹn', get: (p) => p.features.plan },
+  { plan: true, label: 'Tính số mâm cỗ & tiền mừng dự kiến', get: (p) => p.features.plan },
+  { plan: true, label: 'Tài liệu in: lịch trình, kịch bản MC, cẩm nang…', get: (p) => (p.features.plan ? '8 tài liệu' : '1 tài liệu') },
+  { plan: true, label: 'File Excel danh sách khách mời', get: (p) => p.features.plan },
 ];
 
 const MONTH = 30 * 24 * 3600 * 1000;

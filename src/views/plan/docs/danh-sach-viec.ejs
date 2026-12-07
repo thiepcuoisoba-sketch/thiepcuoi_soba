@@ -1,0 +1,11 @@
+<% var hid = {}; plan.hidden.forEach(function (k) { hid[k] = 1; }); var base = i.date ? new Date(i.date + 'T00:00:00') : null; var fd = function (days) { if (!base) return ''; var d = new Date(base.getTime() - days * 86400000); return ('0' + d.getDate()).slice(-2) + '/' + ('0' + (d.getMonth() + 1)).slice(-2) + '/' + d.getFullYear(); }; %>
+<p>Đánh dấu ✓ vào ô khi hoàn thành. <%= base ? 'Hạn mỗi việc tính theo ngày cưới ' + wd + '.' : 'Nhập ngày cưới trong Plan Cưới để có hạn cụ thể cho từng việc.' %></p>
+<% WP.STAGES.forEach(function (st) { var items = WP.TASKS.filter(function (t) { return t.s === st.n && !hid[t.id]; }); var cus = plan.custom.filter(function (t) { return t.s === st.n; }); %>
+  <h2>Giai đoạn <%= st.n %> · <%= st.name %> <small style="color:#85727a;font-weight:400">(<%= st.range %>)</small></h2>
+  <table>
+    <tbody>
+      <% items.forEach(function (t) { %><tr><td style="width:30px"><%= plan.done[t.id] ? '☑' : '☐' %></td><td><%= t.title %></td><td style="width:100px"><%= fd(t.days) %></td></tr><% }) %>
+      <% cus.forEach(function (t) { %><tr><td><%= plan.done[t.id] ? '☑' : '☐' %></td><td><%= t.title %></td><td><%= t.due ? t.due.split('-').reverse().join('/') : '' %></td></tr><% }) %>
+    </tbody>
+  </table>
+<% }) %>

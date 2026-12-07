@@ -1,0 +1,19 @@
+<p>Kính gửi bố mẹ hai bên – <%= i.groomFather || 'bố chú rể' %>, <%= i.groomMother || 'mẹ chú rể' %>, <%= i.brideFather || 'bố cô dâu' %>, <%= i.brideMother || 'mẹ cô dâu' %>. Tờ này tóm tắt những mốc chính để bố mẹ yên tâm trong ngày vui của <%= G %> và <%= B %>.</p>
+<h2>Các mốc nghi lễ</h2>
+<table>
+  <thead><tr><th style="width:90px">Giờ</th><th>Việc</th></tr></thead>
+  <tbody><% dayplan.forEach(function (r) { %><tr><td><b><%= r.time %></b></td><td><%= r.text %></td></tr><% }) %></tbody>
+</table>
+<h2>Việc nên nhờ người thân</h2>
+<ul class="check">
+  <li><span class="box"></span>Một người lớn tuổi, nói năng lưu loát làm đại diện phát biểu khi rước dâu.</li>
+  <li><span class="box"></span>Người chuẩn bị mâm lễ gia tiên, trầu cau, hương hoa.</li>
+  <li><span class="box"></span>Người đón và xếp chỗ cho họ hàng đi xe đưa đón.</li>
+  <li><span class="box"></span>Người trông bàn tiền mừng và giữ thùng mừng cưới.</li>
+</ul>
+<h2>Lời phát biểu gợi ý (khoảng 2 phút)</h2>
+<div class="msg">Kính thưa quý vị đại biểu, quý khách quý cùng bà con họ hàng!
+Hôm nay gia đình chúng tôi vô cùng xúc động khi được chứng kiến <%= G %> và <%= B %> nên duyên vợ chồng. Thay mặt hai gia đình, tôi xin chân thành cảm ơn quý vị đã thu xếp thời gian tới chung vui.
+Chúng tôi mong các con luôn yêu thương, nhường nhịn, cùng nhau xây dựng một gia đình đầm ấm. Kính chúc quý vị sức khoẻ, hạnh phúc. Xin mời quý vị cùng nâng ly chúc mừng các con!</div>
+<h2>Lưu ý sức khoẻ</h2>
+<p>Ngày cưới thường bắt đầu từ sáng sớm và kéo dài tới tối. Bố mẹ nên ăn sáng đầy đủ, mang theo thuốc thường dùng, nghỉ ngơi buổi trưa và nhờ người thân hỗ trợ việc tiếp khách khi mệt.</p>

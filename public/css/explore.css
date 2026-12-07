@@ -385,3 +385,45 @@ body.explore { background: var(--bg); }
   .hw-mosaic img { border-radius: 10px; }
   .xc-photo-name { font-size: 24px; }
 }
+
+/* ===== Menu "Plan cưới" (07/12/2026) ===== */
+.hw-dd { position: relative; }
+.hw-nav .hw-dd-btn { display: inline-flex; align-items: center; gap: 5px; }
+.hw-dd-btn .ic { width: 15px; height: 15px; transition: transform .2s; }
+.hw-dd:hover .hw-dd-btn .ic, .hw-dd:focus-within .hw-dd-btn .ic { transform: rotate(180deg); }
+.hw-new { font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; padding: 2px 6px; border-radius: 6px; background: var(--primary); color: #fff; line-height: 1.3; }
+.hw-dd-panel { position: absolute; top: calc(100% + 6px); left: 50%; transform: translate(-50%, 6px); width: 320px; padding: 8px; background: #fff; border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow-lg); display: flex; flex-direction: column; opacity: 0; visibility: hidden; transition: opacity .18s, transform .18s, visibility .18s; z-index: 70; }
+.hw-dd-panel::before { content: ''; position: absolute; left: 0; right: 0; top: -10px; height: 10px; }
+.hw-dd:hover .hw-dd-panel, .hw-dd:focus-within .hw-dd-panel { opacity: 1; visibility: visible; transform: translate(-50%, 0); }
+.hw-nav .hw-dd-panel a { display: flex; flex-direction: column; gap: 1px; padding: 9px 12px; border-radius: 12px; white-space: normal; }
+.hw-dd-panel a b { font-weight: 600; font-size: 14.5px; }
+.hw-dd-panel a small { font-size: 12.5px; color: var(--ink-3); font-weight: 400; }
+.hw-dd-panel a:hover { background: var(--bg-2); }
+.hw-nav .hw-dd-panel .hw-dd-xlsx { margin-top: 6px; border-top: 1px dashed var(--line); border-radius: 0 0 12px 12px; padding-top: 12px; background: #f4faf6; }
+.hw-dd-xlsx b { color: var(--success); }
+.hw-drawer-h { margin: 14px 0 0; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--primary); display: flex; align-items: center; gap: 8px; }
+.hw-drawer nav a.hw-drawer-sub { font-size: 16px; font-weight: 500; padding: 13px 4px 13px 14px; }
+@media (max-width: 1240px) { .hw-nav a { padding: 9px 10px; font-size: 14.5px; } .hw-nav { gap: 2px; } }
+
+/* ===== Giới thiệu Plan Cưới trên trang chủ + ưu đãi bảng giá ===== */
+.hw-plan { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(20px, 4vw, 48px); align-items: center; margin: clamp(22px, 4vw, 40px) 0 clamp(8px, 2vw, 16px); padding: clamp(22px, 4vw, 40px); border-radius: 28px; background: linear-gradient(135deg, #fff 0%, #fff1f3 55%, #fdf3e2 100%); border: 1px solid var(--line); box-shadow: var(--shadow-sm); }
+.hw-plan-eyebrow { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font-size: 13.5px; font-weight: 600; color: var(--primary); }
+.hw-plan h2 { font-size: clamp(24px, 3.2vw, 36px); line-height: 1.25; margin: 0 0 12px; }
+.hw-plan h2 span { color: var(--primary); }
+.hw-plan-text > p { color: var(--ink-2); line-height: 1.75; margin: 0 0 18px; }
+.hw-plan-feats { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.hw-plan-feats li { background: #fff; border: 1px solid var(--line); border-radius: 18px; padding: 16px; display: flex; flex-direction: column; gap: 2px; }
+.hw-plan-feats span { font-size: 26px; }
+.hw-plan-feats small { color: var(--ink-3); font-size: 13px; }
+@media (max-width: 860px) { .hw-plan { grid-template-columns: 1fr; } }
+.pr-offer { display: flex; gap: 14px; align-items: center; max-width: 760px; margin: 22px auto 0; padding: 14px 18px; border-radius: 18px; background: linear-gradient(135deg, #fff8e8, #ffe9ee); border: 1px solid #f3d6a8; text-align: left; color: var(--ink); text-decoration: none; }
+.pr-offer:hover { border-color: var(--primary); }
+.pr-offer-ic { font-size: 30px; }
+.pr-offer b { display: block; font-size: 16px; color: var(--primary-hover); }
+.pr-offer small { color: var(--ink-2); font-size: 13.5px; }
+.pr-gift { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0 4px; padding: 11px 13px; border-radius: 14px; background: #fff6e6; border: 1px dashed #e9c27c; color: var(--ink); text-decoration: none; font-size: 18px; text-align: left; }
+.pr-gift b { display: block; font-size: 14px; color: #8a5a00; }
+.pr-gift small { display: block; font-size: 12.5px; color: var(--ink-2); line-height: 1.45; }
+.pr-gift-free { background: var(--pink-50); border-color: var(--pink-200); }
+.pr-gift-free b { color: var(--primary); }
+#plan-cuoi { scroll-margin-top: 90px; }

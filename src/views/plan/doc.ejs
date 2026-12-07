@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title><%= meta.title %></title>
+<link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;600;700&family=Great+Vibes&display=swap">
+<style>
+  body { font-family: 'Be Vietnam Pro', system-ui, sans-serif; color: #3a2a2e; background: #f6efef; margin: 0; line-height: 1.6; font-size: 15px; }
+  .bar { position: sticky; top: 0; display: flex; gap: 10px; justify-content: center; align-items: center; flex-wrap: wrap; padding: 10px; background: #fff; border-bottom: 1px solid #f1e0e3; font-size: 14px; }
+  .bar button, .bar a { font: inherit; font-weight: 600; padding: 8px 16px; border-radius: 999px; border: 1px solid #d6456c; background: #d6456c; color: #fff; cursor: pointer; text-decoration: none; }
+  .bar a { background: #fff; color: #d6456c; }
+  .bar span { color: #85727a; }
+  .page { max-width: 780px; margin: 24px auto; background: #fff; padding: 44px 52px; box-shadow: 0 10px 40px -20px rgba(120,50,70,.35); }
+  .head { text-align: center; border-bottom: 2px solid #f6a6b8; padding-bottom: 14px; margin-bottom: 22px; }
+  .head .script { font-family: 'Great Vibes', cursive; font-size: 40px; color: #d6456c; line-height: 1.1; }
+  .head h1 { font-size: 22px; margin: 6px 0 4px; letter-spacing: .02em; text-transform: uppercase; }
+  .head p { margin: 0; color: #6b5860; font-size: 14px; }
+  h2 { font-size: 17px; color: #bd3459; margin: 22px 0 8px; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0 14px; font-size: 14.5px; }
+  th, td { border: 1px solid #ecdadf; padding: 8px 10px; text-align: left; vertical-align: top; }
+  th { background: #fff3f4; }
+  td.num, th.num { text-align: right; white-space: nowrap; }
+  .msg { border: 1px solid #ecdadf; border-left: 4px solid #d6456c; border-radius: 8px; padding: 12px 14px; margin: 10px 0 16px; white-space: pre-line; background: #fffbfa; }
+  .box { width: 14px; height: 14px; border: 1.5px solid #3a2a2e; display: inline-block; border-radius: 3px; vertical-align: -2px; margin-right: 8px; }
+  ul.check { list-style: none; padding: 0; } ul.check li { padding: 4px 0; }
+  .foot { margin-top: 30px; text-align: center; font-size: 12px; color: #85727a; border-top: 1px dashed #ecdadf; padding-top: 10px; }
+  .demo { background: #fff8e8; border: 1px solid #f3dca8; color: #6a4a00; padding: 10px 14px; border-radius: 8px; margin-bottom: 18px; font-size: 14px; }
+  @media (max-width: 640px) { .page { padding: 28px 20px; margin: 0; } }
+  @media print { body { background: #fff; } .bar, .demo { display: none; } .page { box-shadow: none; margin: 0; max-width: none; padding: 0; } h2 { break-after: avoid; } tr { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<div class="bar"><button type="button" data-print>🖨️ In / Lưu PDF</button><a href="/plan-cuoi#tai-lieu">← Về Plan Cưới</a><span>Mẹo: chọn "Lưu dưới dạng PDF" trong hộp in để gửi qua Zalo.</span></div>
+<div class="page">
+  <% if (demo) { %><p class="demo">Đây là bản xem thử với tên mẫu. Đăng nhập và nhập Thông tin đám cưới trong Plan Cưới để tài liệu tự điền tên, ngày giờ, nhà hàng của bạn.</p><% } %>
+  <div class="head">
+    <div class="script"><%= G %> &amp; <%= B %></div>
+    <h1><%= doc.name %></h1>
+    <p>Ngày cưới: <%= wd %><%= i.time ? ' · đón khách ' + i.time : '' %><%= i.venue ? ' · ' + i.venue : '' %></p>
+  </div>
+  <%- include('docs/' + doc.key) %>
+  <p class="foot">Soạn bằng Plan Cưới · SOBA – thiệp cưới online thiepcuoisoba.com</p>
+</div>
+<script src="/js/plan-doc.js?v=<%= assetVersion %>"></script>
+</body>
+</html>

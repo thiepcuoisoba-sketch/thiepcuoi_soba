@@ -1,0 +1,30 @@
+<% var tot = { amount: 0, paid: 0, trai: 0, gai: 0, chung: 0 }; plan.expenses.forEach(function (e) { tot.amount += e.amount; tot.paid += e.paid; tot[e.side] += e.amount; }); var SIDES = { trai: 'Nhà trai', gai: 'Nhà gái', chung: 'Hai bạn / chung' }; %>
+<h2>Tổng quan</h2>
+<table>
+  <tr><th>Tổng ngân sách dự kiến</th><td class="num"><%= i.budget ? vnd(i.budget) : '—' %></td></tr>
+  <tr><th>Tổng dự kiến chi</th><td class="num"><%= vnd(tot.amount) %></td></tr>
+  <tr><th>Đã thanh toán</th><td class="num"><%= vnd(tot.paid) %></td></tr>
+  <tr><th>Còn phải trả</th><td class="num"><%= vnd(Math.max(0, tot.amount - tot.paid)) %></td></tr>
+  <% if (i.budget) { %><tr><th>So với ngân sách</th><td class="num"><%= tot.amount > i.budget ? 'Vượt ' + vnd(tot.amount - i.budget) : 'Còn dư ' + vnd(i.budget - tot.amount) %></td></tr><% } %>
+</table>
+<h2>Chia chi phí hai nhà</h2>
+<table>
+  <thead><tr><th>Bên chi trả</th><th class="num">Số tiền</th><th class="num">Tỷ lệ</th></tr></thead>
+  <tbody><% Object.keys(SIDES).forEach(function (k) { %><tr><td><%= SIDES[k] %></td><td class="num"><%= vnd(tot[k]) %></td><td class="num"><%= tot.amount ? Math.round(tot[k] / tot.amount * 100) : 0 %>%</td></tr><% }) %></tbody>
+</table>
+<h2>Theo danh mục</h2>
+<table>
+  <thead><tr><th>Danh mục</th><th class="num">Ngân sách</th><th class="num">Dự kiến chi</th><th class="num">Đã trả</th></tr></thead>
+  <tbody>
+    <% WP.BUDGET_CATS.forEach(function (c) { var a = 0, p = 0; plan.expenses.forEach(function (e) { if (e.cat === c.key) { a += e.amount; p += e.paid; } }); if (!a && !plan.catBudget[c.key]) return; %>
+      <tr><td><%= c.name %></td><td class="num"><%= plan.catBudget[c.key] ? vnd(plan.catBudget[c.key]) : '—' %></td><td class="num"><%= vnd(a) %></td><td class="num"><%= vnd(p) %></td></tr>
+    <% }) %>
+  </tbody>
+</table>
+<h2>Chi tiết các khoản</h2>
+<% if (!plan.expenses.length) { %><p>Chưa có khoản chi nào trong Plan Cưới.</p><% } else { %>
+<table>
+  <thead><tr><th>Khoản chi</th><th>Bên trả</th><th class="num">Số tiền</th><th class="num">Đã trả</th><th>Hạn trả</th></tr></thead>
+  <tbody><% plan.expenses.forEach(function (e) { %><tr><td><%= e.name %></td><td><%= SIDES[e.side] %></td><td class="num"><%= vnd(e.amount) %></td><td class="num"><%= vnd(e.paid) %></td><td><%= e.due ? e.due.split('-').reverse().join('/') : '' %></td></tr><% }) %></tbody>
+</table>
+<% } %>

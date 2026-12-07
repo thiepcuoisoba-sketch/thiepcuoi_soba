@@ -1,0 +1,29 @@
+<link rel="stylesheet" href="/css/vendors.css?v=<%= assetVersion %>">
+<section class="vd-wrap" style="padding:22px 20px 50px">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/nha-cung-cap">Nhà cung cấp</a><span>/</span><span>So sánh</span></nav>
+  <h1 class="h1" style="font-size:clamp(26px,4vw,38px)">So sánh <span class="accent-italic">nhà cung cấp</span></h1>
+  <% if (!vendors.length) { %>
+    <div class="vd-empty"><h2>Chưa chọn nhà cung cấp nào</h2><p>Bấm “So sánh” trên tối đa 3 nhà cung cấp rồi quay lại đây.</p><a class="btn btn-primary" href="/nha-cung-cap">Khám phá nhà cung cấp</a></div>
+  <% } else { %>
+    <div class="table-wrap">
+      <table class="vd-cmp">
+        <thead><tr><th></th><% vendors.forEach(function (v) { %><td><a href="/nha-cung-cap/<%= v.slug %>"><% if (v.cover) { %><img src="<%= v.cover %>" alt=""><% } %><b><%= v.name %></b></a></td><% }) %></tr></thead>
+        <tbody>
+          <% var rows = [
+            ['Danh mục', function (v) { return v.cat.name; }],
+            ['Khu vực', function (v) { return v.area; }],
+            ['Giá tham khảo', function (v) { return v.price_from ? 'Từ ' + vnd(v.price_from) + (v.price_note ? ' · ' + v.price_note : '') : (v.price_note || 'Liên hệ'); }],
+            ['Điện thoại', function (v) { return v.phone || '–'; }],
+            ['Zalo', function (v) { return v.zalo || '–'; }],
+            ['Địa chỉ', function (v) { return v.address || '–'; }],
+            ['Số ảnh', function (v) { return String(v.photos.length); }],
+            ['Giới thiệu', function (v) { return (v.description || '–').slice(0, 260) + ((v.description || '').length > 260 ? '…' : ''); }],
+          ]; rows.forEach(function (r) { %>
+            <tr><th scope="row"><%= r[0] %></th><% vendors.forEach(function (v) { %><td><%= r[1](v) %></td><% }) %></tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:16px"><a class="btn btn-outline btn-sm" href="/nha-cung-cap">← Quay lại danh sách</a></p>
+  <% } %>
+</section>

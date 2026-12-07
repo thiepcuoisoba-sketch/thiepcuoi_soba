@@ -1,0 +1,44 @@
+<link rel="stylesheet" href="/css/plan.css?v=<%= assetVersion %>">
+<section class="pl-hero">
+  <div class="container container-sm">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Trang chủ</a><span>/</span><a href="/plan-cuoi">Plan Cưới</a><span>/</span><span>Tính Kim Lâu</span></nav>
+    <h1 class="h1">Tính tuổi <span class="accent-italic">Kim Lâu</span> khi cưới</h1>
+    <p class="lead">Nhập ngày sinh của cô dâu và năm (hoặc ngày) cưới. SOBA tự đổi sang âm lịch – kể cả khi sinh hay cưới trước Tết – rồi cho biết năm đó có phạm Kim Lâu, Tam Tai và năm gần nhất nên cưới.</p>
+  </div>
+</section>
+<section class="section pl-section">
+  <div class="container container-sm">
+    <form class="pt-form pl-card" id="kl-form">
+      <div class="pl-grid">
+        <label class="pl-field"><span>Tên cô dâu (không bắt buộc)</span><input class="pl-in" id="kl-name" maxlength="60" placeholder="VD: Thu Hà"></label>
+        <label class="pl-field"><span>Ngày sinh dương lịch của cô dâu *</span><input class="pl-in" id="kl-birth" type="date" min="1940-01-01" max="2015-12-31" required></label>
+        <label class="pl-field"><span>Năm cưới dự kiến</span>
+          <select class="pl-in" id="kl-wyear"><% var y0 = new Date().getFullYear(); for (var y = y0; y <= y0 + 10; y++) { %><option value="<%= y %>"><%= y %></option><% } %></select>
+        </label>
+        <label class="pl-field"><span>Hoặc ngày cưới cụ thể (nếu đã chọn)</span><input class="pl-in" id="kl-wdate" type="date"></label>
+      </div>
+      <button class="btn btn-primary btn-lg" type="submit" style="margin-top:16px">Tính Kim Lâu</button>
+      <p class="pl-muted" style="margin:10px 0 0">Mọi phép tính chạy ngay trên máy bạn, SOBA không lưu ngày sinh.</p>
+    </form>
+    <div id="kl-out" class="pt-out" aria-live="polite"></div>
+
+    <div class="prose pt-prose">
+      <h2>Kim Lâu là gì?</h2>
+      <p>Kim Lâu là một hạn tuổi trong tục xem tuổi cưới hỏi và làm nhà của người Việt. Dân gian quan niệm năm phạm Kim Lâu không nên làm việc lớn như cưới gả, nên khi cưới các gia đình thường xét theo tuổi của cô dâu. Đây là phong tục để tham khảo, không có cơ sở khoa học và không phải quy định của pháp luật – theo luật, nữ đủ 18 tuổi và nam đủ 20 tuổi là được kết hôn.</p>
+      <h2>Cách tính</h2>
+      <ol>
+        <li>Đổi năm sinh và năm cưới sang <b>năm âm lịch</b> (năm mới bắt đầu từ mùng 1 Tết).</li>
+        <li>Tính <b>tuổi mụ</b> = năm cưới âm lịch − năm sinh âm lịch + 1.</li>
+        <li>Lấy tuổi mụ chia cho 9: dư <b>1</b> là Kim Lâu Thân, dư <b>3</b> là Kim Lâu Thê, dư <b>6</b> là Kim Lâu Tử, dư <b>8</b> là Kim Lâu Lục Súc. Các số dư còn lại không phạm.</li>
+      </ol>
+      <p>Người sinh vào tháng 1 hoặc đầu tháng 2 dương lịch rất dễ tính nhầm năm, vì có thể chưa qua Tết. Tương tự, đám cưới tổ chức tháng Chạp vẫn thuộc năm âm lịch cũ. Vì vậy công cụ yêu cầu ngày sinh đầy đủ và khuyến khích nhập ngày cưới cụ thể.</p>
+      <h2>Tam Tai</h2>
+      <p>Tam Tai là ba năm liên tiếp theo dân gian được cho là kém may mắn, xác định theo con giáp năm sinh: tuổi Thân, Tý, Thìn gặp Tam Tai các năm Dần, Mão, Thìn; tuổi Dần, Ngọ, Tuất gặp năm Thân, Dậu, Tuất; tuổi Tỵ, Dậu, Sửu gặp năm Hợi, Tý, Sửu; tuổi Hợi, Mão, Mùi gặp năm Tỵ, Ngọ, Mùi.</p>
+      <h2>Phạm Kim Lâu thì làm thế nào?</h2>
+      <p>Nhiều gia đình chọn lùi sang năm không phạm, hoặc làm theo cách "xin dâu" (đón dâu hai lần), hay tổ chức sau ngày Đông chí. Hãy trao đổi với ông bà, bố mẹ hai bên – điều quan trọng nhất vẫn là sự đồng thuận của hai gia đình.</p>
+      <p><a href="/plan-cuoi/xem-tuoi">→ Xem tuổi vợ chồng có hợp không</a> · <a href="/plan-cuoi">→ Lập kế hoạch đám cưới với Plan Cưới</a></p>
+    </div>
+  </div>
+</section>
+<script src="/js/cv-render.js?v=<%= assetVersion %>" defer></script>
+<script src="/js/plan-tools.js?v=<%= assetVersion %>" defer></script>

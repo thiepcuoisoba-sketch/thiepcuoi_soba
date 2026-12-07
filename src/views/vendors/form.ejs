@@ -1,0 +1,67 @@
+<link rel="stylesheet" href="/css/vendors.css?v=<%= assetVersion %>">
+<section class="vd-wrap" style="padding-top:22px">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/nha-cung-cap">Nhà cung cấp</a><span>/</span><span><%= vendor ? 'Sửa thông tin' : 'Đăng ký' %></span></nav>
+  <h1 class="h1" style="font-size:clamp(26px,4vw,38px)"><%= vendor ? 'Sửa thông tin' : 'Đăng ký' %> <span class="accent-italic">nhà cung cấp dịch vụ cưới</span></h1>
+  <p class="lead" style="margin:0">Giới thiệu dịch vụ của bạn tới các cặp đôi đang lên kế hoạch cưới trên SOBA. Miễn phí, SOBA duyệt trong 1–2 ngày làm việc.</p>
+
+  <div class="vd-form">
+    <% if (needLogin) { %>
+      <div class="vd-empty">
+        <h2>Đăng nhập để đăng ký nhà cung cấp</h2>
+        <p>Mỗi nhà cung cấp gắn với một tài khoản SOBA để bạn tự sửa thông tin, ảnh và giá về sau.</p>
+        <div class="vd-hero-act"><a class="btn btn-primary" href="/dang-nhap">Đăng nhập</a><a class="btn btn-outline" href="/dang-ky">Tạo tài khoản miễn phí</a></div>
+      </div>
+    <% } else { %>
+      <form method="post" action="/nha-cung-cap/luu?_csrf=<%= csrfToken %>" enctype="multipart/form-data">
+        <input type="hidden" name="id" value="<%= form.id || '' %>">
+        <% if (error) { %><p class="vd-err"><%= error %></p><% } %>
+        <label class="full">Tên nhà cung cấp *<input name="name" required maxlength="120" value="<%= form.name || '' %>" placeholder="VD: Studio Ánh Dương"></label>
+        <label>Danh mục *
+          <select name="category" required>
+            <option value="">– Chọn danh mục –</option>
+            <% V.CATEGORIES.forEach(function (c) { %><option value="<%= c.key %>" <%= form.category === c.key ? 'selected' : '' %>><%= c.icon %> <%= c.name %></option><% }) %>
+          </select>
+        </label>
+        <label>Tỉnh, thành phố *
+          <select name="province" required>
+            <option value="">– Chọn tỉnh, thành –</option>
+            <% V.PROVINCES.forEach(function (p) { %><option value="<%= p.slug %>" <%= form.province === p.slug ? 'selected' : '' %>><%= p.name %></option><% }) %>
+          </select>
+        </label>
+        <label>Quận, huyện / phường, xã<input name="district" maxlength="80" value="<%= form.district || '' %>"></label>
+        <label>Địa chỉ<input name="address" maxlength="200" value="<%= form.address || '' %>" placeholder="Số nhà, đường"></label>
+        <label>Số điện thoại<input name="phone" inputmode="tel" maxlength="15" value="<%= form.phone || '' %>"></label>
+        <label>Zalo<input name="zalo" inputmode="tel" maxlength="15" value="<%= form.zalo || '' %>" placeholder="Số Zalo"></label>
+        <label>Facebook / Fanpage<input name="facebook" maxlength="300" value="<%= form.facebook || '' %>" placeholder="facebook.com/…"></label>
+        <label>Website<input name="website" maxlength="300" value="<%= form.website || '' %>"></label>
+        <label>Email<input name="email" type="email" maxlength="120" value="<%= form.email || '' %>"></label>
+        <label>Giá từ (đồng)<input name="price_from" inputmode="numeric" value="<%= form.price_from || '' %>" placeholder="VD: 5000000"></label>
+        <label class="full">Ghi chú giá<input name="price_note" maxlength="80" value="<%= form.price_note || '' %>" placeholder="VD: mỗi khách · trọn gói album · mỗi bộ váy"></label>
+        <label class="full">Giới thiệu dịch vụ<textarea name="description" maxlength="3000" placeholder="Dịch vụ chính, gói nổi bật, sức chứa, khu vực phục vụ, ưu đãi…"><%= form.description || '' %></textarea></label>
+        <% if (form.photos && form.photos.length) { %>
+          <div class="full"><b style="font-size:14px">Ảnh hiện có</b> <small>(bỏ chọn để xoá)</small>
+            <div class="vd-keep"><% form.photos.forEach(function (p) { %><label><img src="<%= p %>" alt=""><input type="checkbox" name="keep" value="<%= p %>" checked></label><% }) %></div>
+          </div>
+        <% } %>
+        <label class="full">Tải ảnh lên <small>(tối đa <%= V.MAX_PHOTOS %> ảnh, ảnh đầu tiên làm ảnh bìa; chỉ dùng ảnh bạn có quyền sử dụng)</small><input type="file" name="photos" accept="image/jpeg,image/png,image/webp" multiple></label>
+        <% if (isAdmin) { %><label class="full">Link ảnh (chỉ quản trị, mỗi dòng một link https)<textarea name="photo_links" style="min-height:70px"></textarea></label><% } %>
+        <div class="full"><button class="btn btn-primary" type="submit"><%= vendor ? 'Lưu thay đổi' : 'Gửi đăng ký' %></button></div>
+      </form>
+      <aside class="vd-side">
+        <h3>Lưu ý khi đăng ký</h3>
+        <ul>
+          <li>Cần ít nhất 1 ảnh và 1 cách liên hệ.</li>
+          <li>Chỉ dùng ảnh do bạn chụp hoặc có quyền sử dụng; không dùng ảnh có logo, chữ của bên khác.</li>
+          <li>Giá ghi là giá tham khảo, cập nhật khi thay đổi.</li>
+          <li>Mỗi lần sửa, thông tin được duyệt lại trước khi hiện.</li>
+        </ul>
+        <% if (mine && mine.length) { %>
+          <h3>Nhà cung cấp của bạn</h3>
+          <% mine.forEach(function (m) { %>
+            <p style="margin:6px 0"><a href="/nha-cung-cap/<%= m.slug %>"><%= m.name %></a> <span class="vd-st <%= m.status %>"><%= m.status === 'approved' ? 'Đang hiện' : m.status === 'pending' ? 'Chờ duyệt' : 'Đã ẩn' %></span> · <a href="/nha-cung-cap/sua/<%= m.id %>">Sửa</a></p>
+          <% }) %>
+        <% } %>
+      </aside>
+    <% } %>
+  </div>
+</section>

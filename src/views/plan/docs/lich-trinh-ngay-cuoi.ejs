@@ -1,0 +1,23 @@
+<p>Phát bản này cho bố mẹ, phù dâu phù rể, người điều phối và ê-kíp chụp ảnh để mọi người nắm cùng một mốc giờ. Ghi tên người phụ trách vào cột cuối.</p>
+<table>
+  <thead><tr><th style="width:90px">Giờ</th><th>Việc</th><th style="width:170px">Phụ trách</th></tr></thead>
+  <tbody>
+    <% dayplan.forEach(function (r) { %><tr><td><b><%= r.time %></b></td><td><%= r.text %></td><td><%= r.who %></td></tr><% }) %>
+  </tbody>
+</table>
+<h2>Liên hệ quan trọng trong ngày</h2>
+<table>
+  <thead><tr><th>Vai trò</th><th>Tên</th><th>Số điện thoại</th></tr></thead>
+  <tbody>
+    <tr><td>Chú rể</td><td><%= G %></td><td></td></tr>
+    <tr><td>Cô dâu</td><td><%= B %></td><td></td></tr>
+    <tr><td>MC</td><td><%= i.mc %></td><td></td></tr>
+    <% WP.VENDOR_KEYS.forEach(function (k) { var v = plan.vendors[k]; if (!v || !v.name) return; var lb = WP.VENDOR_GROUPS.reduce(function (a, g) { return a || (g.items.find(function (x) { return x[0] === k; }) || [])[1]; }, ''); %>
+      <tr><td><%= lb %></td><td><%= v.name %></td><td><%= v.phone %></td></tr>
+    <% }) %>
+    <tr><td>Phù dâu / phù rể</td><td></td><td></td></tr>
+    <tr><td>Người giữ tiền mừng</td><td></td><td></td></tr>
+  </tbody>
+</table>
+<h2>Nơi tổ chức</h2>
+<p><%= i.venue || '(tên nhà hàng)' %><%= i.address ? ' – ' + i.address : '' %></p>

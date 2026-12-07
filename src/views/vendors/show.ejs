@@ -1,0 +1,70 @@
+<link rel="stylesheet" href="/css/vendors.css?v=<%= assetVersion %>">
+<section class="vd-wrap" style="padding-top:22px">
+  <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/nha-cung-cap">Nhà cung cấp</a><span>/</span><a href="/nha-cung-cap?dm=<%= v.category %>"><%= v.cat.name %></a><span>/</span><a href="/nha-cung-cap?dm=<%= v.category %>&tinh=<%= v.province %>"><%= v.provinceName %></a></nav>
+  <% if (v.status !== 'approved') { %><p class="vd-msg is-err">Trang này đang <b><%= v.status === 'pending' ? 'chờ SOBA duyệt' : 'bị ẩn' %></b> – chỉ bạn và quản trị viên xem được.</p><% } %>
+
+  <div class="vd-show" data-vendor="<%= v.id %>">
+    <div>
+      <div class="vd-gal-main"><% if (v.cover) { %><img src="<%= v.cover %>" alt="<%= v.name %>" data-gal-main><% } %></div>
+      <% if (v.photos.length > 1) { %>
+        <div class="vd-gal-th">
+          <% v.photos.forEach(function (p, i) { %><button type="button" data-gal="<%= p %>" <%- i === 0 ? 'aria-current="true"' : '' %> aria-label="Ảnh <%= i + 1 %>"><img src="<%= p %>" alt="" loading="lazy"></button><% }) %>
+        </div>
+      <% } %>
+
+      <% if (v.description) { %>
+        <div class="vd-sec"><h2>Giới thiệu</h2><div class="vd-desc"><%= v.description %></div></div>
+      <% } %>
+      <% if (v.address) { %>
+        <div class="vd-sec">
+          <h2>Địa chỉ</h2>
+          <p style="margin:0"><%= v.address %><%= v.district ? ', ' + v.district : '' %>, <%= v.provinceName %></p>
+          <iframe class="vd-map" src="<%= util.mapEmbedUrl(v.name + ', ' + v.address + ', ' + v.provinceName) %>" loading="lazy" title="Bản đồ <%= v.name %>" referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      <% } %>
+    </div>
+
+    <aside class="vd-info">
+      <span class="vd-card-sub"><%= v.cat.icon %> <%= v.cat.name %> · <%= v.area %></span>
+      <h1><%= v.name %></h1>
+      <div class="vd-card-price"><% if (v.price_from) { %>Giá từ <b><%= vnd(v.price_from) %></b><%= v.price_note ? ' · ' + v.price_note : '' %><% } else { %><%= v.price_note || 'Liên hệ để nhận báo giá' %><% } %></div>
+      <div class="vd-contacts">
+        <% if (v.phone) { %><a href="tel:<%= v.phone %>"><b>Điện thoại</b><%= v.phone %></a><% } %>
+        <% if (v.zaloLink) { %><a href="<%= v.zaloLink %>" target="_blank" rel="noopener"><b>Zalo</b><%= v.zalo %></a><% } %>
+        <% if (v.facebook) { %><a href="<%= v.facebook %>" target="_blank" rel="noopener nofollow"><b>Facebook</b>Xem trang</a><% } %>
+        <% if (v.website) { %><a href="<%= v.website %>" target="_blank" rel="noopener nofollow"><b>Website</b><%= v.website.replace(/^https:\/\//, '').replace(/\/$/, '') %></a><% } %>
+        <% if (v.email) { %><a href="mailto:<%= v.email %>"><b>Email</b><%= v.email %></a><% } %>
+        <a href="<%= mapsUrl %>" target="_blank" rel="noopener"><b>Chỉ đường</b>Mở Google Maps</a>
+      </div>
+      <div class="vd-card-act">
+        <button class="vd-btn" type="button" data-plan-add="<%= v.id %>">📋 Thêm vào Plan cưới</button>
+        <button class="vd-btn" type="button" data-cmp="<%= v.id %>">⚖ So sánh</button>
+        <button class="vd-btn vd-heart" type="button" data-vfav="<%= v.id %>" aria-label="Lưu nhà cung cấp">♡</button>
+      </div>
+      <p class="vd-msg" data-plan-msg hidden></p>
+      <% if (canEdit) { %><p style="margin:12px 0 0"><a class="btn btn-outline btn-sm" href="/nha-cung-cap/sua/<%= v.id %>">✏️ Sửa thông tin</a></p><% } %>
+      <p class="vd-note">Thông tin do nhà cung cấp cung cấp. Hãy hỏi kỹ báo giá, hợp đồng và chính sách đặt cọc trước khi chốt. Thông tin chưa đúng? <a href="/lien-he">Báo cho SOBA</a>.</p>
+    </aside>
+  </div>
+
+  <% if (similar.length) { %>
+    <div class="vd-sec">
+      <h2><%= v.cat.name %> khác</h2>
+      <div class="vd-grid">
+        <% similar.forEach(function (s) { %>
+          <article class="vd-card">
+            <a class="vd-card-img" href="/nha-cung-cap/<%= s.slug %>"><% if (s.cover) { %><img src="<%= s.cover %>" alt="<%= s.name %>" loading="lazy"><% } %></a>
+            <div class="vd-card-body">
+              <span class="vd-card-sub"><%= s.area %></span>
+              <a class="vd-card-name" href="/nha-cung-cap/<%= s.slug %>"><%= s.name %></a>
+              <span class="vd-card-price"><%= s.price_from ? 'Từ ' + vnd(s.price_from) : (s.price_note || 'Liên hệ để nhận báo giá') %></span>
+            </div>
+          </article>
+        <% }) %>
+      </div>
+    </div>
+  <% } %>
+</section>
+<div class="vd-cmpbar" data-cmpbar hidden><span>Đã chọn <b data-cmp-n>0</b>/3 để so sánh</span><a href="/nha-cung-cap/so-sanh" data-cmp-go>So sánh</a><button type="button" data-cmp-clear>Bỏ chọn</button></div>
+<script type="application/json" id="vd-boot"><%- JSON.stringify({ csrf: csrfToken || '', logged: Boolean(user) }) %></script>
+<script src="/js/vendors.js?v=<%= assetVersion %>" defer></script>

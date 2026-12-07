@@ -95,6 +95,8 @@ function setupPassport() {
 const socialEnabled = {
   google: Boolean(config.google.clientID && config.google.clientSecret),
   facebook: Boolean(config.facebook.clientID && config.facebook.clientSecret),
+  // Client ID công khai (không phải bí mật) – dùng cho nút Google hiện sẵn tên tài khoản
+  googleClientId: config.google.clientID && config.google.clientSecret ? config.google.clientID : '',
 };
 
-module.exports = { setupPassport, createUser, findUserById, normEmail, socialEnabled };
+module.exports = { setupPassport, createUser, findUserById, normEmail, socialEnabled, upsertSocial };

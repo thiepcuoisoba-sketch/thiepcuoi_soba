@@ -1,11 +1,20 @@
   <% var navIs = function (p) { return path === p ? 'aria-current="page"' : ''; };
-     var links = [['/mau-thiep', 'Mẫu thiệp'], ['/#cach-tao', 'Cách tạo thiệp'], ['/#tien-ich', 'Tiện ích'], ['/bang-gia', 'Bảng giá'], ['/cam-nang', 'Cẩm nang'], ['/danh-sach-khach-moi', 'Danh sách khách']]; %>
+     var links = [['/mau-thiep', 'Mẫu thiệp'], ['/#cach-tao', 'Cách tạo thiệp'], ['/#tien-ich', 'Tiện ích'], ['/bang-gia', 'Bảng giá'], ['/cam-nang', 'Cẩm nang']];
+     var planLinks = [['/plan-cuoi', 'Plan Cưới – tổng quan', 'Đếm ngược, tiến độ, việc sắp tới'], ['/plan-cuoi#viec-can-lam', 'Việc cần làm', '50 việc theo 6 giai đoạn'], ['/plan-cuoi#ngan-sach', 'Ngân sách hai nhà', 'Ghi chi tiêu, chia nhà trai – nhà gái'], ['/nha-cung-cap', 'Khám phá nhà cung cấp', 'Studio, nhà hàng, váy cưới… gần bạn'], ['/plan-cuoi#nha-cung-cap', 'Bảng nhà cung cấp', 'Theo dõi báo giá, đặt cọc'], ['/plan-cuoi#tai-lieu', 'Tài liệu in ngày cưới', 'Lịch trình, kịch bản MC, cẩm nang'], ['/plan-cuoi/kim-lau', 'Tính Kim Lâu', 'Miễn phí'], ['/plan-cuoi/xem-tuoi', 'Xem tuổi vợ chồng', 'Miễn phí']];
+     var planOn = path.indexOf('/plan-cuoi') === 0 || path.indexOf('/nha-cung-cap') === 0 || path === '/danh-sach-khach-moi'; %>
 
   <header class="hw-head" data-header>
     <div class="hw-wrap hw-head-in">
       <a class="logo" href="/" aria-label="SOBA – trang chủ"><%- include('../partials/logo') %></a>
       <nav class="hw-nav" aria-label="Điều hướng chính">
         <% links.forEach(function (l) { %><a href="<%= l[0] %>" <%- navIs(l[0]) %>><%= l[1] %></a><% }) %>
+        <div class="hw-dd">
+          <a class="hw-dd-btn" href="/plan-cuoi" <%- planOn ? 'aria-current="page"' : '' %> aria-haspopup="true">Plan cưới<span class="hw-new">Mới</span><svg class="ic"><use href="#i-chevron-down"/></svg></a>
+          <div class="hw-dd-panel">
+            <% planLinks.forEach(function (l) { %><a href="<%= l[0] %>"><b><%= l[1] %></b><small><%= l[2] %></small></a><% }) %>
+            <a class="hw-dd-xlsx" href="/danh-sach-khach-moi"><b>📊 File Excel mời cưới</b><small>Danh sách khách mời &amp; số mâm cỗ</small></a>
+          </div>
+        </div>
       </nav>
       <div class="hw-actions">
         <a class="hw-icon" href="/mau-thiep#tim" aria-label="Tìm mẫu thiệp"><svg class="ic"><use href="#i-search"/></svg></a>
@@ -25,6 +34,9 @@
   <div class="hw-drawer" id="hw-drawer" data-drawer hidden>
     <nav aria-label="Menu di động">
       <% links.forEach(function (l) { %><a href="<%= l[0] %>"><%= l[1] %><svg class="ic"><use href="#i-chevron-right"/></svg></a><% }) %>
+      <p class="hw-drawer-h">Plan cưới <span class="hw-new">Mới</span></p>
+      <% planLinks.forEach(function (l) { %><a class="hw-drawer-sub" href="<%= l[0] %>"><%= l[1] %><svg class="ic"><use href="#i-chevron-right"/></svg></a><% }) %>
+      <a class="hw-drawer-sub" href="/danh-sach-khach-moi">File Excel mời cưới<svg class="ic"><use href="#i-chevron-right"/></svg></a>
       <a href="/mau-thiep?luu=1">Mẫu đã lưu<svg class="ic"><use href="#i-chevron-right"/></svg></a>
       <a href="/huong-dan">Hướng dẫn<svg class="ic"><use href="#i-chevron-right"/></svg></a>
       <a href="/lien-he">Liên hệ<svg class="ic"><use href="#i-chevron-right"/></svg></a>

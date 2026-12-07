@@ -1,0 +1,38 @@
+<% var link = i.link || 'https://thiepcuoisoba.com/t/…'; var place = i.venue ? i.venue + (i.address ? ' (' + i.address + ')' : '') : '(tên nhà hàng, địa chỉ)'; var gio = i.time || '(giờ đón khách)'; %>
+<p>Sao chép tin nhắn phù hợp, đổi phần trong ngoặc rồi gửi qua Zalo, Messenger. Nếu dùng link thiệp tên riêng của SOBA, mỗi khách sẽ thấy tên mình trên thiệp.</p>
+
+<h2>1. Lời mời gửi bạn bè, đồng nghiệp</h2>
+<div class="msg">Chào (tên khách) ơi! 💌
+Tụi mình – <%= G %> và <%= B %> – sắp về chung một nhà rồi. Rất mong (tên khách) dành chút thời gian tới chung vui cùng tụi mình nhé:
+🗓 <%= wd %>, đón khách lúc <%= gio %>
+📍 <%= place %>
+Thiệp mời có bản đồ chỉ đường và nút xác nhận tham dự ở đây: <%= link %>
+Xác nhận giúp tụi mình trước vài ngày để chuẩn bị chỗ ngồi chu đáo nha. Cảm ơn (tên khách) nhiều! ❤️</div>
+
+<h2>2. Lời mời trang trọng gửi người lớn, thầy cô, đối tác</h2>
+<div class="msg">Kính gửi (anh/chị/cô/chú) (tên khách),
+Gia đình chúng cháu trân trọng kính mời (anh/chị/cô/chú) tới dự tiệc mừng lễ thành hôn của <%= G %> và <%= B %>.
+Thời gian: <%= gio %>, ngày <%= wd %>.
+Địa điểm: <%= place %>.
+Thiệp mời trực tuyến: <%= link %>
+Sự hiện diện của (anh/chị/cô/chú) là niềm vinh hạnh của gia đình chúng cháu.</div>
+
+<h2>3. Nhắc lịch trước 2–3 ngày</h2>
+<div class="msg">(Tên khách) ơi, chỉ còn vài ngày nữa là tới tiệc cưới của <%= G %> & <%= B %> rồi 🎉
+⏰ <%= gio %> – <%= wd %>
+📍 <%= place %>
+Bản đồ và chỗ gửi xe xem trong thiệp nhé: <%= link %>
+Hẹn gặp (tên khách) ở đó!</div>
+
+<h2>4. Hướng dẫn đường đi, gửi xe</h2>
+<div class="msg">Thông tin đường đi tới tiệc cưới <%= G %> & <%= B %>:
+📍 <%= place %>
+🚗 Gửi xe: (vị trí bãi gửi xe / hầm xe của nhà hàng)
+🚪 Sảnh: (tên sảnh, tầng)
+Mở bản đồ trong thiệp để chỉ đường tự động: <%= link %>
+Cần hỗ trợ cứ gọi: (số điện thoại người đón khách).</div>
+
+<h2>5. Cảm ơn sau đám cưới</h2>
+<div class="msg">Cảm ơn (tên khách) đã tới chung vui và gửi những lời chúc thật ấm áp cho tụi mình trong ngày cưới 💕
+Sự có mặt của (tên khách) làm ngày hôm ấy trọn vẹn hơn rất nhiều. Tụi mình gửi tặng vài tấm ảnh kỷ niệm nhé!
+– <%= G %> & <%= B %></div>

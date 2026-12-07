@@ -36,14 +36,14 @@ function createApp() {
         useDefaults: true,
         directives: {
           'default-src': ["'self'"],
-          'script-src': ["'self'"],
-          'style-src': ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com'],
+          'script-src': ["'self'", 'https://accounts.google.com/gsi/client'],
+          'style-src': ["'self'", "'unsafe-inline'", 'https://fonts.googleapis.com', 'https://accounts.google.com/gsi/style'],
           'font-src': ["'self'", 'https://fonts.gstatic.com', 'data:'],
           'img-src': ["'self'", 'data:', 'blob:', 'https:'],
           'media-src': ["'self'", 'https:', 'blob:'],
-          'frame-src': ["'self'", 'https://maps.google.com', 'https://www.google.com', 'https://www.youtube-nocookie.com', 'https://www.youtube.com'],
+          'frame-src': ["'self'", 'https://accounts.google.com/gsi/', 'https://maps.google.com', 'https://www.google.com', 'https://www.youtube-nocookie.com', 'https://www.youtube.com'],
           'frame-ancestors': ["'self'"],
-          'connect-src': ["'self'"],
+          'connect-src': ["'self'", 'https://accounts.google.com/gsi/'],
           'form-action': ["'self'", 'https://accounts.google.com', 'https://www.facebook.com'],
           'upgrade-insecure-requests': config.isProd ? [] : null,
         },
@@ -92,6 +92,8 @@ function createApp() {
   app.use(require('./routes/auth'));
   app.use(require('./routes/dashboard'));
   app.use(require('./routes/billing'));
+  app.use(require('./routes/plan'));
+  app.use(require('./routes/vendors'));
   app.use('/quan-tri', require('./routes/admin'));
 
   // 404

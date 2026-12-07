@@ -199,6 +199,52 @@ const MIGRATIONS = [
       index('ux_upload_blobs_file', 'upload_blobs', 'file', true),
     ],
   },
+  {
+    // Plan Cưới (07/12/2026): mỗi người dùng một bản kế hoạch đám cưới dạng JSON
+    id: '005_wedding_plans',
+    steps: [
+      table('wedding_plans', {
+        id: T.id,
+        user_id: [T.ref, 'NOT NULL'],
+        data: [T.text, 'NOT NULL'],
+        updated_at: [T.big, 'NOT NULL'],
+      }),
+      index('ux_wedding_plans_user', 'wedding_plans', 'user_id', true),
+    ],
+  },
+  {
+    // Danh bạ nhà cung cấp dịch vụ cưới (07/12/2026)
+    id: '006_vendors',
+    steps: [
+      table('vendors', {
+        id: T.id,
+        slug: [T.str(90), 'NOT NULL'],
+        category: [T.str(30), 'NOT NULL'],
+        name: [T.str(150), 'NOT NULL'],
+        province: [T.str(40), 'NOT NULL'],
+        district: T.str(100),
+        address: T.str(220),
+        phone: T.str(20),
+        zalo: T.str(20),
+        facebook: T.str(320),
+        website: T.str(320),
+        email: T.str(130),
+        price_from: T.big,
+        price_note: T.str(100),
+        description: T.text,
+        photos: T.text,
+        status: [T.str(12), 'NOT NULL'],
+        featured: [T.int, 'NOT NULL DEFAULT 0'],
+        views: [T.int, 'NOT NULL DEFAULT 0'],
+        owner_user_id: T.ref,
+        created_at: [T.big, 'NOT NULL'],
+        updated_at: [T.big, 'NOT NULL'],
+      }),
+      index('ux_vendors_slug', 'vendors', 'slug', true),
+      index('ix_vendors_list', 'vendors', 'status, category, province'),
+      index('ix_vendors_owner', 'vendors', 'owner_user_id'),
+    ],
+  },
 ];
 
 async function migrate({ log = console.log } = {}) {

@@ -6,7 +6,7 @@ const bcrypt = require('bcryptjs');
 const rateLimit = require('express-rate-limit');
 const db = require('../db');
 const config = require('../config');
-const { createUser, normEmail, socialEnabled } = require('../auth');
+const { createUser, normEmail, socialEnabled, upsertSocial } = require('../auth');
 const { sendMail } = require('../services/mailer');
 const { clean } = require('../services/util');
 
@@ -140,6 +140,31 @@ router.get('/auth/google/callback', socialFail('google'), (req, res, next) => {
     req.session.returnTo = returnTo;
     afterLogin(req, res);
   });
+});
+
+// Nút Google hiện sẵn tên tài khoản (Google Identity Services): trình duyệt gửi ID token, server xác minh qua Google
+router.post('/auth/google/token', limiter, async (req, res) => {
+  if (!socialEnabled.google) return res.status(400).json({ error: 'Đăng nhập Google chưa được kích hoạt.' });
+  const token = String((req.body && req.body.credential) || '');
+  if (!token || token.length > 4096) return res.status(400).json({ error: 'Thiếu thông tin đăng nhập Google.' });
+  try {
+    const r2 = await fetch('https://oauth2.googleapis.com/tokeninfo?id_token=' + encodeURIComponent(token));
+    const info = r2.ok ? await r2.json() : null;
+    const valid = info && info.aud === config.google.clientID &&
+      ['accounts.google.com', 'https://accounts.google.com'].includes(info.iss) &&
+      Number(info.exp) * 1000 > Date.now() && String(info.email_verified) === 'true' && info.sub;
+    if (!valid) return res.status(401).json({ error: 'Không xác minh được tài khoản Google. Vui lòng thử lại.' });
+    const user = await upsertSocial('google', { id: info.sub, displayName: info.name, emails: [{ value: info.email }], photos: info.picture ? [{ value: info.picture }] : [] });
+    const returnTo = req.session.returnTo;
+    req.login(user, (e) => {
+      if (e) return res.status(500).json({ error: 'Đăng nhập lỗi, vui lòng thử lại.' });
+      delete req.session.returnTo;
+      res.json({ to: returnTo && returnTo.startsWith('/') && !returnTo.startsWith('//') ? returnTo : '/tai-khoan' });
+    });
+  } catch (e) {
+    console.error('[SOBA] Google token', e.message);
+    res.status(502).json({ error: 'Không kết nối được Google, vui lòng thử lại.' });
+  }
 });
 
 router.get('/auth/facebook', socialFail('facebook'), passport.authenticate('facebook', { scope: ['email'] }));

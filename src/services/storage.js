@@ -63,6 +63,9 @@ function selfHeal(req, res, next) {
 /** Mọi tệp /uploads/... mà các thiệp đang dùng */
 async function referencedFiles() {
   const rows = await db.all('SELECT data FROM cards');
+  // Ảnh của danh bạ nhà cung cấp cũng cần được khôi phục sau mỗi lần deploy
+  const vendorRows = await db.all('SELECT photos AS data FROM vendors').catch(() => []);
+  rows.push(...vendorRows);
   const set = new Set();
   for (const r of rows) for (const u of String(r.data || '').match(/\/uploads\/[\w./-]+/g) || []) set.add(u.slice('/uploads/'.length));
   return set;

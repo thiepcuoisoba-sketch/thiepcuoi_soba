@@ -1,0 +1,102 @@
+<link rel="stylesheet" href="/css/vendors.css?v=<%= assetVersion %>">
+<section class="vd-hero">
+  <div class="vd-wrap">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Trang chủ</a><span>/</span><a href="/plan-cuoi">Plan Cưới</a><span>/</span><span>Nhà cung cấp</span></nav>
+    <div class="vd-hero-top">
+      <div>
+        <h1 class="h1">Khám phá <span class="accent-italic">nhà cung cấp cưới</span></h1>
+        <p class="lead">Nhà hàng, studio, váy cưới, trang điểm, tráp ăn hỏi, xe hoa… Xem ảnh, giá tham khảo và liên hệ trực tiếp – lưu lại để so sánh trước khi chốt.</p>
+      </div>
+      <div class="vd-hero-act">
+        <a class="btn btn-outline btn-sm" href="/nha-cung-cap/dang-ky">＋ Đăng ký nhà cung cấp</a>
+      </div>
+    </div>
+
+    <nav class="vd-cats" aria-label="Danh mục">
+      <a class="vd-cat" href="<%= qs({ dm: '', trang: '' }) %>" <%- !cat ? 'aria-current="true"' : '' %>><span class="vd-cat-ic">💞</span>Tất cả</a>
+      <% V.CATEGORIES.forEach(function (c) { %>
+        <a class="vd-cat" href="<%= qs({ dm: c.key, trang: '' }) %>" <%- cat === c.key ? 'aria-current="true"' : '' %>><span class="vd-cat-ic"><%= c.icon %></span><%= c.name %><% if (counts[c.key]) { %> <small>(<%= counts[c.key] %>)</small><% } %></a>
+      <% }) %>
+    </nav>
+
+    <form class="vd-bar" method="get" action="/nha-cung-cap" role="search">
+      <% if (cat) { %><input type="hidden" name="dm" value="<%= cat %>"><% } %>
+      <input type="search" name="q" value="<%= q %>" placeholder="Tìm theo tên, quận huyện hoặc tỉnh thành…" aria-label="Tìm nhà cung cấp">
+      <select name="tinh" aria-label="Tỉnh, thành phố" data-auto-submit>
+        <option value="">Toàn quốc</option>
+        <% V.PROVINCES.forEach(function (p) { %><option value="<%= p.slug %>" <%= prov === p.slug ? 'selected' : '' %>><%= p.name %></option><% }) %>
+      </select>
+      <button class="btn btn-primary" type="submit">Tìm</button>
+    </form>
+  </div>
+</section>
+
+<section class="vd-wrap">
+  <div class="vd-meta">
+    <div>
+      <b><%= total.toLocaleString('vi-VN') %> nhà cung cấp</b>
+      <% if (prov) { %> <a class="vd-chip" href="<%= qs({ tinh: '', trang: '' }) %>">📍 <%= V.PROV[prov].name %> ✕</a><% } %>
+      <% if (q) { %> <a class="vd-chip" href="<%= qs({ q: '', trang: '' }) %>">“<%= q %>” ✕</a><% } %>
+      <% if (savedView) { %> <a class="vd-chip" href="<%= qs({ ids: '', trang: '' }) %>">♥ Đã lưu ✕</a><% } %>
+    </div>
+    <div class="vd-hero-act">
+      <button class="btn btn-outline btn-sm vd-near" type="button" data-near>📍 Gần tôi</button>
+      <a class="btn btn-outline btn-sm" href="/nha-cung-cap" data-vfav-link hidden>♥ Đã lưu (<span data-vfav-n>0</span>)</a>
+    </div>
+  </div>
+  <p class="vd-msg is-err" data-near-msg hidden></p>
+
+  <% if (!vendors.length) { %>
+    <div class="vd-empty">
+      <div style="font-size:40px">🔎</div>
+      <h2>Chưa có nhà cung cấp phù hợp<% if (prov) { %> tại <%= V.PROV[prov].name %><% } %></h2>
+      <p>SOBA đang mời thêm các nhà cung cấp uy tín tham gia. Trong lúc chờ, bạn có thể tìm ngay trên Google Maps quanh khu vực của mình, hoặc đăng ký nếu bạn là nhà cung cấp.</p>
+      <div class="vd-hero-act">
+        <a class="btn btn-primary" href="<%= mapsUrl %>" target="_blank" rel="noopener">Tìm <%= cat ? V.CAT[cat].name.toLowerCase() : 'dịch vụ cưới' %> trên Google Maps</a>
+        <a class="btn btn-outline" href="/nha-cung-cap/dang-ky">Đăng ký nhà cung cấp</a>
+      </div>
+    </div>
+  <% } else { %>
+    <div class="vd-grid">
+      <% vendors.forEach(function (v) { %>
+        <article class="vd-card" data-vendor="<%= v.id %>">
+          <a class="vd-card-img" href="/nha-cung-cap/<%= v.slug %>">
+            <% if (v.cover) { %><img src="<%= v.cover %>" alt="<%= v.name %> – <%= v.cat.name %> <%= v.provinceName %>" loading="lazy"><% } %>
+            <% if (v.featured) { %><span class="vd-badge">★ Nổi bật</span><% } %>
+          </a>
+          <div class="vd-card-body">
+            <span class="vd-card-sub"><%= v.cat.name %> · <%= v.area %></span>
+            <a class="vd-card-name" href="/nha-cung-cap/<%= v.slug %>"><%= v.name %></a>
+            <span class="vd-card-price"><% if (v.price_from) { %>Từ <b><%= vnd(v.price_from) %></b><%= v.price_note ? ' · ' + v.price_note : '' %><% } else { %><%= v.price_note || 'Liên hệ để nhận báo giá' %><% } %></span>
+            <div class="vd-card-act">
+              <button class="vd-btn" type="button" data-cmp="<%= v.id %>">⚖ <span>So sánh</span></button>
+              <button class="vd-btn vd-heart" type="button" data-vfav="<%= v.id %>" aria-label="Lưu <%= v.name %>">♡</button>
+            </div>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+    <% if (pages > 1) { %>
+      <nav class="vd-pager" aria-label="Trang">
+        <% for (var i = 1; i <= pages; i++) { if (i === page) { %><span><%= i %></span><% } else if (i <= 2 || i > pages - 2 || Math.abs(i - page) <= 1) { %><a href="<%= qs({ trang: i > 1 ? String(i) : '' }) %>"><%= i %></a><% } else if (Math.abs(i - page) === 2) { %><a aria-disabled="true">…</a><% } } %>
+      </nav>
+    <% } %>
+  <% } %>
+
+  <div class="vd-promo">
+    <div>
+      <h3>🗺️ Xem thêm quanh bạn trên Google Maps</h3>
+      <p>Mở Google Maps với từ khoá <b><%= cat ? V.CAT[cat].maps : 'dịch vụ cưới hỏi' %></b><%= prov ? ' tại ' + V.PROV[prov].name : ' gần vị trí của bạn' %> để xem thêm địa điểm, đánh giá và đường đi.</p>
+      <a class="btn btn-outline btn-sm" href="<%= mapsUrl %>" target="_blank" rel="noopener">Mở Google Maps</a>
+    </div>
+    <div>
+      <h3>💼 Bạn là nhà cung cấp dịch vụ cưới?</h3>
+      <p>Đăng thông tin, ảnh và cách liên hệ để các cặp đôi đang lên kế hoạch trên SOBA tìm thấy bạn. Miễn phí, duyệt trong 1–2 ngày.</p>
+      <a class="btn btn-primary btn-sm" href="/nha-cung-cap/dang-ky">Đăng ký ngay</a>
+    </div>
+  </div>
+</section>
+
+<div class="vd-cmpbar" data-cmpbar hidden><span>Đã chọn <b data-cmp-n>0</b>/3 để so sánh</span><a href="/nha-cung-cap/so-sanh" data-cmp-go>So sánh</a><button type="button" data-cmp-clear>Bỏ chọn</button></div>
+<script type="application/json" id="vd-provs"><%- JSON.stringify(V.PROVINCES.map(function (p) { return [p.slug, p.lat, p.lng, p.name]; })).split('<').join('\\u003c') %></script>
+<script src="/js/vendors.js?v=<%= assetVersion %>" defer></script>

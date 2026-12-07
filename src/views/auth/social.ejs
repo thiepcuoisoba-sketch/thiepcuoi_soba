@@ -1,6 +1,13 @@
 <% if (socialEnabled.google || socialEnabled.facebook) { %>
 <div class="grid" style="gap:10px;margin-bottom:20px">
-  <% if (socialEnabled.google) { %><a class="btn btn-social" href="/auth/google"><svg class="ic"><use href="#i-google"/></svg>Tiếp tục với Google</a><% } %>
+  <% if (socialEnabled.google) { %>
+    <%# Nút Google Identity Services: hiện sẵn tên + email tài khoản Google trên trình duyệt; nếu không tải được thì dùng link chuyển hướng bên dưới %>
+    <div class="gsi-box" data-gsi data-client="<%= socialEnabled.googleClientId %>" data-csrf="<%= csrfToken %>" data-text="<%= typeof gsiText !== 'undefined' ? gsiText : 'continue_with' %>"></div>
+    <p class="gsi-err small" data-gsi-err hidden></p>
+    <a class="btn btn-social" href="/auth/google" data-gsi-fallback><svg class="ic"><use href="#i-google"/></svg>Tiếp tục với Google</a>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <script src="/js/gsi.js?v=<%= assetVersion %>" defer></script>
+  <% } %>
   <% if (socialEnabled.facebook) { %><a class="btn btn-social btn-facebook" href="/auth/facebook"><svg class="ic"><use href="#i-facebook"/></svg>Tiếp tục với Facebook</a><% } %>
 </div>
 <div class="divider" style="margin-bottom:20px">hoặc dùng email</div>

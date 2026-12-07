@@ -1,0 +1,35 @@
+<link rel="stylesheet" href="/css/plan.css?v=<%= assetVersion %>">
+<section class="pl-hero">
+  <div class="container container-sm">
+    <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Trang chủ</a><span>/</span><a href="/plan-cuoi">Plan Cưới</a><span>/</span><span>Xem tuổi vợ chồng</span></nav>
+    <h1 class="h1">Xem tuổi <span class="accent-italic">vợ chồng</span></h1>
+    <p class="lead">Nhập ngày sinh dương lịch của hai bạn. SOBA đổi sang năm âm lịch và so sánh ba yếu tố thường dùng: ngũ hành mệnh (nạp âm), thiên can và địa chi.</p>
+  </div>
+</section>
+<section class="section pl-section">
+  <div class="container container-sm">
+    <form class="pt-form pl-card" id="xt-form">
+      <div class="pl-grid">
+        <label class="pl-field"><span>Ngày sinh của chồng *</span><input class="pl-in" id="xt-groom" type="date" min="1940-01-01" max="2015-12-31" required></label>
+        <label class="pl-field"><span>Ngày sinh của vợ *</span><input class="pl-in" id="xt-bride" type="date" min="1940-01-01" max="2015-12-31" required></label>
+      </div>
+      <button class="btn btn-primary btn-lg" type="submit" style="margin-top:16px">Xem tuổi</button>
+      <p class="pl-muted" style="margin:10px 0 0">Kết quả mang tính tham khảo theo quan niệm dân gian. SOBA không lưu ngày sinh của bạn.</p>
+    </form>
+    <div id="xt-out" class="pt-out" aria-live="polite"></div>
+
+    <div class="prose pt-prose">
+      <h2>Ba yếu tố được so sánh</h2>
+      <ul>
+        <li><b>Ngũ hành mệnh (nạp âm):</b> mỗi cặp năm can chi có một mệnh Kim, Mộc, Thủy, Hỏa hoặc Thổ. Hai mệnh tương sinh (Kim sinh Thủy, Thủy sinh Mộc, Mộc sinh Hỏa, Hỏa sinh Thổ, Thổ sinh Kim) được xem là tốt nhất, cùng mệnh là bình hoà, tương khắc thì cần lưu ý.</li>
+        <li><b>Thiên can:</b> các cặp Giáp – Kỷ, Ất – Canh, Bính – Tân, Đinh – Nhâm, Mậu – Quý là tương hợp; các cặp cách nhau 6 can (như Giáp – Canh) là tương phá.</li>
+        <li><b>Địa chi (con giáp):</b> Tam hợp (Thân – Tý – Thìn, Dần – Ngọ – Tuất, Tỵ – Dậu – Sửu, Hợi – Mão – Mùi) và Lục hợp được xem là tốt; Lục xung, Lục hại cần lưu ý.</li>
+      </ul>
+      <h2>Không hợp tuổi thì sao?</h2>
+      <p>Xem tuổi là nét văn hoá để các gia đình thêm yên tâm, không quyết định hạnh phúc của hai người. Nhiều cặp "khắc tuổi" vẫn sống rất hạnh phúc nhờ sự thấu hiểu và nhường nhịn. Nếu gia đình băn khoăn, có thể chọn năm cưới, ngày giờ cưới thật đẹp để hoá giải.</p>
+      <p><a href="/plan-cuoi/kim-lau">→ Tính Kim Lâu cho năm cưới</a> · <a href="/plan-cuoi">→ Lập kế hoạch đám cưới với Plan Cưới</a></p>
+    </div>
+  </div>
+</section>
+<script src="/js/cv-render.js?v=<%= assetVersion %>" defer></script>
+<script src="/js/plan-tools.js?v=<%= assetVersion %>" defer></script>

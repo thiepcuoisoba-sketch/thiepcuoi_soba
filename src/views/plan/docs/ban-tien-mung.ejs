@@ -1,0 +1,26 @@
+<p>Tài liệu cho người trông bàn nhận tiền mừng tại tiệc cưới của <%= G %> và <%= B %>. Nên có 2 người cùng trông bàn: một người nhận và ghi sổ, một người giữ thùng.</p>
+<h2>Chuẩn bị</h2>
+<ul class="check">
+  <li><span class="box"></span>Thùng mừng cưới có khoá (hoặc túi kéo khoá), chìa khoá do một người giữ.</li>
+  <li><span class="box"></span>Sổ ghi tiền mừng, 2 bút, phong bì trống cho khách quên mang.</li>
+  <li><span class="box"></span>Mã QR mừng cưới in sẵn (lấy trong thiệp SOBA) để khách chuyển khoản.</li>
+  <li><span class="box"></span>Danh sách khách dự kiến (in từ file Excel khách mời) để dễ đối chiếu.</li>
+</ul>
+<h2>Trong lúc nhận</h2>
+<ul class="check">
+  <li><span class="box"></span>Cảm ơn khách, mời ghi tên vào sổ hoặc ghi giúp: tên, mối quan hệ (bạn chú rể / đồng nghiệp cô dâu…).</li>
+  <li><span class="box"></span>Không mở phong bì tại bàn; viết tên khách lên phong bì chưa có tên.</li>
+  <li><span class="box"></span>Không rời bàn khi chỉ có một người; đổi ca phải bàn giao thùng tận tay.</li>
+  <li><span class="box"></span>Khách mừng quà hiện vật: ghi vào sổ, để riêng một chỗ có người trông.</li>
+</ul>
+<h2>Bàn giao cuối buổi</h2>
+<ul class="check">
+  <li><span class="box"></span>Khoá thùng, giao cho người được gia đình chỉ định (ghi tên: …………………………).</li>
+  <li><span class="box"></span>Giao kèm sổ ghi chép và quà hiện vật; hai bên cùng ký xác nhận.</li>
+  <li><span class="box"></span>Hôm sau, gia đình kiểm đếm và đối chiếu với sổ cùng lịch sử chuyển khoản.</li>
+</ul>
+<h2>Sổ ghi nhanh</h2>
+<table>
+  <thead><tr><th style="width:44px">STT</th><th>Tên khách</th><th>Quan hệ</th><th>Ghi chú</th></tr></thead>
+  <tbody><% for (var n = 1; n <= 15; n++) { %><tr><td><%= n %></td><td></td><td></td><td></td></tr><% } %></tbody>
+</table>

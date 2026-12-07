@@ -692,3 +692,9 @@ a:hover .show-photo img, .xc-thumb:hover .show-photo img { transform: scale(1.04
 .gl-title { font-size: 20px; margin: 0 0 4px; }
 .gl-sub { margin: 0; color: var(--ink-2); font-size: 14px; }
 .gl-note { margin: 0; color: var(--ink-2); }
+
+/* Nút đăng nhập Google (GIS) */
+.gsi-box { display: flex; justify-content: center; }
+.gsi-box:empty { display: none; }
+.btn[hidden], [data-gsi-fallback][hidden] { display: none !important; }
+.gsi-err { color: var(--danger, #c0392b); text-align: center; margin: 0; }

@@ -3,6 +3,10 @@
     <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Trang chủ</a><span>/</span><span>Bảng giá</span></nav>
     <h1 class="h1" style="font-size:clamp(34px,5vw,56px)">Bảng giá <span class="accent-italic">gói dịch vụ</span></h1>
     <p class="lead">Thanh toán một lần bằng mã QR, kích hoạt tự động trong khoảng 1 phút. Không tự động gia hạn.</p>
+    <a class="pr-offer" href="#plan-cuoi">
+      <span class="pr-offer-ic" aria-hidden="true">🎁</span>
+      <span><b>Ưu đãi mới: mua gói Basic hoặc Premium tặng kèm trọn bộ Plan Cưới</b><small>Việc cần làm 6 giai đoạn · ngân sách chia hai nhà · bảng nhà cung cấp · tính mâm cỗ · 8 tài liệu in ngày cưới · file Excel khách mời – không mất thêm phí.</small></span>
+    </a>
   </div>
 </section>
 <section class="section" style="padding-top:32px">
@@ -22,8 +26,9 @@
         <% } else { %>
           <a class="btn <%= p.popular ? 'btn-primary' : 'btn-outline' %> btn-block" href="<%= user ? '/nang-cap?goi=' + p.key : '/dang-ky' %>"><%= isCurrent ? 'Gia hạn gói' : 'Nâng cấp ' + p.name %></a>
         <% } %>
+        <% if (p.features.plan) { %><a class="pr-gift" href="#plan-cuoi">🎁 <span><b>Tặng kèm trọn bộ Plan Cưới</b><small>50 việc cần làm · ngân sách hai nhà · nhà cung cấp · 8 tài liệu in · file Excel khách mời</small></span></a><% } else { %><a class="pr-gift pr-gift-free" href="/plan-cuoi">✨ <span><b>Dùng thử Plan Cưới</b><small>Đếm ngược, Kim Lâu, xem tuổi, việc giai đoạn 1, 5 khoản chi</small></span></a><% } %>
         <ul class="price-list">
-          <% COMPARE_ROWS.filter(function (r) { return !r.group; }).forEach(function (r) { var v = r.get(p); %>
+          <% COMPARE_ROWS.filter(function (r) { return !r.group && !r.plan; }).forEach(function (r) { var v = r.get(p); %>
             <li class="<%= v === false ? 'off' : '' %>"><svg class="ic"><use href="#i-<%= v === false ? 'minus' : 'check' %>"/></svg><span><%= v === true || v === false ? r.label : r.label + ': ' + v %></span></li>
           <% }) %>
         </ul>
@@ -41,7 +46,7 @@
         <thead><tr><th scope="col">Hạng mục</th><% Object.values(PLANS).forEach(function (p) { %><th scope="col"><%= p.name %></th><% }) %></tr></thead>
         <tbody>
           <% COMPARE_ROWS.forEach(function (r) { %>
-            <% if (r.group) { %><tr class="group-row"><td colspan="4"><%= r.group %></td></tr>
+            <% if (r.group) { %><tr class="group-row" <%- r.group.indexOf('Plan') === 0 ? 'id="plan-cuoi"' : '' %>><td colspan="4"><%= r.group %></td></tr>
             <% } else { %>
             <tr><th scope="row" style="font-weight:500"><%= r.label %></th>
               <% Object.values(PLANS).forEach(function (p) { var v = r.get(p); %>
