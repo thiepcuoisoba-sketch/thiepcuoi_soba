@@ -148,11 +148,13 @@ const time = (v) => (typeof v === 'string' && /^\d{2}:\d{2}$/.test(v) ? v : '');
 const id = (v) => (typeof v === 'string' && /^[a-z0-9_]{1,24}$/i.test(v) ? v : '');
 const arr = (v) => (Array.isArray(v) ? v : []);
 const obj = (v) => (v && typeof v === 'object' && !Array.isArray(v) ? v : {});
+// Tỉnh tổ chức cưới (dùng để gợi ý nhà cung cấp gần) – danh sách lấy từ danh bạ nhà cung cấp
+const PROV_SLUGS = new Set(require('./vendors').PROVINCES.map((p) => p.slug));
 const STAGE_OF = Object.fromEntries(TASKS.map((t) => [t.id, t.s]));
 
 function cleanInfo(i) {
   i = obj(i);
-  const out = { date: date(i.date), time: time(i.time), budget: num(i.budget) };
+  const out = { date: date(i.date), time: time(i.time), budget: num(i.budget), province: PROV_SLUGS.has(i.province) ? i.province : '' };
   const texts = [['groom', 60], ['bride', 60], ['venue', 160], ['address', 200], ['groomFather', 60], ['groomMother', 60], ['brideFather', 60], ['brideMother', 60], ['mc', 60], ['link', 200]];
   for (const [k, n] of texts) out[k] = str(i[k], n);
   return out;

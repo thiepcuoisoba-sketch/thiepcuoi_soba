@@ -44,7 +44,8 @@ async function savePlan(user, plan) {
   else await db.run('INSERT INTO wedding_plans (user_id, data, updated_at) VALUES (?, ?, ?)', [user.id, data, now]);
 }
 
-const CONSTS = { STAGES: WP.STAGES, TASKS: WP.TASKS, BUDGET_CATS: WP.BUDGET_CATS, VENDOR_GROUPS: WP.VENDOR_GROUPS, VENDOR_STATUS: WP.VENDOR_STATUS, DEFAULT_DAYPLAN: WP.DEFAULT_DAYPLAN, DOCS: WP.DOCS, TRIAL: WP.TRIAL };
+const VS = require('../services/vendors');
+const CONSTS = { PROVINCES: VS.PROVINCES.map((p) => [p.slug, p.name]), VCATS: VS.CATEGORIES.map((c) => [c.key, c.name, c.icon, c.planKey]), STAGES: WP.STAGES, TASKS: WP.TASKS, BUDGET_CATS: WP.BUDGET_CATS, VENDOR_GROUPS: WP.VENDOR_GROUPS, VENDOR_STATUS: WP.VENDOR_STATUS, DEFAULT_DAYPLAN: WP.DEFAULT_DAYPLAN, DOCS: WP.DOCS, TRIAL: WP.TRIAL };
 
 router.get('/plan-cuoi', async (req, res) => {
   const mode = WP.access(req.user);

@@ -72,6 +72,28 @@ router.get('/nha-cung-cap', async (req, res) => {
   });
 });
 
+// ===== Gợi ý cho Plan cưới: ưu tiên đúng tỉnh, bỏ các danh mục đã chốt =====
+router.get('/api/nha-cung-cap/goi-y', async (req, res) => {
+  const prov = V.PROV[req.query.tinh] ? req.query.tinh : '';
+  const skip = String(req.query.bo || '').split(',').filter((k) => V.CAT[k]).slice(0, 20);
+  const where = ["status = 'approved'"];
+  const args = [];
+  if (skip.length) { where.push(`category NOT IN (${skip.map(() => '?').join(',')})`); args.push(...skip); }
+  const rows = await db.all(
+    `SELECT * FROM vendors WHERE ${where.join(' AND ')} ORDER BY ${prov ? '(province = ?) DESC, ' : ''}featured DESC, updated_at DESC LIMIT 40`,
+    prov ? [...args, prov] : args
+  );
+  // Xen kẽ danh mục để gợi ý đa dạng (mỗi danh mục tối đa 2)
+  const per = {};
+  const items = [];
+  for (const r of rows.map(V.view)) {
+    if ((per[r.category] = (per[r.category] || 0) + 1) > 2) continue;
+    items.push({ slug: r.slug, name: r.name, cover: r.cover, cat: r.cat.name, icon: r.cat.icon, area: r.area, near: Boolean(prov && r.province === prov), price: priceText(r) });
+    if (items.length >= 8) break;
+  }
+  res.set('Cache-Control', 'public, max-age=120').json({ items, maps: V.mapsSearch('', prov) });
+});
+
 // ===== So sánh (tối đa 3) =====
 router.get('/nha-cung-cap/so-sanh', async (req, res) => {
   const ids = String(req.query.ids || '').split(',').map((x) => parseInt(x, 10)).filter((x) => x > 0).slice(0, 3);

@@ -13,7 +13,7 @@
 
   function empty() {
     return {
-      info: { groom: '', bride: '', date: '', time: '', venue: '', address: '', budget: 0, groomFather: '', groomMother: '', brideFather: '', brideMother: '', mc: '', link: '' },
+      info: { groom: '', bride: '', date: '', time: '', venue: '', address: '', budget: 0, groomFather: '', groomMother: '', brideFather: '', brideMother: '', mc: '', link: '', province: '' },
       done: {}, custom: [], hidden: [], expenses: [], catBudget: {}, vendors: {}, appts: [], dayplan: [], gifts: [],
       guests: { trai: 0, gai: 0, perTable: 10, reserve: 10, pricePerTable: 0, giftAvg: 0 },
     };
@@ -204,6 +204,13 @@
       field('Giờ đón khách', 'time', 'time'),
       field('Nhà hàng / nơi tổ chức', 'venue', null, 'VD: Trung tâm tiệc cưới …'),
       field('Địa chỉ', 'address', null, 'Số nhà, đường, quận/huyện'),
+      (function () {
+        var sel = h('select', { class: 'pl-in' }, [h('option', { value: '', text: '– Chọn tỉnh, thành –' })].concat((C.PROVINCES || []).map(function (p) {
+          return h('option', { value: p[0], selected: P.info.province === p[0] ? true : null, text: p[1] });
+        })));
+        sel.addEventListener('change', function () { P.info.province = sel.value; save(); render(); });
+        return h('label', { class: 'pl-field' }, [h('span', { text: 'Tỉnh, thành tổ chức cưới' }), sel]);
+      })(),
       budget,
       field('Link thiệp cưới online', 'link', 'url', 'https://thiepcuoisoba.com/t/…'),
       field('Bố chú rể', 'groomFather', null, 'Ông …'),
@@ -274,6 +281,7 @@
         ul2,
       ]));
     }
+    body.appendChild(suggestBox());
     body.appendChild(h('section', { class: 'pl-card pl-shortcuts' }, [
       h('h2', { text: 'Công cụ cho đám cưới' }),
       h('div', { class: 'pl-sc-grid' }, [
@@ -283,6 +291,54 @@
         h('a', { href: '/danh-sach-khach-moi' }, [h('span', { text: '📊' }), h('b', { text: 'File Excel khách mời' }), h('small', { text: 'Danh sách & số mâm cỗ' })]),
       ]),
     ]));
+  }
+
+  // ===== Gợi ý nhà cung cấp (từ danh bạ /nha-cung-cap): đúng tỉnh tổ chức cưới, bỏ hạng mục đã đặt cọc =====
+  var suggestCache = {};
+  function suggestBox() {
+    var prov = P.info.province || '';
+    var provName = '';
+    (C.PROVINCES || []).forEach(function (p) { if (p[0] === prov) provName = p[1]; });
+    var bookedPlan = {};
+    Object.keys(P.vendors).forEach(function (k) { if (P.vendors[k].st >= 2) bookedPlan[k] = 1; });
+    var skip = (C.VCATS || []).filter(function (c) { return bookedPlan[c[3]]; }).map(function (c) { return c[0]; });
+    var key = prov + '|' + skip.join(',');
+    var sec = h('section', { class: 'pl-card pl-sug' }, [
+      h('div', { class: 'pl-card-head' }, [
+        h('h2', { text: 'Gợi ý nhà cung cấp' + (provName ? ' tại ' + provName : '') }),
+        h('a', { class: 'pl-link', href: '/nha-cung-cap' + (prov ? '?tinh=' + prov : '') }, ['Xem tất cả →']),
+      ]),
+    ]);
+    if (!prov) {
+      var pick = h('select', { class: 'pl-in', 'aria-label': 'Tỉnh, thành tổ chức cưới' }, [h('option', { value: '', text: '📍 Chọn tỉnh, thành tổ chức cưới để gợi ý gần bạn' })].concat((C.PROVINCES || []).map(function (p) { return h('option', { value: p[0], text: p[1] }); })));
+      pick.addEventListener('change', function () { P.info.province = pick.value; save(); render(); });
+      sec.appendChild(pick);
+    }
+    var list = h('div', { class: 'pl-sug-list' }, [h('p', { class: 'pl-muted', text: 'Đang tải gợi ý…' })]);
+    sec.appendChild(list);
+    var paint = function (data) {
+      list.innerHTML = '';
+      if (!data.items.length) {
+        list.appendChild(h('p', { class: 'pl-muted' }, ['SOBA đang cập nhật nhà cung cấp' + (provName ? ' tại ' + provName : '') + '. Trong lúc chờ, ', h('a', { href: data.maps, target: '_blank', rel: 'noopener', text: 'tìm dịch vụ cưới trên Google Maps' }), ' hoặc ', h('a', { href: '/nha-cung-cap', text: 'xem danh bạ' }), '.']));
+        return;
+      }
+      data.items.forEach(function (v) {
+        list.appendChild(h('a', { class: 'pl-sug-item', href: '/nha-cung-cap/' + v.slug }, [
+          h('span', { class: 'pl-sug-img' }, [v.cover ? h('img', { src: v.cover, alt: '', loading: 'lazy' }) : h('span', { text: v.icon })]),
+          h('small', { text: v.icon + ' ' + v.cat + (v.near ? ' · gần bạn' : ' · ' + v.area) }),
+          h('b', { text: v.name }),
+          h('span', { class: 'pl-sug-price', text: v.price }),
+        ]));
+      });
+    };
+    if (suggestCache[key]) paint(suggestCache[key]);
+    else {
+      fetch('/api/nha-cung-cap/goi-y?tinh=' + encodeURIComponent(prov) + '&bo=' + encodeURIComponent(skip.join(',')), { credentials: 'same-origin' })
+        .then(function (r) { return r.json(); })
+        .then(function (d) { suggestCache[key] = d; paint(d); })
+        .catch(function () { list.innerHTML = ''; list.appendChild(h('p', { class: 'pl-muted', text: 'Chưa tải được gợi ý.' })); });
+    }
+    return sec;
   }
 
   // ===== Tab Việc cần làm =====
@@ -472,6 +528,7 @@
   // ===== Tab Nhà cung cấp =====
   var openVendor = null;
   function renderVendors() {
+    body.appendChild(suggestBox());
     if (!full) { body.appendChild(lockBox('Bảng nhà cung cấp', 'Theo dõi 17 hạng mục: nhà hàng, studio, váy cưới, MC, xe hoa… – trạng thái hỏi giá / đặt cọc / thanh toán đủ, số điện thoại và báo giá ở một nơi.')); body.appendChild(h('p', { class: 'pl-note' }, [h('a', { class: 'btn btn-outline btn-sm', href: '/nha-cung-cap', text: '🔎 Khám phá nhà cung cấp gần bạn' }), ' – xem ảnh, giá tham khảo; trên trang nhà cung cấp bấm “Thêm vào Plan cưới” để ghi vào bảng này.'])); return; }
     body.appendChild(h('p', { class: 'pl-note' }, [h('a', { class: 'btn btn-outline btn-sm', href: '/nha-cung-cap', text: '🔎 Khám phá nhà cung cấp gần bạn' }), ' – xem ảnh, giá tham khảo; trên trang nhà cung cấp bấm “Thêm vào Plan cưới” để ghi vào bảng này.']));
     body.appendChild(h('p', { class: 'pl-note', text: 'Bấm vào từng hạng mục để ghi tên nhà cung cấp, số điện thoại, báo giá và trạng thái. Báo giá đã đặt cọc có thể ghi tiếp sang mục Ngân sách.' }));
