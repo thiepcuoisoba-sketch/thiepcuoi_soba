@@ -1,7 +1,8 @@
 <%
   var byKey = function (k) { return templates.find(function (t) { return t.key === k; }); };
   var cvByKey = function (k) { return photoStarters.find(function (s) { return s.key === k; }); };
-  var heroFan = [cvByKey('hong-pastel-ngot-ngao'), cvByKey('tap-chi-tinh-yeu'), cvByKey('do-son-song-hy')].filter(Boolean);
+  // 3 thẻ đầu trang: mẫu số 2 – số 1 (giữa, nổi nhất) – số 3 theo thứ tự chủ dự án chọn 08/12/2026
+  var heroFan = [cvByKey('hien-nang-xanh-lam'), cvByKey('phong-thu-do-ruou'), cvByKey('song-hy-kim-tuyen')].filter(Boolean);
   var bubbles = [
     ['', 'Nổi bật', 'heart', '#ffe4ea', '#d6456c'],
     ['lang-man', 'Lãng mạn', 'sparkle', '#ffe9f3', '#c94f86'],

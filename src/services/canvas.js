@@ -591,8 +591,11 @@ function pageLocals(card, { owner, guestName = '', preview = false, wishes = [],
 /** Mẫu tông đỏ xen kẽ lên đầu – 04/12/2026 chủ dự án đổi sang các mẫu đỏ mới thay cho mẫu đỏ cũ */
 // 08/12/2026: thêm 2 mẫu đỏ mới a65, a66 lên đầu nhóm
 const RED_KEYS = ['song-hy-kim-tuyen', 'phong-thu-do-ruou', 'song-hy-do-tham', 'tim-do-ruc-ro', 'love-story-do-son', 'do-son-song-hy', 'do-do-chu-vang', 'hoa-hong-do'];
+// 08/12/2026: chủ dự án đánh số thứ tự 6 mẫu đứng đầu (trang chủ, kho mẫu, trang chọn mẫu)
+const PIN_KEYS = ['phong-thu-do-ruou', 'hien-nang-xanh-lam', 'song-hy-kim-tuyen', 'tinh-ca-trang-den', 'moc-lan-trang', 'cam-thach-ngoc-bich'];
 function orderedStarters() {
-  const list = STARTERS.map((s, i) => ({ s, i }))
+  const pinned = PIN_KEYS.map((k) => STARTERS.find((s) => s.key === k)).filter(Boolean);
+  const list = STARTERS.filter((s) => !PIN_KEYS.includes(s.key)).map((s, i) => ({ s, i }))
     .sort((a, b) => Number(b.s.featured || 0) - Number(a.s.featured || 0) || a.i - b.i)
     .map((x) => x.s);
   const reds = RED_KEYS.map((k) => list.find((s) => s.key === k)).filter(Boolean);
@@ -604,8 +607,8 @@ function orderedStarters() {
     out.push(reds.shift());
     out.push(...rest.splice(0, 2));
   }
-  return out.concat(rest);
+  return pinned.concat(out, rest);
 }
 
 module.exports = {
-  RED_KEYS, orderedStarters, coupleNames, stripWishes, pageLocals, W, FONTS, WIDGETS, LIMITS, BANKS, OPENERS, FALLS, SONGS, songUrl, STARTERS, starterOf, blankDoc, sanitizeDoc, parseDoc, viewDoc, docFontsUrl, safeJson };
+  RED_KEYS, PIN_KEYS, orderedStarters, coupleNames, stripWishes, pageLocals, W, FONTS, WIDGETS, LIMITS, BANKS, OPENERS, FALLS, SONGS, songUrl, STARTERS, starterOf, blankDoc, sanitizeDoc, parseDoc, viewDoc, docFontsUrl, safeJson };
