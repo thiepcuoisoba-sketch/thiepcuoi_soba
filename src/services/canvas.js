@@ -98,10 +98,16 @@ const OPENERS = [
   // Thêm 08/12/2026: thẻ "Thân mời" giữa nền màu, hoạ tiết bay (tham khảo chungdoi.com – vẽ lại)
   { key: 'thanmoi', name: 'Thẻ “Thân mời” – tim bay' },
   { key: 'thanmoihy', name: 'Thẻ “Thân mời” – chữ Hỷ bay' },
+  // 08/12/2026: 4 kiểu mở mượt (cửa trượt / thẻ rút khỏi phong bì / lỗ tròn nở ra)
+  { key: 'cuaan', name: 'Cửa giấy ấn Hỷ – hai cánh trượt' },
+  { key: 'cuaantim', name: 'Cửa giấy ấn tim – hai cánh trượt' },
+  { key: 'phongbi', name: 'Thẻ ảnh rút khỏi phong bì – mở vòng tròn' },
+  { key: 'vomkinh', name: 'Cửa vòm kính ngọc trai' },
+  { key: 'ovalsang', name: 'Khung bầu dục loé sáng – mở vòng tròn' },
 ];
 const OPENER_KEYS = OPENERS.map((o) => o.key);
 // spin: xoay liên tục (đĩa nhạc) – chạy khi nhạc đang phát
-const ANIMS = ['none', 'fade', 'up', 'down', 'left', 'right', 'zoom', 'rise', 'spin'];
+const ANIMS = ['none', 'fade', 'up', 'down', 'left', 'right', 'zoom', 'rise', 'spin', 'blur', 'pop', 'write', 'curtain', 'sweep', 'slowzoom'];
 // blur: ảnh nền làm mờ cho thẻ kính mờ
 const FILTERS = ['none', 'warm', 'bw', 'film', 'soft', 'blur'];
 /** Hiệu ứng rơi trên trang khách (gói Basic+) */
@@ -280,6 +286,9 @@ function sanitizeDoc(input = {}) {
       // Nút tự cuộn thiệp; autostart = tự cuộn ngay khi khách mở thiệp
       autoscroll: !(src.effects && src.effects.autoscroll === false),
       autostart: Boolean(src.effects && src.effects.autostart),
+      // 08/12/2026: hiệu ứng hiện ra kiểu mới (mượt, lần lượt, chờ màn mở) – chỉ thiệp tạo từ mẫu sau ngày này có cờ,
+      // thiệp khách đã xuất bản trước đó giữ nguyên cách hiện cũ
+      smooth: Boolean(src.effects && src.effects.smooth),
     },
     opener: {
       style: pick(src.opener && src.opener.style, OPENER_KEYS, 'none'),
@@ -311,6 +320,7 @@ function docFontsUrl(doc) {
   if (doc.opener && doc.opener.style === 'thiepmoi') names.add('Cormorant Garamond');
   if (doc.opener && doc.opener.style === 'hyxua') names.add('Noto Serif');
   if (doc.opener && /^thanmoi/.test(doc.opener.style)) names.add('Cormorant Garamond').add('Noto Serif');
+  if (doc.opener && /^(cuaan|ovalsang)/.test(doc.opener.style)) names.add('Cormorant Garamond').add('Noto Serif');
   for (const s of doc.sections) for (const e of s.els) if (e.font) names.add(e.font);
   return fontsUrl([...names]);
 }
@@ -575,6 +585,7 @@ function pageLocals(card, { owner, guestName = '', preview = false, wishes = [],
       // Màn mở thiệp + thanh tiện ích nổi: gói Basic trở lên
       opener: plan.features.effects && d.opener.style !== 'none' ? d.opener : null,
       toolbar: plan.features.effects && d.effects.toolbar,
+      smooth: Boolean(d.effects.smooth),
       gift: plan.features.gift,
       // Tên bài hát cho thẻ "Bài hát đã được phát cho bạn nghe" (chỉ bài trong thư viện)
       songName: (SONGS.find((x) => x.url === d.music.url) || {}).name || '',

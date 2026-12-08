@@ -1309,11 +1309,55 @@ function addPremiumPages(d, sections, ph) {
   return insertBeforeRsvp(sections, [secMoments(d.p, [0, 1, 2, 3, 4, 5].map(at))]);
 }
 
+
+/**
+ * "Đánh bóng" hiệu ứng cho mẫu có smooth (08/12/2026 – học theo các thiệp mở mượt chủ dự án gửi):
+ * chữ viết tay hiện dần như đang viết, tiêu đề lớn mờ sương rồi rõ, ảnh tràn màn thu nhỏ chậm,
+ * mỗi trang tối đa 1 ảnh lớn kéo rèm; trang chưa có nền được phủ texture (sm.tex).
+ */
+const isDecoSrc = (src) => /\/img\/(deco|nen)\//.test(String(src || ''));
+function polish(sections, p, sm) {
+  // 08/12/2026 (lần 2, chủ dự án góp ý "đừng lạm dụng hiệu ứng quét ảnh"): mỗi trang tối đa 1 ảnh kéo rèm
+  // (ảnh lớn nhất, cao ≥ 300), bỏ quét ngang; chỉ chữ viết tay cỡ lớn (tên, tiêu đề ≥ 34px) mới "viết dần".
+  return sections.map((sc) => {
+    const imgs = sc.els.filter((e) => e.type === 'image' && e.anim && e.anim !== 'none' && !isDecoSrc(e.src) && !(e.w >= 400 && e.h >= 400) && e.h >= 300);
+    const star = imgs.sort((x, y) => y.w * y.h - x.w * x.h)[0];
+    return {
+      ...sc,
+      bgImage: sc.bgImage || sm.tex || '',
+      els: sc.els.map((e) => {
+        if (!e.anim || e.anim === 'none' || e.anim === 'spin' || e.anim === 'rise') return e;
+        if (e.type === 'text' && e.font && e.font === p.script && (e.size || 0) >= 34 && String(e.text || '').length <= 30) return { ...e, anim: 'write' };
+        if (e.type === 'text' && (e.size || 0) >= 30 && e.anim === 'fade') return { ...e, anim: 'blur' };
+        if (e.type === 'image' && e.w >= 400 && e.h >= 400 && !isDecoSrc(e.src)) return { ...e, anim: 'slowzoom' };
+        if (star && e.id === star.id) return { ...e, anim: 'curtain' };
+        return e;
+      }),
+    };
+  });
+}
+
+const MIX = {
+  'hong-pastel-ngot-ngao': { opener: 'cuaantim', fall: 'hearts', op: { color: '#e05a7f', paper: '#b8475f' } },
+  'hy-su-vui-nhon': { opener: 'stamp' },
+  'may-trang-tinh-khoi': { opener: 'book', fall: 'snow' },
+  'kien-truc-trang': { opener: 'vomkinh' },
+  'hanok-co-dien': { opener: 'lantern' },
+  'nang-trang-thang-nam': { opener: 'ovalsang', fall: 'sparkle' },
+  'dong-co-mua-ha': { fall: 'leaves' },
+  'khu-vuon-hen-ngay': { fall: 'leaves' },
+  'vuon-den-lap-lanh': { opener: 'stars', fall: 'sparkle' },
+};
+
 function buildAll() {
   return DEFS.map((d) => {
     // Mẫu cũ được làm mới bìa + kiểu mở (19/11/2026)
     const rs = SET_C.RESTYLE[d.key];
     if (rs) d = { ...d, opener: rs.opener, op: { ...(d.op || {}), ...rs.op }, desc: rs.desc || d.desc };
+    // 08/12/2026: các mẫu Basic trùng kiểu mở (9 mẫu phong bì, 5 mẫu vòm) được đổi kiểu mở / hiệu ứng rơi cho đa dạng.
+    // Chỉ đổi mẫu – thiệp khách đã tạo giữ nguyên doc đã sao chép lúc tạo.
+    const mx = MIX[d.key];
+    if (mx) d = { ...d, opener: mx.opener || d.opener, fall: mx.fall || d.fall, op: { ...(d.op || {}), ...(mx.op || {}) } };
     const ph = img(d.folder, d.photos);
     const at = (i) => ph[(i + 2) % ph.length];
     const make = (tier, collect) => {
@@ -1339,6 +1383,7 @@ function buildAll() {
     const collect = Math.max(0, { free: 10, basic: 50, premium: 100 }[want] - base);
     let tier = tierByPhotos(base + collect);
     let sections = make(tier, collect);
+    if (d.smooth) sections = polish(sections, d.p, d.smooth);
     tier = tierByPhotos(countPhotos(sections));
     if (sections.length > 20) throw new Error('Mẫu ' + d.key + ' có ' + sections.length + ' trang (tối đa 20)');
     d = { ...d, tier };
@@ -1365,7 +1410,7 @@ function buildAll() {
         // URL bài hát gắn ở canvas.js (songUrl) – tránh require vòng
         music: { url: '', autoplay: true },
         // Nút tự cuộn có ở mọi mẫu; mẫu mới tự cuộn ngay khi khách mở thiệp
-        effects: { petals: true, toolbar: true, fall: d.fall || 'petals', autoscroll: true, autostart: Boolean(d.autostart) },
+        effects: { petals: true, toolbar: true, fall: d.fall || 'petals', autoscroll: true, autostart: Boolean(d.autostart), smooth: true },
         opener: op,
         sections,
       },

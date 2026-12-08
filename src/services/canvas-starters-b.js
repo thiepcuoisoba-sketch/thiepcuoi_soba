@@ -1171,12 +1171,13 @@ module.exports = function make(kit) {
   const defs = [
     // Ba mẫu làm lại 18/11/2026 (giữ nguyên khoá để link cũ không đổi)
     {
-      key: 'do-son-song-hy', name: 'Đỏ Son Song Hỷ', folder: 'a12', tier: 'basic', opener: 'doors', featured: 2, noAuto: true, song: 'mai-mai-ben-nhau', fall: 'petals', autostart: true,
+      // 08/12/2026: làm lại tông đỏ son tươi + vàng sâm panh, nền mẫu đơn cắt giấy cùng tông (thay lưới vàng)
+      key: 'do-son-song-hy', name: 'Đỏ Son Song Hỷ', folder: 'a12', tier: 'basic', opener: 'thanmoihy', smooth: { tex: '/img/nen/do-mau-don.svg' }, featured: 2, noAuto: true, song: 'mai-mai-ben-nhau', fall: 'petals', autostart: true,
       tags: ['Truyền thống', 'Sang trọng'],
-      desc: 'Đỏ son lưới vàng, khung viền đôi, chữ “Wedding” viết tay trên ảnh – mở thiệp hai cánh cửa trượt sang hai bên.',
-      op: { color: '#8e1520', paper: '#4f070d', photoIdx: 0 },
+      desc: 'Đỏ son tươi, hoa mẫu đơn cắt giấy chìm cùng tông, chữ vàng sâm panh, khung viền đôi – mở thiệp thân mời Song Hỷ.',
+      op: { color: '#c41a22', paper: '#8f0f17', photoIdx: 0 },
       p: {
-        page: '#4f070d', bg: '#7a0c14', bg2: '#6e0a12', tex: LATTICE, card: '#00000026', cardLine: '#e6c27a88', ink: '#fff3e0', soft: '#f1d6c4', gold: '#f0cd84', accent: '#e2b45c', accent2: '#f6dc9a', line: '#e6c27a66',
+        page: '#7d0c13', bg: '#b3141d', bg2: '#a5121a', tex: '/img/nen/do-mau-don.svg', card: '#5a000826', cardLine: '#f3d3a088', ink: '#fff6e6', soft: '#f8dcc6', gold: '#f6d9a8', accent: '#e8b877', accent2: '#fbe3b5', line: '#f3d3a066',
         kick: '#f0cd84', iconBg: '#00000022', frame: '#fff3e0', deco: 'star', calBg: '#fff6ea', script: F.vibes, title: F.vibes, serif: F.playfair, display: F.playfair, sans: F.be, wInk: '#5a0a10',
         t: {},
       },
@@ -1184,12 +1185,13 @@ module.exports = function make(kit) {
       photos: [1, 5, 3, 4, 6, 8, 9, 2, 1, 5, 3, 4, 6, 8, 9, 2],
     },
     {
-      key: 'do-do-chu-vang', name: 'Đỏ Đô Chữ Vàng', folder: 'a16', tier: 'basic', opener: 'doors', featured: 2, noAuto: true, song: 'le-duong', fall: 'sparkle', autostart: true,
+      // 08/12/2026: đỏ rượu vang ấm hơn, nền mây cát tường chìm (thay lưới vàng), mở thiệp cuộn thư
+      key: 'do-do-chu-vang', name: 'Đỏ Đô Chữ Vàng', folder: 'a16', tier: 'basic', opener: 'scroll', smooth: { tex: '/img/nen/do-may.svg' }, featured: 2, noAuto: true, song: 'le-duong', fall: 'sparkle', autostart: true,
       tags: ['Đỏ đô', 'Truyền thống'],
-      desc: 'Đỏ đô và vàng nhũ, mây cuộn, nhẫn cưới, ruy băng ngày cưới và khung ảnh chồng lớp – cửa hai cánh trượt mở.',
-      op: { color: '#6b1019', paper: '#3a060b', photoIdx: 0 },
+      desc: 'Đỏ rượu vang và vàng nhũ, mây cát tường chìm trên nền, nhẫn cưới, ruy băng ngày cưới và khung ảnh chồng lớp – mở thiệp cuộn thư.',
+      op: { color: '#8f1d24', paper: '#5e0f16', photoIdx: 0 },
       p: {
-        page: '#3a060b', bg: '#5c0c15', bg2: '#520a12', tex: LATTICE, card: '#00000030', cardLine: '#e3c27f88', ink: '#fff3e0', soft: '#ecd3b8', gold: '#e9c77f', accent: '#d9a74a', accent2: '#f6dc9a', line: '#e3c27f66',
+        page: '#4e0a12', bg: '#8a1b23', bg2: '#7c171f', tex: '/img/nen/do-may.svg', card: '#00000030', cardLine: '#e3c27f88', ink: '#fff3e0', soft: '#ecd3b8', gold: '#e9c77f', accent: '#d9a74a', accent2: '#f6dc9a', line: '#e3c27f66',
         kick: '#e9c77f', iconBg: '#00000022', frame: '#fff3e0', deco: 'star', calBg: '#fff6ea', script: F.vibes, title: F.vibes, serif: F.corm, display: F.playfair, sans: F.mont, wInk: '#4a0810',
         t: { dress: [{ c: '#6b1019', n: 'Đỏ Đô' }, { c: '#e9c77f', n: 'Vàng Kim' }, { c: '#fff3e0', n: 'Trắng Ngà' }, { c: '#1f1a17', n: 'Đen' }] },
       },

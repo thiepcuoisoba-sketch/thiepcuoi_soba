@@ -180,12 +180,13 @@ module.exports = function make(kit) {
 
   const defs = [
     {
-      key: 'song-hy-do-tham', thumb: 4, name: 'Song Hỷ Đỏ Thắm', folder: 'a60', tier: 'basic', want: 'basic', opener: 'hyxua', featured: 6, noAuto: true, song: 'sweet-dream', fall: 'petals', autostart: true,
+      key: 'song-hy-do-tham', thumb: 4, name: 'Song Hỷ Đỏ Thắm', folder: 'a60', tier: 'basic', want: 'basic', opener: 'hyxua', smooth: { tex: '/img/nen/do-hy-chim.svg' }, featured: 6, noAuto: true, song: 'sweet-dream', fall: 'petals', autostart: true,
       tags: ['Đỏ đô', 'Truyền thống', 'Chữ Hỷ'],
       desc: 'Nền đỏ thắm, vòm chỉ vàng hai lớp ôm tấm ảnh cưới, chữ Hỷ vàng, studio đỏ rực và hoàng hôn pháo hoa – mở thiệp vòm đỏ Song Hỷ.',
       op: { color: '#b3141f', paper: '#5e0910', photoIdx: 28 },
       p: {
-        page: '#4f070d', bg: '#7d0c15', bg2: '#700b13', card: '#00000026', cardLine: '#e6c27a88', ink: '#fff3e0', soft: '#f1d6c4', gold: '#f0cd84', accent: '#e2b45c', accent2: '#f6dc9a', line: '#e6c27a66',
+        // 08/12/2026: đỏ thắm sáng hơn + chữ Hỷ chìm cỡ lớn trên nền (smooth.tex), vàng sâm panh
+        page: '#6e0a12', bg: '#a3111b', bg2: '#931019', card: '#00000026', cardLine: '#f3d3a088', ink: '#fff6e6', soft: '#f6dcc6', gold: '#f6d9a8', accent: '#e2b45c', accent2: '#f6dc9a', line: '#e6c27a66',
         kick: '#f0cd84', iconBg: '#00000022', frame: '#fff3e0', film: '#2a0306', deco: 'star', r: 6, calBg: '#fff6ea', script: F.vibes, title: F.vibes, serif: F.corm, display: F.playfair, sans: F.be, wInk: '#5a0a10',
         t: { dress: [{ c: '#b3141f', n: 'Đỏ Thắm' }, { c: '#f0cd84', n: 'Vàng Kim' }, { c: '#fff3e0', n: 'Trắng Ngà' }, { c: '#1f1a17', n: 'Đen' }] },
       },

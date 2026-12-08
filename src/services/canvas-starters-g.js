@@ -354,7 +354,7 @@ module.exports = function make(kit) {
       return sec(960, p.cream, [
         T(-60, -40, 540, 520, '囍', { font: 'Noto Serif', size: 430, bold: true, color: red, o: 0.06 }),
         S(0, 560, W, 400, 'rect', { fill: red }),
-        S(-160, 470, 740, 190, 'circle', { fill: p.cream }),
+        S(-160, 440, 740, 150, 'circle', { fill: p.cream }), // mép cong dừng ở y=590 để dòng ngày (y=634) nằm trọn trên nền đỏ
         T(-40, 700, 120, 140, '囍', { font: 'Noto Serif', size: 110, bold: true, color: '#000000', o: 0.12 }),
         T(340, 700, 120, 140, '囍', { font: 'Noto Serif', size: 110, bold: true, color: '#000000', o: 0.12 }),
         T(16, 54, 160, 18, 'Chú Rể', ser(p, { size: 14, color: red })),
@@ -511,12 +511,12 @@ module.exports = function make(kit) {
 
   const defs = [
     {
-      key: 'phong-thu-do-ruou', thumb: 12, name: 'Phong Thư Đỏ Rượu', folder: 'a65', tier: 'basic', want: 'basic', opener: 'thanmoi', featured: 7, noAuto: true, song: 'call-of-silence', fall: 'petals', autostart: true,
+      key: 'phong-thu-do-ruou', thumb: 12, name: 'Phong Thư Đỏ Rượu', folder: 'a65', tier: 'basic', want: 'basic', opener: 'phongbi', smooth: { tex: '/img/nen/giay-vien.svg' }, featured: 7, noAuto: true, song: 'call-of-silence', fall: 'petals', autostart: true,
       tags: ['Tối giản', 'Sang trọng', 'Đỏ đô'],
-      desc: 'Tối giản đỏ rượu: phong bì nhung đỏ dấu sáp tim cài tấm ảnh cưới, chùm mẫu đơn, thẻ thông tin lễ cưới và tiệc cưới, album trượt – mở thiệp thẻ "Thân mời".',
+      desc: 'Tối giản đỏ rượu: phong bì nhung đỏ dấu sáp tim cài tấm ảnh cưới, chùm mẫu đơn, thẻ thông tin lễ cưới và tiệc cưới, album trượt – mở thiệp: thẻ ảnh rút khỏi phong bì rồi nở vòng tròn.',
       op: { color: '#5e0f1a', paper: '#f7f0e6', photoIdx: 28 },
       p: {
-        page: '#ece3d6', bg: '#f6efe5', bg2: '#efe6da', tex: PAPER, card: '#5a0f19', cardLine: '', ink: '#4a1018', soft: '#8b6a62', gold: '#c9a15c', accent: '#7a1524', accent2: '#c9a15c', line: '#dccbb8', head: '#5a0f19',
+        page: '#ece3d6', bg: '#f6efe5', bg2: '#efe6da', tex: '/img/nen/giay-vien.svg', card: '#5a0f19', cardLine: '', ink: '#4a1018', soft: '#8b6a62', gold: '#c9a15c', accent: '#7a1524', accent2: '#c9a15c', line: '#dccbb8', head: '#5a0f19',
         cInk: '#f6e9dc', cSoft: '#d9bdb0', cAcc: '#e3bf7f', kick: '#7a1524', frame: '#ffffff', film: '#2b070c', deco: 'none', r: 16, calBg: '#f6efe5', calHeart: '#7a1524', calInk: '#4a1018', tape: '#e5d3b5',
         flower: MAUDON, sprig: KHO, script: F.vibes, title: F.corm, serif: F.corm, display: F.corm, sans: F.mont, wInk: '#4a1018',
         t: { dress: [{ c: '#4a0d16', n: 'Đỏ Rượu' }, { c: '#8e3a3f', n: 'Hồng Đất' }, { c: '#c9a15c', n: 'Vàng Đồng' }, { c: '#efe6da', n: 'Kem' }] },
@@ -554,9 +554,9 @@ module.exports = function make(kit) {
       photos: [1, 2, 3, 4, 6, 7, 8, 11, 13, 15, 16, 9, 10, 17, 18, 19, 20, 21, 22, 23, 24, 3, 6, 11, 20, 23, 13, 15, 4],
     },
     {
-      key: 'cam-thach-ngoc-bich', thumb: 1, name: 'Cẩm Thạch Ngọc Bích', folder: 'a63', tier: 'basic', want: 'basic', opener: 'thanmoi', featured: 7, noAuto: true, song: 'canon-in-love', fall: 'sparkle', autostart: true,
+      key: 'cam-thach-ngoc-bich', thumb: 1, name: 'Cẩm Thạch Ngọc Bích', folder: 'a63', tier: 'basic', want: 'basic', opener: 'vomkinh', smooth: { tex: MARBLE }, featured: 7, noAuto: true, song: 'canon-in-love', fall: 'sparkle', autostart: true,
       tags: ['Sang trọng', 'Thiên nhiên', 'Hàn Quốc'],
-      desc: 'Đá cẩm thạch kem xanh, pha lê và ngọc trai, hai ảnh viền vàng nghiêng chồng nhau kèm nhãn chú rể – cô dâu; vườn xanh và hoa calla trắng – mở thiệp thẻ "Thân mời".',
+      desc: 'Đá cẩm thạch kem xanh, pha lê và ngọc trai, hai ảnh viền vàng nghiêng chồng nhau kèm nhãn chú rể – cô dâu; vườn xanh và hoa calla trắng – mở thiệp cửa vòm kính ngọc trai, bướm bay.',
       op: { color: '#66734a', paper: '#f5f3ea', photoIdx: 28 },
       p: {
         page: '#e3e6da', bg: '#f4f4ec', bg2: '#ecefe4', tex: MARBLE, card: '#ffffffc4', cardLine: '#d7cfae', ink: '#34402f', soft: '#757f6c', gold: '#b39a5e', accent: '#5f6f47', accent2: '#cdb983', line: '#d4d8c6', head: '#34402f',
@@ -574,10 +574,10 @@ module.exports = function make(kit) {
       photos: [1, 7, 2, 5, 6, 8, 10, 11, 14, 16, 18, 7, 9, 3, 17, 15, 2, 6, 8, 10, 14, 16, 18, 11, 5, 17, 3, 1, 15],
     },
     {
-      key: 'song-hy-kim-tuyen', thumb: 28, name: 'Song Hỷ Kim Tuyến', folder: 'a66', tier: 'basic', want: 'basic', opener: 'thanmoihy', featured: 7, noAuto: true, song: 'thanh-than', fall: 'sparkle', autostart: true,
+      key: 'song-hy-kim-tuyen', thumb: 28, name: 'Song Hỷ Kim Tuyến', folder: 'a66', tier: 'basic', want: 'basic', opener: 'cuaan', smooth: { tex: '/img/nen/do-mau-don.svg' }, featured: 7, noAuto: true, song: 'thanh-than', fall: 'sparkle', autostart: true,
       tags: ['Đỏ đô', 'Truyền thống', 'Chữ Hỷ'],
-      desc: 'Song Hỷ đỏ thắm: chữ Hỷ chìm trên nền kem, ảnh trong vòm chỉ vàng, nửa dưới đỏ uốn cong; áo cưới truyền thống đỏ rực và câu thơ xen ảnh – mở thiệp thẻ "Thân mời" chữ Hỷ bay.',
-      op: { color: '#a3121a', paper: '#3d0407', photoIdx: 28 },
+      desc: 'Song Hỷ đỏ thắm: chữ Hỷ chìm trên nền kem, ảnh trong vòm chỉ vàng, nửa dưới đỏ uốn cong; áo cưới truyền thống đỏ rực và câu thơ xen ảnh – mở thiệp hai cánh cửa giấy ấn chữ Hỷ.',
+      op: { color: '#a3121a', paper: '#7c0a12', photoIdx: 28 },
       p: {
         page: '#5c0a0f', bg: '#9e1219', bg2: '#8f1016', cream: '#fbf1e0', red: '#a3121a', card: '#fbf1e0', cardLine: '#e7c27a', ink: '#fbecd6', soft: '#f1cfb6', gold: '#f0cd84', accent: '#f3d08a', accent2: '#f6dc9a', line: '#e7c27a66', head: '#fbecd6',
         cInk: '#8e1016', cSoft: '#a5584c', cAcc: '#b8862f', kick: '#f0cd84', iconBg: '#00000022', frame: '#fbf1e0', film: '#2a0306', deco: 'star', r: 18, calBg: '#fff8ec', calHeart: '#a3121a', calInk: '#5a0a10', tape: '#f0cd84',

@@ -1731,7 +1731,7 @@
     );
     body.appendChild(
       group('Hiệu ứng xuất hiện', [
-        field('Kiểu', selectInput(el, 'anim', [['none', 'Không'], ['fade', 'Hiện dần'], ['up', 'Trượt lên'], ['down', 'Trượt xuống'], ['left', 'Từ trái sang'], ['right', 'Từ phải sang'], ['zoom', 'Phóng to dần'], ['rise', 'Trồi lên từ phong bì'], ['spin', 'Xoay đĩa nhạc (khi phát nhạc)']], function () {})),
+        field('Kiểu', selectInput(el, 'anim', [['none', 'Không'], ['fade', 'Hiện dần'], ['up', 'Trượt lên'], ['down', 'Trượt xuống'], ['left', 'Từ trái sang'], ['right', 'Từ phải sang'], ['zoom', 'Phóng to dần'], ['rise', 'Trồi lên từ phong bì'], ['blur', 'Mờ sương rồi rõ dần'], ['pop', 'Nảy nhẹ'], ['write', 'Chữ viết dần (trái → phải)'], ['curtain', 'Ảnh kéo rèm từ dưới lên'], ['sweep', 'Ảnh quét ngang'], ['slowzoom', 'Ảnh nền thu nhỏ chậm'], ['spin', 'Xoay đĩa nhạc (khi phát nhạc)']], function () {})),
         range('Trễ', el, 'delay', 0, 3, 0.1, function (v) {
           return v.toFixed(1) + 's';
         }, function () {}),

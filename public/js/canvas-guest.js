@@ -42,27 +42,53 @@
     CV.tickCountdowns(stage);
   }, 1000);
 
-  // Hiệu ứng xuất hiện
+  // Hiệu ứng xuất hiện (08/12/2026: học theo các thiệp mở mượt) –
+  // • các phần tử cùng lọt vào màn hình hiện LẦN LƯỢT (cách nhau ~0.09s, theo thứ tự trên → dưới, trái → phải),
+  //   trừ phần tử đã đặt độ trễ riêng trong trình thiết kế;
+  // • thiệp có màn mở thì CHỜ màn mở bắt đầu tan mới chạy, để bìa thiệp "diễn" ngay khi khách mở thay vì đứng yên.
   var anims = stage.querySelectorAll('.cv-anim');
-  if ('IntersectionObserver' in window) {
+  function revealBatch(els) {
+    els
+      .sort(function (a, b) {
+        var ra = a.getBoundingClientRect(),
+          rb = b.getBoundingClientRect();
+        return Math.round(ra.top / 24) - Math.round(rb.top / 24) || ra.left - rb.left;
+      })
+      .forEach(function (el, i) {
+        if (boot.smooth && !el.style.transitionDelay && i) el.style.transitionDelay = Math.min(i * 0.09, 0.72).toFixed(2) + 's';
+        el.classList.add('in');
+      });
+  }
+  var revealStarted = false;
+  function startReveal() {
+    if (revealStarted) return;
+    revealStarted = true;
+    if (!('IntersectionObserver' in window)) {
+      anims.forEach(function (a) {
+        a.classList.add('in');
+      });
+      return;
+    }
     var io = new IntersectionObserver(
       function (entries) {
+        var batch = [];
         entries.forEach(function (en) {
           if (en.isIntersecting) {
-            en.target.classList.add('in');
+            batch.push(en.target);
             io.unobserve(en.target);
           }
         });
+        if (batch.length) revealBatch(batch);
       },
       { threshold: 0.12 }
     );
     anims.forEach(function (a) {
       io.observe(a);
     });
-  } else
-    anims.forEach(function (a) {
-      a.classList.add('in');
-    });
+  }
+  // Thiệp cũ (không có cờ smooth): hiện ngay như trước, không chờ màn mở
+  if (boot.smooth) document.body.classList.add('cv-smooth');
+  if (!boot.opener || !boot.smooth) startReveal();
 
   function toast(msg) {
     var t = CV.h('div', { class: 'cv-toast', role: 'status', text: msg });
@@ -515,6 +541,89 @@
         ]),
       ];
     }
+    // ===== 4 kiểu mở mượt (08/12/2026) – học cách dàn nhịp của các thiệp chủ dự án gửi, vẽ lại hoàn toàn bằng CSS của SOBA =====
+    if (o.style === 'cuaan' || o.style === 'cuaantim') {
+      // Hai cánh cửa giấy dán dải lụa, ấn tròn giữa (chia đôi theo khe cửa). Chạm: chữ tan, ấn loé sáng,
+      // vòng sáng lan ra, hạt bung, rồi hai cánh trượt êm sang hai bên.
+      var mark = o.style === 'cuaan' ? '囍' : '♥';
+      var half = function (side) {
+        return h('div', { class: 'cvo-ca-half ' + side }, [
+          h('div', { class: 'cvo-ca-bg' }),
+          h('div', { class: 'cvo-ca-frame' }),
+          h('div', { class: 'cvo-ca-band' }),
+          h('div', { class: 'cvo-ca-seal' }, [h('span', { text: mark })]),
+        ]);
+      };
+      return [
+        half('l'),
+        half('r'),
+        h('div', { class: 'cvo-ca-flare' }),
+        photo ? h('div', { class: 'cvo-ca-pic' }, [h('img', { src: photo, alt: '' })]) : null,
+        h('div', { class: 'cvo-ca-txt top' }, [
+          h('div', { class: 'cvo-ca-pre', text: 'Thiệp mời cưới' }),
+          h('div', { class: 'cvo-ca-names', text: coupleName }),
+          h('div', { class: 'cvo-ca-hint', text: 'Chạm vào ấn để mở cánh cửa' }),
+        ]),
+        h('div', { class: 'cvo-ca-txt bot' }, [h('div', { class: 'cvo-ca-hint', text: 'Trân trọng kính mời' }), h('div', { class: 'cvo-ca-to', text: to }), h('span', { class: 'cvo-ca-btn', text: 'Mở thiệp' })]),
+      ];
+    }
+    if (o.style === 'phongbi') {
+      // Phong bì mở sẵn, thẻ ảnh cắm bên trong, các lớp lần lượt hiện vào. Chạm: chữ tan, thẻ ảnh rút lên khỏi phong bì
+      // (nghiêng nhẹ), rồi cả màn mở nở lỗ tròn từ giữa để lộ thiệp.
+      return [
+        h('img', { class: 'cvo-pb-deco tl', src: '/img/deco/hoa-net.svg', alt: '' }),
+        h('img', { class: 'cvo-pb-deco br', src: '/img/deco/la-net.svg', alt: '' }),
+        h('div', { class: 'cvo-pb' }, [
+          h('div', { class: 'cvo-pb-title', text: 'Thiệp Mời Cưới' }),
+          h('div', { class: 'cvo-pb-date', text: dateDots.replace(/ · /g, '.') }),
+          h('div', { class: 'cvo-pb-env' }, [
+            h('img', { class: 'cvo-pb-back', src: '/img/deco/phong-bi-sau.svg', alt: '' }),
+            img('cvo-pb-card'),
+            h('div', { class: 'cvo-pb-label' }, [h('span', { text: 'Thân gửi' }), h('b', { text: to })]),
+            h('img', { class: 'cvo-pb-front', src: '/img/deco/phong-bi-truoc.svg', alt: '' }),
+            h('div', { class: 'cvo-pb-cta' }, [h('span', { class: 'cvo-pb-btn', text: 'Ấn vào để xem' }), h('small', { text: 'Từ: ' + coupleName })]),
+          ]),
+        ]),
+      ];
+    }
+    if (o.style === 'vomkinh') {
+      // Hai cánh cửa ngọc trai với ba vòm kính mờ lồng nhau, ảnh trái tim, tên chữ ánh nhũ, nút "thở".
+      // Chạm: nội dung tan nhẹ, bướm bay lên, hai cánh trượt êm sang hai bên.
+      var door = function (side) {
+        return h('div', { class: 'cvo-vk-door ' + side }, [h('i', { class: 'cvo-vk-arch a1' }), h('i', { class: 'cvo-vk-arch a2' }), h('i', { class: 'cvo-vk-arch a3' })]);
+      };
+      return [
+        door('l'),
+        door('r'),
+        h('div', { class: 'cvo-vk' }, [
+          h('div', { class: 'cvo-vk-pre', text: 'Kính gửi' }),
+          h('div', { class: 'cvo-vk-to', text: to }),
+          photo ? h('div', { class: 'cvo-heart cvo-vk-pic' }, [h('img', { src: photo, alt: '' })]) : null,
+          h('div', { class: 'cvo-vk-name', text: gName() }),
+          h('div', { class: 'cvo-vk-and', text: '&' }),
+          h('div', { class: 'cvo-vk-name', text: bName() }),
+          h('span', { class: 'cvo-vk-btn', text: 'Ấn mở thiệp' }),
+        ]),
+      ];
+    }
+    if (o.style === 'ovalsang') {
+      // Khung ảnh bầu dục, hai nửa viền trắng nảy đàn hồi, hoa góc mọc ra, vệt sáng quét chéo.
+      // Chạm: khung phóng nhẹ, hoa dạt ra, màn mở nở lỗ tròn.
+      return [
+        h('div', { class: 'cvo-ov' }, [
+          h('img', { class: 'cvo-ov-flower t', src: '/img/deco/hoa-net-dam.svg', alt: '' }),
+          h('img', { class: 'cvo-ov-flower b', src: '/img/deco/hoa-net-dam.svg', alt: '' }),
+          h('div', { class: 'cvo-ov-oval' }, [
+            h('i', { class: 'cvo-ov-line l' }),
+            h('i', { class: 'cvo-ov-line r' }),
+            img('cvo-ov-pic'),
+            h('div', { class: 'cvo-ov-to' }, [h('span', { text: 'Thân gửi' }), h('b', { text: to })]),
+          ]),
+          h('span', { class: 'cvo-ov-btn', text: 'Ấn vào để xem' }),
+          h('div', { class: 'cvo-ov-names', text: gName().split(' ').pop() + ' & ' + bName().split(' ').pop() }),
+        ]),
+      ];
+    }
     if (o.style === 'thanmoi' || o.style === 'thanmoihy') {
       // Thẻ "Thân mời" (08/12/2026, tham khảo chungdoi.com – vẽ lại bằng CSS của SOBA): thẻ giấy giữa nền màu,
       // huy hiệu tròn (tim / chữ Hỷ), tên hai bạn, ngày viết chữ, nút "Mở thiệp"; hoạ tiết tim / chữ Hỷ bay lơ lửng.
@@ -728,6 +837,29 @@
       anim.onfinish = s.remove.bind(s);
     }
   }
+  // ===== Nhịp mở thiệp (08/12/2026) =====
+  // IRIS: ms sau khi chạm thì màn mở nở lỗ tròn · REVEAL_AT: ms sau khi chạm thì bìa thiệp bắt đầu hiện
+  // BURST: hạt bung ra từ giữa lúc chạm (cánh hoa / lấp lánh / tim)
+  var IRIS = { phongbi: 950, ovalsang: 350 };
+  var REVEAL_AT = { cuaan: 600, cuaantim: 600, phongbi: 1100, vomkinh: 450, ovalsang: 500 };
+  var BURST = { cuaan: ['✦', '❀', '✧', '❁'], cuaantim: ['♥', '✦', '❤', '✧'], ovalsang: ['✦', '✧', '♥'] };
+  function burst(root, chars) {
+    var n = 22;
+    for (var i = 0; i < n; i++) {
+      var a = (i / n) * Math.PI * 2 + Math.random() * 0.4;
+      var d = 120 + Math.random() * 190;
+      var el = h('i', { class: 'cvo-burst', text: chars[i % chars.length], style: 'font-size:' + (10 + Math.random() * 14).toFixed(0) + 'px' });
+      root.appendChild(el);
+      el.animate(
+        [
+          { transform: 'translate(-50%,-50%) scale(.3)', opacity: 0 },
+          { opacity: 1, offset: 0.15 },
+          { transform: 'translate(calc(-50% + ' + (Math.cos(a) * d).toFixed(0) + 'px), calc(-50% + ' + (Math.sin(a) * d + 60).toFixed(0) + 'px)) rotate(' + ((Math.random() - 0.5) * 300).toFixed(0) + 'deg) scale(1)', opacity: 0 },
+        ],
+        { duration: 1800 + Math.random() * 900, delay: Math.random() * 160, easing: 'cubic-bezier(.2,.7,.3,1)', fill: 'forwards' }
+      );
+    }
+  }
   var afterOpen = [];
   function showOpener() {
     var o = boot.opener;
@@ -744,8 +876,13 @@
       opened = true;
       if (doc.music && doc.music.autoplay) playMusic(); // trình duyệt cho phát vì đây là thao tác của khách
       root.classList.add('opening');
-      if (o.style === 'curtain' && !reduced) butterflies();
-      var WAIT = { fingerprint: 1100, doors: 1100, curtain: 700, stars: 700, stamp: 900, letter: 1100, ribbon: 1000, news: 1000, oval: 800, savedate: 900, scroll: 1000, cinema: 900, lantern: 1100, pill: 800, orbit: 900, vom: 1100, poster: 1000, thiepmoi: 1500, hyxua: 1000, thanmoi: 700, thanmoihy: 700 };
+      if ((o.style === 'curtain' || o.style === 'vomkinh') && !reduced) butterflies();
+      if (!reduced && BURST[o.style]) burst(root, BURST[o.style]);
+      // Màn mở "vòng tròn" (iris): lỗ tròn từ giữa nở to dần để lộ thiệp
+      if (IRIS[o.style] != null) setTimeout(function () { root.classList.add('iris'); }, reduced ? 0 : IRIS[o.style]);
+      // Bìa thiệp bắt đầu chạy hiệu ứng ngay lúc màn mở hé ra
+      setTimeout(startReveal, reduced ? 0 : REVEAL_AT[o.style] != null ? REVEAL_AT[o.style] : 350);
+      var WAIT = { fingerprint: 1100, doors: 1100, curtain: 700, stars: 700, stamp: 900, letter: 1100, ribbon: 1000, news: 1000, oval: 800, savedate: 900, scroll: 1000, cinema: 900, lantern: 1100, pill: 800, orbit: 900, vom: 1100, poster: 1000, thiepmoi: 1500, hyxua: 1000, thanmoi: 700, thanmoihy: 700, cuaan: 2000, cuaantim: 2000, phongbi: 2300, vomkinh: 1700, ovalsang: 1500 };
       var wait = reduced ? 50 : WAIT[o.style] || 250;
       setTimeout(function () {
         root.classList.add('open');

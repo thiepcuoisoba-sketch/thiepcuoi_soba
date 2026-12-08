@@ -278,9 +278,9 @@ module.exports = function make(kit) {
       photos: [11, 2, 3, 15, 16, 12, 14, 8, 13, 17, 1, 4, 5, 6, 7, 9, 18, 19, 20, 10, 2, 3, 17, 18, 19, 12, 14, 20, 18],
     },
     {
-      key: 'tim-do-ruc-ro', thumb: 1, name: 'Tim Đỏ Rực Rỡ', folder: 'a54', tier: 'basic', want: 'basic', opener: 'poster', featured: 5, noAuto: true, song: 'thanh-than', fall: 'hearts', autostart: true,
+      key: 'tim-do-ruc-ro', thumb: 1, name: 'Tim Đỏ Rực Rỡ', folder: 'a54', tier: 'basic', want: 'basic', opener: 'ovalsang', smooth: { tex: '/img/nen/giay-vien.svg' }, featured: 5, noAuto: true, song: 'thanh-than', fall: 'hearts', autostart: true,
       tags: ['Trẻ trung', 'Cá tính', 'Hàn Quốc'],
-      desc: 'Ảnh lớn đồng cỏ trời xanh, khối đỏ son mang tên cô dâu chú rể, studio đỏ rực vui nhộn – mở thiệp ảnh lớn kéo lên, nhạc Thành Thân.',
+      desc: 'Ảnh lớn đồng cỏ trời xanh, khối đỏ son mang tên cô dâu chú rể, studio đỏ rực vui nhộn – mở thiệp khung bầu dục loé sáng rồi nở vòng tròn, nhạc Thành Thân.',
       op: { color: '#c4161c', paper: '#7a0d12', photoIdx: 0 },
       p: {
         page: '#f1e1dd', bg: '#fbf6f2', bg2: '#f6ebe6', card: '#ffffff', cardLine: '#efcdc8', ink: '#2a1a1a', soft: '#7a6463', gold: '#c4161c', accent: '#c4161c', accent2: '#f2a93b', line: '#ecc9c4',
