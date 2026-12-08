@@ -567,6 +567,37 @@
         h('div', { class: 'cvo-ca-txt bot' }, [h('div', { class: 'cvo-ca-hint', text: 'Trân trọng kính mời' }), h('div', { class: 'cvo-ca-to', text: to }), h('span', { class: 'cvo-ca-btn', text: 'Mở thiệp' })]),
       ];
     }
+    if (o.style === 'gapthu' || o.style === 'gapthula') {
+      // gapthula (08/12/2026): cùng cách mở, bản hiện đại – cành lá nét mảnh, khung chỉ mảnh, không dây hoa hai bên
+      var fil = o.style === 'gapthula' ? '/img/deco/canh-la-net.svg' : '/img/deco/hoa-van-vang.svg';
+      // Thiệp gập hai cánh giấy ngà (08/12/2026 – học cách mở mẫu "Ngà Xưa" của invio.click chủ dự án gửi, vẽ lại bằng
+      // hoa văn/CSS của SOBA, đổi sang tông đỏ rượu). Cả bố cục vẽ trong MỖI cánh (rộng 200%, mỗi cánh cắt một nửa)
+      // nên chữ và dấu sáp tách đôi theo nếp gập. Chạm: chữ gợi ý tan, dấu sáp nứt, hai cánh xoay mở như cửa sách.
+      var gn = (doc.groom && doc.groom.name) || 'Chú rể';
+      var bn = (doc.bride && doc.bride.name) || 'Cô dâu';
+      var first = doc.brideFirst ? bn : gn;
+      var second = doc.brideFirst ? gn : bn;
+      var ini2 = (first.trim().split(/\s+/).pop().charAt(0) || 'A').toUpperCase() + '&' + (second.trim().split(/\s+/).pop().charAt(0) || 'B').toUpperCase();
+      var face = function () {
+        return h('div', { class: 'cvo-gt-in' }, [
+          h('i', { class: 'cvo-gt-vine l' }),
+          h('i', { class: 'cvo-gt-vine r' }),
+          h('img', { class: 'cvo-gt-fil t', src: fil, alt: '' }),
+          h('div', { class: 'cvo-gt-body' }, [
+            h('div', { class: 'cvo-gt-pre', text: 'Thư mời cưới' }),
+            h('div', { class: 'cvo-gt-name', text: first }),
+            h('div', { class: 'cvo-gt-and', text: '&' }),
+            h('div', { class: 'cvo-gt-name', text: second }),
+            h('div', { class: 'cvo-gt-date', text: dateDots.replace(/ · /g, ' . ') }),
+            h('div', { class: 'cvo-gt-seal' }, [h('span', { text: ini2 })]),
+            h('div', { class: 'cvo-gt-hint', text: 'Chạm dấu sáp để mở thiệp' }),
+            h('div', { class: 'cvo-gt-to' }, [h('span', { text: 'Trân trọng kính mời' }), h('b', { text: to })]),
+          ]),
+          h('img', { class: 'cvo-gt-fil b', src: fil, alt: '' }),
+        ]);
+      };
+      return [h('div', { class: 'cvo-gt-flap l' }, [face()]), h('div', { class: 'cvo-gt-flap r', 'aria-hidden': 'true' }, [face()])];
+    }
     if (o.style === 'phongbi') {
       // Phong bì mở sẵn, thẻ ảnh cắm bên trong, các lớp lần lượt hiện vào. Chạm: chữ tan, thẻ ảnh rút lên khỏi phong bì
       // (nghiêng nhẹ), rồi cả màn mở nở lỗ tròn từ giữa để lộ thiệp.
@@ -841,8 +872,8 @@
   // IRIS: ms sau khi chạm thì màn mở nở lỗ tròn · REVEAL_AT: ms sau khi chạm thì bìa thiệp bắt đầu hiện
   // BURST: hạt bung ra từ giữa lúc chạm (cánh hoa / lấp lánh / tim)
   var IRIS = { phongbi: 950, ovalsang: 350 };
-  var REVEAL_AT = { cuaan: 600, cuaantim: 600, phongbi: 1100, vomkinh: 450, ovalsang: 500 };
-  var BURST = { cuaan: ['✦', '❀', '✧', '❁'], cuaantim: ['♥', '✦', '❤', '✧'], ovalsang: ['✦', '✧', '♥'] };
+  var REVEAL_AT = { cuaan: 600, cuaantim: 600, phongbi: 1100, vomkinh: 450, ovalsang: 500, gapthu: 700, gapthula: 700 };
+  var BURST = { gapthu: ['❀', '✦', '❁', '✧'], gapthula: ['✦', '✧', '·'], cuaan: ['✦', '❀', '✧', '❁'], cuaantim: ['♥', '✦', '❤', '✧'], ovalsang: ['✦', '✧', '♥'] };
   function burst(root, chars) {
     var n = 22;
     for (var i = 0; i < n; i++) {
@@ -867,7 +898,7 @@
       return parseInt(o.paper.substr(i, 2), 16) / 255;
     });
     var dark = 0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2] < 0.45;
-    var root = h('div', { class: 'cvo cvo-' + o.style + (dark ? ' cvo-dark' : ' cvo-light'), role: 'button', tabindex: '0', 'aria-label': 'Mở thiệp cưới', style: '--cvo-c:' + o.color + ';--cvo-paper:' + o.paper + ';--cvo-font:' + CV.font(o.font) }, openerContent(o));
+    var root = h('div', { class: 'cvo cvo-' + o.style + (o.style === 'gapthula' ? ' cvo-gapthu' : '') + (dark ? ' cvo-dark' : ' cvo-light'), role: 'button', tabindex: '0', 'aria-label': 'Mở thiệp cưới', style: '--cvo-c:' + o.color + ';--cvo-paper:' + o.paper + ';--cvo-font:' + CV.font(o.font) }, openerContent(o));
     document.body.appendChild(root);
     document.body.classList.add('cvo-lock');
     var opened = false;
@@ -882,7 +913,7 @@
       if (IRIS[o.style] != null) setTimeout(function () { root.classList.add('iris'); }, reduced ? 0 : IRIS[o.style]);
       // Bìa thiệp bắt đầu chạy hiệu ứng ngay lúc màn mở hé ra
       setTimeout(startReveal, reduced ? 0 : REVEAL_AT[o.style] != null ? REVEAL_AT[o.style] : 350);
-      var WAIT = { fingerprint: 1100, doors: 1100, curtain: 700, stars: 700, stamp: 900, letter: 1100, ribbon: 1000, news: 1000, oval: 800, savedate: 900, scroll: 1000, cinema: 900, lantern: 1100, pill: 800, orbit: 900, vom: 1100, poster: 1000, thiepmoi: 1500, hyxua: 1000, thanmoi: 700, thanmoihy: 700, cuaan: 2000, cuaantim: 2000, phongbi: 2300, vomkinh: 1700, ovalsang: 1500 };
+      var WAIT = { fingerprint: 1100, doors: 1100, curtain: 700, stars: 700, stamp: 900, letter: 1100, ribbon: 1000, news: 1000, oval: 800, savedate: 900, scroll: 1000, cinema: 900, lantern: 1100, pill: 800, orbit: 900, vom: 1100, poster: 1000, thiepmoi: 1500, hyxua: 1000, thanmoi: 700, thanmoihy: 700, cuaan: 2000, cuaantim: 2000, phongbi: 2300, vomkinh: 1700, ovalsang: 1500, gapthu: 2200, gapthula: 2200 };
       var wait = reduced ? 50 : WAIT[o.style] || 250;
       setTimeout(function () {
         root.classList.add('open');

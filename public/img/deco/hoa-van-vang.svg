@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="300" height="84" viewBox="0 0 300 84">
+  <!-- Hoa văn cuộn vàng đối xứng (SOBA tự vẽ, 08/12/2026) – dùng cho viền trên/dưới màn mở "thiệp gập" -->
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f3dfa6"/><stop offset=".45" stop-color="#c99a4c"/><stop offset=".7" stop-color="#e8c983"/><stop offset="1" stop-color="#a97a34"/>
+    </linearGradient>
+    <g id="h" fill="none" stroke="url(#g)" stroke-linecap="round">
+      <path stroke-width="1.9" d="M150 48C172 48 188 32 210 31C233 30 243 49 230 58C219 65 205 56 211 47C215 41 224 43 223 49"/>
+      <path stroke-width="1.5" d="M211 31C238 17 268 20 291 37C296 41 295 47 289 47C284 47 283 41 287 40"/>
+      <path stroke-width="1.3" d="M158 54C188 68 232 73 268 60C276 57 279 63 274 66"/>
+      <path stroke-width="1.3" d="M166 42C164 24 182 11 197 16C207 20 205 32 196 31C190 30 190 23 195 23"/>
+      <path stroke-width="1" d="M236 24C242 14 254 10 262 13M246 62C252 70 262 74 270 72"/>
+      <g fill="url(#g)" stroke="none">
+        <path d="M252 22c6-6 15-6 19-2c-6 5-14 6-19 2z"/>
+        <path d="M222 66c5 6 13 8 18 5c-4-6-12-8-18-5z"/>
+        <path d="M180 60c4 5 11 6 15 3c-4-5-10-6-15-3z"/>
+        <path d="M272 30c5-2 11 0 13 4c-5 2-10 0-13-4z"/>
+        <circle cx="291" cy="52" r="1.6"/><circle cx="262" cy="36" r="1.4"/><circle cx="200" cy="40" r="1.3"/><circle cx="238" cy="44" r="1.2"/>
+      </g>
+    </g>
+  </defs>
+  <use xlink:href="#h" href="#h"/>
+  <use xlink:href="#h" href="#h" transform="translate(300 0) scale(-1 1)"/>
+  <!-- Bông hoa nhỏ ở giữa -->
+  <g fill="url(#g)">
+    <path d="M150 26c4 6 4 12 0 18c-4-6-4-12 0-18z"/>
+    <path d="M150 50c7-1 12 2 15 7c-7 1-12-2-15-7zM150 50c-7-1-12 2-15 7c7 1 12-2 15-7z"/>
+    <path d="M150 44c6-3 12-2 16 2c-6 3-12 2-16-2zM150 44c-6-3-12-2-16 2c6 3 12 2 16-2z"/>
+    <circle cx="150" cy="47" r="3.2"/>
+  </g>
+  <circle cx="150" cy="47" r="1.3" fill="#fff6dc"/>
+</svg>

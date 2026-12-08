@@ -23,8 +23,6 @@ module.exports = function make(kit) {
   const MOCLAN = '/img/deco/moc-lan.svg';
   const KHO = '/img/deco/canh-kho.svg';
   const PHALE = '/img/deco/pha-le.svg';
-  const PB_SAU = '/img/deco/phong-bi-sau.svg';
-  const PB_TRUOC = '/img/deco/phong-bi-truoc.svg';
   const KHUNG_HY = '/img/deco/khung-hy.svg';
   const MARBLE = '/img/nen/cam-thach.svg';
 
@@ -294,20 +292,23 @@ module.exports = function make(kit) {
 
   // ===================== 6 TRANG BÌA =====================
   const COVERS = {
-    /** Minimalism Đỏ Đậm: SAVE THE DATE, phong bì đỏ rượu ôm tấm ảnh in viền trắng, dấu sáp tim, chùm mẫu đơn, tên lớn */
+    /** Phong Thư Đỏ Rượu (làm lại 08/12/2026 theo yêu cầu chủ dự án): mở thiệp gập xong là ảnh cưới lớn tràn trang
+     *  thu phóng chậm, khung chỉ vàng, hoa văn vàng trên/dưới, tên viết tay trắng trên dải đỏ rượu mờ dần */
     phongthu(p, src) {
-      return S2(p, 930, [
-        T(20, 46, 380, 22, 'SAVE THE DATE', caps(p, { size: 15, ls: 7, color: p.accent, anim: 'fade' })),
-        I(34, 254, 352, 294, PB_SAU, { anim: 'fade' }),
-        ...rot([S(150, 152, 220, 270, 'rect', { fill: '#ffffff', shadow: true, anim: 'up', delay: 0.2 }), I(160, 162, 200, 250, src, { oy: 30, anim: 'up', delay: 0.2 })], 260, 287, 7),
-        I(34, 352, 352, 196, PB_TRUOC, { anim: 'fade' }),
-        I(8, 170, 200, 200, MAUDON, { anim: 'zoom', delay: 0.4 }),
-        T(20, 596, 380, 70, '{chu_re}', big(p, { size: 52, color: p.ink, anim: 'left' })),
-        T(130, 652, 160, 70, '&', scr(p, { size: 60, color: p.soft, o: 0.45 })),
-        T(20, 690, 380, 70, '{co_dau}', big(p, { size: 52, color: p.ink, anim: 'right' })),
-        T(20, 776, 380, 20, '{thu}  ·  {ngay_so}.{thang}.{nam}', caps(p, { size: 12, ls: 3, color: p.soft })),
-        T(20, 818, 380, 18, 'Thân mời', ser(p, { size: 15, italic: true, color: p.soft })),
-        T(20, 840, 380, 50, '{ten_khach}', scr(p, { size: 34, anim: 'up', delay: 0.5 })),
+      const FIL = '/img/deco/hoa-van-vang.svg';
+      return S2(p, 820, [
+        I(0, 0, W, 820, src, { ox: 58, anim: 'slowzoom' }),
+        S(0, 0, W, 140, 'rect', { fill: '#2a060b80', grad: 'down' }),
+        S(0, 400, W, 420, 'rect', { fill: '#3a0910f2', grad: 'up' }),
+        S(16, 16, 388, 788, 'rect', { stroke: '#e7c98ecc', sw: 1, anim: 'fade', delay: 0.3 }),
+        S(22, 22, 376, 776, 'rect', { stroke: '#e7c98e66', sw: 0.8, anim: 'fade', delay: 0.4 }),
+        I(105, 470, 210, 59, FIL, { anim: 'zoom', delay: 0.2 }),
+        T(20, 534, 380, 18, 'THE WEDDING OF', caps(p, { size: 11, ls: 7, color: '#f6e9dc', anim: 'fade', delay: 0.4 })),
+        T(20, 560, 380, 70, '{chu_re}', scr(p, { size: 54, color: '#fff6ea', shadow: true, anim: 'fade', delay: 0.3 })),
+        T(20, 616, 380, 40, '&', scr(p, { size: 34, color: '#e7c98e', anim: 'fade', delay: 0.5 })),
+        T(20, 646, 380, 70, '{co_dau}', scr(p, { size: 54, color: '#fff6ea', shadow: true, anim: 'fade', delay: 0.6 })),
+        T(20, 724, 380, 20, '{thu}  ·  {ngay_so} . {thang} . {nam}', caps(p, { size: 12, ls: 4, color: '#f1dccb', anim: 'up', delay: 0.8 })),
+        I(110, 752, 200, 56, FIL, { r: 180, o: 0.9, anim: 'fade', delay: 0.9 }),
       ]);
     },
     /** Mai Lan Trắng: vòm chỉ mảnh ôm ảnh, THE WEDDING OF, tên viết tay, cành mộc lan đè chân vòm */
@@ -397,6 +398,23 @@ module.exports = function make(kit) {
         T(20, 792, 380, 50, '{ten_khach}', scr(p, { size: 34, color: '#ffffff', anim: 'up', delay: 0.5 })),
       ]);
     },
+    /** Hiên Nắng (Sương Sớm, 08/12/2026): ảnh lớn tràn trên tan dần vào nền sương, tên chữ hoa giãn cách đè mép ảnh,
+     *  ngày viết tay, lời mời nghiêng, cành lá nét mảnh */
+    hiennang(p, src) {
+      return S2(p, 900, [
+        I(0, 0, W, 700, src, { oy: 35, anim: 'slowzoom' }),
+        S(0, 0, W, 120, 'rect', { fill: '#1c263380', grad: 'down' }),
+        S(0, 420, W, 280, 'rect', { fill: p.bg, grad: 'up' }),
+        T(20, 34, 380, 16, 'SAVE THE DATE  ·  CHÚNG MÌNH KẾT HÔN', caps(p, { size: 10, ls: 4, color: '#ffffff', anim: 'fade' })),
+        T(10, 556, 400, 52, '{co_dau}', big(p, { size: 38, ls: 7, upper: true, color: p.accent, anim: 'blur' })),
+        T(10, 606, 400, 44, '&', scr(p, { size: 38, color: p.accent2b || '#9fb3c8', anim: 'fade', delay: 0.3 })),
+        T(10, 648, 400, 52, '{chu_re}', big(p, { size: 38, ls: 7, upper: true, color: p.accent, anim: 'blur', delay: 0.2 })),
+        T(20, 718, 380, 48, '{ngay_so} . {thang} . {nam}', scr(p, { size: 34, color: p.ink, anim: 'fade', delay: 0.5 })),
+        T(20, 784, 380, 18, 'Trân trọng kính mời', ser(p, { size: 14, italic: true, color: p.soft })),
+        T(20, 804, 380, 44, '{ten_khach}', scr(p, { size: 30, color: p.accent, anim: 'up', delay: 0.6 })),
+        sprig(140, 854, 140, { o: 0.85 }),
+      ]);
+    },
     /** Lam Ngọc: "Lễ Thành Hôn" viết tay, tên, thanh ba cột ngày | giờ | nhà hàng, ảnh lớn, ngày chìm, câu dẫn */
     lamngoc(p, src) {
       const bar = { fill: p.line, o: 1 };
@@ -461,6 +479,114 @@ module.exports = function make(kit) {
     ]);
   }
 
+  // ===================== BỘ "SƯƠNG SỚM" (08/12/2026 – Hiên Nắng Xanh Lam làm lại) =====================
+  // Chủ dự án gửi ziulove "Sương Sớm" + invio "Ngà Xưa": chỉ học bố cục (ảnh mờ dần vào nền như sương, chữ hoa giãn cách
+  // đè mép ảnh, ảnh so le, khung chỉ mảnh đôi). Câu chữ, hoạ tiết (cành lá nét mảnh, nền sương) đều của SOBA.
+  const SPRIG = '/img/deco/canh-la-net.svg';
+  const sprig = (x, y, w, o = {}) => I(x, y, w, Math.round(w * 0.28), SPRIG, { anim: 'fade', delay: 0.3, ...o });
+  /** Lời chào: ngày viết tay, đoạn chào nghiêng canh phải, "welcome to our wedding", ảnh lệch phải tan vào sương */
+  function welcomeMist(p, src, o = {}) {
+    return S2(p, 900, [
+      T(24, 40, 372, 56, '{ngay_so}.{thang}.{nam}', scr(p, { size: 46, align: 'left', color: p.accent, anim: 'fade' })),
+      T(40, 108, 356, 96, o.hello || 'Gửi bạn thương mến,\nhôm nay chúng mình có một tin vui muốn kể:\nhai đứa sắp về chung một nhà!', ser(p, { size: 17, italic: true, align: 'right', lh: 1.6, anim: 'up' })),
+      T(10, 222, 400, 50, o.welcome || 'welcome to our wedding', big(p, { size: 33, color: p.ink, ls: 1, anim: 'blur' })),
+      I(80, 296, 340, 540, src, { oy: 30, anim: 'zoom' }),
+      S(80, 296, 340, 110, 'rect', { fill: p.bg, grad: 'down' }),
+      S(80, 690, 340, 146, 'rect', { fill: p.bg, grad: 'up' }),
+      sprig(-34, 690, 190, { r: -24, o: 0.9 }),
+      T(24, 816, 372, 50, 'With love, {co_dau} & {chu_re}', scr(p, { size: 26, align: 'left', color: p.ink })),
+    ]);
+  }
+  /** Thông tin lễ cưới kiểu thiệp in: khung chỉ mảnh đôi, cành lá, hai nhà, tên viết tay, ngày lớn giãn cách */
+  function framedInfo(p, o = {}) {
+    return S2(p, 880, [
+      S(26, 30, 368, 820, 'rect', { fill: '#ffffffb8', stroke: p.line, sw: 1, anim: 'up' }),
+      S(33, 37, 354, 806, 'rect', { stroke: p.accent2, sw: 0.8, anim: 'up' }),
+      T(26, 70, 368, 28, 'THÔNG TIN LỄ CƯỚI', big(p, { size: 21, ls: 4, color: p.ink, anim: 'fade' })),
+      sprig(120, 104, 180),
+      T(44, 172, 160, 18, 'NHÀ TRAI', caps(p, { size: 10.5, ls: 4, color: p.accent })),
+      T(44, 196, 160, 46, o.pg || 'Ông Trương Văn Phúc\nBà Lê Thị Kim', ser(p, { size: 14.5, lh: 1.6, anim: 'left' })),
+      T(44, 244, 160, 18, o.addrG || 'Ninh Kiều, Cần Thơ', ser(p, { size: 12.5, italic: true, color: p.soft })),
+      S(209.5, 176, 1, 84, 'line', { fill: p.line }),
+      T(216, 172, 160, 18, 'NHÀ GÁI', caps(p, { size: 10.5, ls: 4, color: p.accent })),
+      T(216, 196, 160, 46, o.pb || 'Ông Mai Văn Nghĩa\nBà Phan Thị Yến', ser(p, { size: 14.5, lh: 1.6, anim: 'right' })),
+      T(216, 244, 160, 18, o.addrB || 'Cái Răng, Cần Thơ', ser(p, { size: 12.5, italic: true, color: p.soft })),
+      T(60, 294, 300, 50, 'Trân trọng báo tin lễ thành hôn\ncủa con chúng tôi', ser(p, { size: 15.5, italic: true, lh: 1.6, anim: 'up' })),
+      T(30, 356, 360, 62, '{chu_re}', scr(p, { size: 48, color: p.ink })),
+      T(30, 414, 360, 40, '&', scr(p, { size: 32, color: p.accent })),
+      T(30, 448, 360, 62, '{co_dau}', scr(p, { size: 48, color: p.ink })),
+      S(150, 532, 120, 1, 'line', { fill: p.line }),
+      T(30, 552, 360, 18, 'LỄ THÀNH HÔN', caps(p, { size: 11, ls: 6, color: p.soft })),
+      T(30, 578, 360, 20, 'Vào lúc 09:30  ·  {thu}', ser(p, { size: 15 })),
+      T(30, 606, 360, 44, '{ngay_so} . {thang} . {nam}', big(p, { size: 32, ls: 4, color: p.accent, anim: 'blur' })),
+      T(30, 656, 360, 20, '(Tức ngày {am_lich})', ser(p, { size: 13.5, italic: true, color: p.soft })),
+      T(50, 694, 320, 40, o.home || 'Tại tư gia nhà trai\nNinh Kiều, Cần Thơ', ser(p, { size: 14.5, lh: 1.55 })),
+      G(130, 752, 160, 36, 'map', { ...wid(p), style: 'button', label: 'Chỉ đường', address: o.addr || 'Ninh Kiều, Cần Thơ' }),
+      sprig(150, 808, 120, { r: 180, o: 0.8 }),
+    ]);
+  }
+  /** Ảnh lệch phải, ba dòng chữ hoa giãn cách đè mép dưới ảnh, đoạn thơ canh giữa */
+  function poemOverlap(p, src, o = {}) {
+    return S2(p, 880, [
+      I(110, 40, 310, 440, src, { oy: 35, anim: 'zoom' }),
+      S(110, 260, 310, 220, 'rect', { fill: p.bg, grad: 'up' }),
+      S(110, 360, 310, 120, 'rect', { fill: p.bg, grad: 'up' }),
+      T(14, 340, 392, 150, o.title || 'MỖI SỚM MAI\nĐỀU CÓ\nNGƯỜI THƯƠNG', big(p, { size: 31, ls: 6, lh: 1.35, align: 'right', color: p.accent, anim: 'blur' })),
+      T(30, 530, 360, 230, o.text || 'Hạnh phúc hoá ra rất giản dị:\nmột buổi sáng có nắng hiên nhà,\nmột tách trà còn ấm,\nvà một người để cùng ngồi đợi nắng lên.\n\nChúng mình tìm thấy điều đó ở nhau.', ser(p, { size: 18, lh: 1.75, anim: 'up' })),
+      sprig(140, 796, 140, { o: 0.85 }),
+    ]);
+  }
+  /** Chuyện hai đứa: tiêu đề viết tay, mốc thời gian, đoạn văn, hai ảnh so le chồng mép, chú thích chữ hoa */
+  function storyChapter(p, ph, o = {}) {
+    return S2(p, 980, [
+      T(20, 40, 380, 64, o.title || 'Chuyện của hai đứa', scr(p, { size: 46, color: p.accent, anim: 'fade' })),
+      T(20, 106, 380, 16, 'OUR LOVE STORY', caps(p, { size: 11, ls: 6, color: p.soft })),
+      T(20, 140, 380, 34, o.when || 'Năm 2017  |  Chung một bàn học', scr(p, { size: 26, color: p.ink })),
+      T(36, 188, 348, 130, o.text || 'Hai đứa ngồi chung một bàn năm lớp mười một, mượn nhau cây bút, chép bài giùm nhau, rồi chẳng biết từ lúc nào đã quen có nhau trong mỗi ngày.', ser(p, { size: 15.5, lh: 1.75, anim: 'up' })),
+      I(24, 330, 196, 280, ph[0], { oy: 30, shadow: true, anim: 'left', ...(o.p0 || {}) }),
+      I(200, 430, 196, 280, ph[1], { oy: 30, shadow: true, anim: 'right', delay: 0.15, ...(o.p1 || {}) }),
+      T(24, 622, 170, 16, 'CHÚ RỂ', caps(p, { size: 10, ls: 4, color: p.soft, align: 'left' })),
+      T(24, 640, 170, 40, '{chu_re}', scr(p, { size: 30, align: 'left', color: p.ink })),
+      T(200, 722, 196, 16, 'CÔ DÂU', caps(p, { size: 10, ls: 4, color: p.soft, align: 'right' })),
+      T(200, 740, 196, 40, '{co_dau}', scr(p, { size: 30, align: 'right', color: p.ink })),
+      T(36, 806, 348, 150, o.text2 || 'Mười năm, từ hai chiếc áo đồng phục đến hai chiếc nhẫn. Cảm ơn những mùa nắng đã đưa chúng mình về bên nhau.', ser(p, { size: 15.5, lh: 1.75, italic: true, color: p.soft, anim: 'up' })),
+    ]);
+  }
+  /** Chữ hoa lớn trên đầu tan xuống ảnh rộng, câu kết canh phải */
+  function homeOverlap(p, src, o = {}) {
+    return S2(p, 860, [
+      T(24, 40, 372, 100, o.title || 'NHÀ LÀ\nNƠI CÓ NHAU', big(p, { size: 34, ls: 7, lh: 1.3, align: 'left', color: p.accent, anim: 'blur' })),
+      I(0, 120, W, 560, src, { oy: 35, anim: 'zoom' }),
+      S(0, 120, W, 130, 'rect', { fill: p.bg, grad: 'down' }),
+      S(0, 560, W, 120, 'rect', { fill: p.bg, grad: 'up' }),
+      T(40, 700, 340, 110, o.text || 'Không cần điều gì lớn lao – chỉ cần một mái hiên, vài chậu cây, và hai người cùng nhau đi hết những ngày bình thường.', ser(p, { size: 16, lh: 1.7, italic: true, align: 'right', anim: 'up' })),
+      sprig(250, 812, 130, { o: 0.8 }),
+    ]);
+  }
+  /** Khung "Sương Sớm": 17 trang + "Bộ sưu tập" */
+  function suong(p, ph, o = {}) {
+    const at = (i) => ph[i % ph.length];
+    return [
+      COVERS.hiennang(p, at(0)),
+      welcomeMist(p, at(1), o.welcome),
+      framedInfo(p, o.info),
+      poemOverlap(p, at(2), o.poem),
+      storyChapter(p, [at(3), at(4)], o.story),
+      lamEvents(p, o.events),
+      saveDateCal(p),
+      homeOverlap(p, at(5), o.home),
+      albumSlide(p, [6, 7, 8, 9, 10, 11, 12, 13].map(at), { title: o.momentsTitle || 'KỶ NIỆM CỦA CHÚNG MÌNH', line: 'Vuốt sang để xem thêm · chạm để phóng to', radius: 2 }),
+      dressRow(p),
+      B.timeline(p, o.timeline),
+      E.vinyl(p, at(14), { song: o.song }),
+      B.sign(p, at(15)),
+      B.rsvp(p, { kick: 'Hồi âm', title: 'Bạn Sẽ Đến Chứ?', line: 'Cho chúng mình biết bạn có đến được không, để hai nhà chuẩn bị thật chu đáo nhé.' }),
+      B.wishes(p, { kick: 'Lời chúc', title: 'Gửi Lời Chúc' }),
+      B.gift(p, { kick: 'Mừng cưới', title: 'Gửi Chút Yêu Thương', line: 'Chạm vào phong bao để gửi quà mừng tới chúng mình' }),
+      B.thanks(p, at(16), { line: o.thanks || 'Cảm ơn bạn đã thương chúng mình suốt chặng đường qua. Hẹn gặp bạn trong ngày vui nhé!' }),
+    ];
+  }
+
   // ===================== KHUNG CHUNG =====================
   /** Bố cục chungdoi (19 trang + "Bộ sưu tập" do buildAll chèn) */
   function chungdoi(p, ph, cover, o = {}) {
@@ -511,9 +637,9 @@ module.exports = function make(kit) {
 
   const defs = [
     {
-      key: 'phong-thu-do-ruou', thumb: 12, name: 'Phong Thư Đỏ Rượu', folder: 'a65', tier: 'basic', want: 'basic', opener: 'phongbi', smooth: { tex: '/img/nen/giay-vien.svg' }, featured: 7, noAuto: true, song: 'call-of-silence', fall: 'petals', autostart: true,
+      key: 'phong-thu-do-ruou', thumb: 12, name: 'Phong Thư Đỏ Rượu', folder: 'a65', tier: 'basic', want: 'basic', opener: 'gapthu', smooth: { tex: '/img/nen/giay-vien.svg' }, featured: 7, noAuto: true, song: 'call-of-silence', fall: 'petals', autostart: true,
       tags: ['Tối giản', 'Sang trọng', 'Đỏ đô'],
-      desc: 'Tối giản đỏ rượu: phong bì nhung đỏ dấu sáp tim cài tấm ảnh cưới, chùm mẫu đơn, thẻ thông tin lễ cưới và tiệc cưới, album trượt – mở thiệp: thẻ ảnh rút khỏi phong bì rồi nở vòng tròn.',
+      desc: 'Tối giản đỏ rượu: mở thiệp gập giấy ngà hoa văn vàng, dấu sáp đỏ rượu nứt đôi, hai cánh mở ra ảnh cưới lớn tràn trang, chùm mẫu đơn, thẻ thông tin lễ cưới và tiệc cưới, album trượt.',
       op: { color: '#5e0f1a', paper: '#f7f0e6', photoIdx: 28 },
       p: {
         page: '#ece3d6', bg: '#f6efe5', bg2: '#efe6da', tex: '/img/nen/giay-vien.svg', card: '#5a0f19', cardLine: '', ink: '#4a1018', soft: '#8b6a62', gold: '#c9a15c', accent: '#7a1524', accent2: '#c9a15c', line: '#dccbb8', head: '#5a0f19',
@@ -620,29 +746,30 @@ module.exports = function make(kit) {
       photos: [15, 3, 1, 2, 9, 10, 6, 14, 4, 5, 7, 8, 11, 12, 17, 18, 13, 6, 9, 10, 14, 3, 7, 8, 11, 4, 5, 15, 13],
     },
     {
-      key: 'hien-nang-xanh-lam', thumb: 4, name: 'Hiên Nắng Xanh Lam', folder: 'a64', tier: 'basic', want: 'basic', opener: 'vom', featured: 7, noAuto: true, song: 'golden-hour', fall: 'petals', autostart: true,
+      // 08/12/2026 làm lại theo yêu cầu chủ dự án (tham khảo bố cục ziulove "Sương Sớm" + cách mở invio "Ngà Xưa"):
+      // nền sương xanh, bố cục tạp chí, mở thiệp gập cành lá
+      key: 'hien-nang-xanh-lam', thumb: 4, name: 'Hiên Nắng Xanh Lam', folder: 'a64', tier: 'basic', want: 'basic', opener: 'gapthula', smooth: { tex: '/img/nen/suong-xanh.svg' }, featured: 7, noAuto: true, song: 'golden-hour', fall: 'petals', autostart: true,
       tags: ['Hàn Quốc', 'Tối giản', 'Ngoài trời'],
-      desc: 'Xanh lam thanh mát: "Lễ Thành Hôn" viết tay, thanh thông tin ba cột ngày – giờ – nhà hàng, ảnh lớn, lễ vu quy và tiệc thân mật, khoảnh khắc trượt ngang – mở thiệp vòm hai cánh.',
-      op: { color: '#4f74a0', paper: '#eef3f8', photoIdx: 28 },
+      desc: 'Sương sớm xanh lam: mở thiệp gập giấy sương, cành lá nét mảnh và dấu sáp xanh, ảnh lớn tan dần vào nền, tên chữ hoa giãn cách kiểu tạp chí, ảnh so le kể chuyện, khoảnh khắc trượt ngang.',
+      op: { color: '#5b7a9d', paper: '#f1f5f8', photoIdx: 28 },
       p: {
-        page: '#e3e9f0', bg: '#f8fafc', bg2: '#eef3f8', tex: LINEN, card: '#ffffff', cardLine: '#d8e1ec', ink: '#263446', soft: '#6c7a8c', gold: '#a5885a', accent: '#4f74a0', accent2: '#c9d8ea', line: '#d3dde9',
-        kick: '#4f74a0', frame: '#ffffff', film: '#1d2733', deco: 'none', r: 10, calBg: '#ffffff', venueShort: 'NHÀ HÀNG SEN VÀNG · 8 HAI BÀ TRƯNG, CẦN THƠ',
-        script: F.vibes, title: F.vibes, serif: F.corm, display: F.playfair, sans: F.mont,
+        page: '#dfe6ed', bg: '#f5f7f9', bg2: '#eef2f5', tex: '/img/nen/suong-xanh.svg', card: '#ffffff', cardLine: '#d6dfe8', ink: '#2c3a4b', soft: '#76849a', gold: '#a5885a', accent: '#5b7a9d', accent2: '#c8d6e4', accent2b: '#9fb3c8', line: '#cfd9e3',
+        kick: '#5b7a9d', frame: '#ffffff', film: '#1d2733', deco: 'none', r: 2, calBg: '#ffffff', venueShort: 'NHÀ HÀNG SEN VÀNG · 8 HAI BÀ TRƯNG, CẦN THƠ',
+        script: F.vibes, title: F.vibes, serif: F.corm, display: F.corm, sans: F.mont,
         t: { dress: [{ c: '#4f74a0', n: 'Xanh Lam' }, { c: '#1f2733', n: 'Đen' }, { c: '#efe6d6', n: 'Kem' }, { c: '#ffffff', n: 'Trắng' }] },
       },
-      build: (p, ph) => ziu(p, ph, 'lamngoc', {
+      build: (p, ph) => suong(p, ph, {
         song: '♪  Golden Hour (violin)  ♪',
-        duo: [{ zoom: 1.6, ox: 70, oy: 30 }, {}],
         momentsTitle: 'KỶ NIỆM CỦA CHÚNG MÌNH',
-        profiles: { bLine: 'cô gái của nắng', gLine: 'chàng trai của gió' },
-        story: { tag: 'từ chung một bàn học đến chung một mái nhà', text: 'Hai đứa ngồi chung một bàn năm lớp mười một, mượn nhau cây bút, chép bài giùm nhau, rồi chẳng biết từ lúc nào đã quen có nhau trong mỗi ngày.\n\nGiờ đây, sau ngần ấy mùa thương, chúng mình muốn nắm tay nhau thật chặt.' },
+        // chú rể cắt từ ảnh 17 (đứng ở cửa), cô dâu ảnh 14
+        story: { p0: { zoom: 2.2, ox: 62, oy: 38 }, p1: { oy: 25 } },
         timeline: { items: [['08:00', '⚭', 'Lễ Vu Quy'], ['17:00', '♡', 'Đón khách'], ['17:30', '✦', 'Khai tiệc'], ['19:00', '❀', 'Chụp ảnh lưu niệm']] },
         quote: { en: 'Wherever you are\nis where I belong.', vi: 'Hiên nhà có nắng, có gió –\nvà có người thương đợi mình về.', oy: 45 },
         thanks: 'Cảm ơn bạn đã thương chúng mình suốt chặng đường qua. Hẹn gặp bạn trong ngày vui nhé!',
       }),
       // ảnh 4 (bìa – tệp studio_wonkyu_twhk_1703390430…); chú rể cắt từ ảnh 17, cô dâu 14;
       // bỏ ảnh 13 (khung ngang nhiều nền trắng); 12 cho màn mở vòm
-      photos: [4, 12, 17, 14, 3, 9, 18, 10, 1, 2, 5, 6, 7, 8, 11, 15, 16, 19, 3, 9, 18, 12, 5, 6, 7, 15, 16, 4, 12],
+      photos: [4, 12, 3, 17, 14, 9, 18, 10, 1, 2, 5, 6, 7, 8, 11, 15, 16, 19, 3, 9, 18, 12, 5, 6, 7, 15, 16, 4, 12],
     },
   ];
 

@@ -104,6 +104,8 @@ const OPENERS = [
   { key: 'phongbi', name: 'Thẻ ảnh rút khỏi phong bì – mở vòng tròn' },
   { key: 'vomkinh', name: 'Cửa vòm kính ngọc trai' },
   { key: 'ovalsang', name: 'Khung bầu dục loé sáng – mở vòng tròn' },
+  { key: 'gapthu', name: 'Thiệp gập dấu sáp – hai cánh mở như cửa sách' },
+  { key: 'gapthula', name: 'Thiệp gập cành lá – dấu sáp, hai cánh mở' },
 ];
 const OPENER_KEYS = OPENERS.map((o) => o.key);
 // spin: xoay liên tục (đĩa nhạc) – chạy khi nhạc đang phát
@@ -320,7 +322,7 @@ function docFontsUrl(doc) {
   if (doc.opener && doc.opener.style === 'thiepmoi') names.add('Cormorant Garamond');
   if (doc.opener && doc.opener.style === 'hyxua') names.add('Noto Serif');
   if (doc.opener && /^thanmoi/.test(doc.opener.style)) names.add('Cormorant Garamond').add('Noto Serif');
-  if (doc.opener && /^(cuaan|ovalsang)/.test(doc.opener.style)) names.add('Cormorant Garamond').add('Noto Serif');
+  if (doc.opener && /^(cuaan|ovalsang|gapthu)/.test(doc.opener.style)) names.add('Cormorant Garamond').add('Noto Serif');
   for (const s of doc.sections) for (const e of s.els) if (e.font) names.add(e.font);
   return fontsUrl([...names]);
 }

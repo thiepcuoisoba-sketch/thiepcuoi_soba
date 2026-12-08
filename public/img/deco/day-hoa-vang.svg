@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="34" height="120" viewBox="0 0 34 120">
+  <!-- Dây hoa vàng dọc, lặp theo chiều dọc (SOBA tự vẽ, 08/12/2026) – viền hai bên màn mở "thiệp gập" -->
+  <g fill="none" stroke="#c9a05a" stroke-width="1.1" stroke-linecap="round">
+    <path d="M17 0C27 15 27 45 17 60C7 75 7 105 17 120"/>
+    <path d="M22 30C28 26 31 20 30 14M12 90C6 86 3 80 4 74"/>
+  </g>
+  <g fill="#c9a05a">
+    <path d="M23 22c5-4 10-3 11 0c-4 3-8 3-11 0z"/>
+    <path d="M24 42c6 0 9 3 9 6c-5 1-8-2-9-6z"/>
+    <path d="M11 82c-5-4-10-3-11 0c4 3 8 3 11 0z"/>
+    <path d="M10 102c-6 0-9 3-9 6c5 1 8-2 9-6z"/>
+  </g>
+  <g fill="#d8b46e">
+    <circle cx="11" cy="45" r="2.6"/><circle cx="7.5" cy="42" r="2.2"/><circle cx="7.5" cy="48" r="2.2"/><circle cx="14.5" cy="42" r="2.2"/><circle cx="14.5" cy="48" r="2.2"/>
+    <circle cx="23" cy="105" r="2.6"/><circle cx="19.5" cy="102" r="2.2"/><circle cx="19.5" cy="108" r="2.2"/><circle cx="26.5" cy="102" r="2.2"/><circle cx="26.5" cy="108" r="2.2"/>
+  </g>
+  <circle cx="11" cy="45" r="1.2" fill="#fff4d8"/><circle cx="23" cy="105" r="1.2" fill="#fff4d8"/>
+</svg>

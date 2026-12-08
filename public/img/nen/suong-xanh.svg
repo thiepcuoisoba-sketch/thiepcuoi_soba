@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="900" viewBox="0 0 420 900" preserveAspectRatio="xMidYMid slice">
+  <!-- Nền sương sớm xanh lam (SOBA tự vẽ, 08/12/2026): mảng sương trắng – xanh – hồng phấn loang mờ + hạt giấy -->
+  <defs>
+    <filter id="b" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="46"/></filter>
+    <filter id="n" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .42  0 0 0 0 .5  0 0 0 .05 0"/></filter>
+  </defs>
+  <g filter="url(#b)">
+    <ellipse cx="60" cy="120" rx="190" ry="130" fill="#d5e0ea" fill-opacity=".55"/>
+    <ellipse cx="380" cy="330" rx="170" ry="150" fill="#ffffff" fill-opacity=".8"/>
+    <ellipse cx="330" cy="40" rx="150" ry="90" fill="#efe3e3" fill-opacity=".45"/>
+    <ellipse cx="40" cy="560" rx="170" ry="160" fill="#ffffff" fill-opacity=".75"/>
+    <ellipse cx="390" cy="720" rx="200" ry="150" fill="#d8e3ec" fill-opacity=".5"/>
+    <ellipse cx="120" cy="880" rx="180" ry="90" fill="#ede2e2" fill-opacity=".35"/>
+  </g>
+  <rect width="420" height="900" filter="url(#n)"/>
+</svg>
