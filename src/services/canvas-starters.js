@@ -1219,6 +1219,9 @@ DEFS.push(...SET_E.defs);
 // Bộ mẫu thứ sáu (a57–a60, 04/12/2026): cửa nguyệt, khung phim, Save the Date, vòm đỏ Song Hỷ; kiểu mở thiepmoi / hyxua
 const SET_F = require('./canvas-starters-f')({ T, I, S, G, sec, W, ...DEFS_B.lib, E: SET_E.lib });
 DEFS.push(...SET_F.defs);
+// Bộ mẫu thứ bảy (a61–a66, 08/12/2026): học bố cục chungdoi.com / ziulove.com; kiểu mở thanmoi / thanmoihy, album trượt ngang
+const SET_G = require('./canvas-starters-g')({ T, I, S, G, sec, W, ...DEFS_B.lib, E: SET_E.lib });
+DEFS.push(...SET_G.defs);
 
 function futureDate() {
   const d = new Date();

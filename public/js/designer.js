@@ -1830,6 +1830,10 @@
         group('Ảnh trong album (' + el.images.length + '/' + ALBUM_MAX + ')', [
           list,
           add,
+          field('Kiểu hiển thị', selectInput(el, 'style', [['grid', 'Lưới ảnh'], ['slide', 'Trượt ngang (ảnh giữa nổi bật)']], function () {
+            re();
+            renderProps();
+          })),
           h('div', { class: 'dz-grid2', style: 'margin-top:10px' }, [field('Số cột', numInput(el, 'cols', 1, 4, 1, re)), field('Khoảng cách', numInput(el, 'gap', 0, 24, 1, re))]),
           range('Bo góc ảnh', el, 'radius', 0, 40, 1, function (v) {
             return v + 'px';

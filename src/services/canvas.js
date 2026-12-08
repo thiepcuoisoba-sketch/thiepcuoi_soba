@@ -95,6 +95,9 @@ const OPENERS = [
   // Thêm 04/12/2026
   { key: 'thiepmoi', name: 'Phong bì “Thiệp mời” – dấu sáp' },
   { key: 'hyxua', name: 'Vòm đỏ Song Hỷ' },
+  // Thêm 08/12/2026: thẻ "Thân mời" giữa nền màu, hoạ tiết bay (tham khảo chungdoi.com – vẽ lại)
+  { key: 'thanmoi', name: 'Thẻ “Thân mời” – tim bay' },
+  { key: 'thanmoihy', name: 'Thẻ “Thân mời” – chữ Hỷ bay' },
 ];
 const OPENER_KEYS = OPENERS.map((o) => o.key);
 // spin: xoay liên tục (đĩa nhạc) – chạy khi nhạc đang phát
@@ -241,6 +244,8 @@ function sanitizeElement(e = {}) {
       radius: num(e.radius, 0, 40, 6),
       // Album "Bộ sưu tập": ảnh khách tải thêm được tự đưa vào đây
       collection: bool(e.collection),
+      // slide: ảnh trượt ngang kiểu coverflow, có số thứ tự ảnh (08/12/2026); mặc định lưới
+      style: pick(e.style, ['grid', 'slide'], 'grid'),
     });
   }
   if (widget === 'call') Object.assign(out, { phone: clean(e.phone, 20).replace(/[^0-9+]/g, ''), label: clean(e.label, 40) || 'Gọi điện' });
@@ -305,6 +310,7 @@ function docFontsUrl(doc) {
   if (doc.opener && doc.opener.style === 'poster') names.add('Cormorant Garamond');
   if (doc.opener && doc.opener.style === 'thiepmoi') names.add('Cormorant Garamond');
   if (doc.opener && doc.opener.style === 'hyxua') names.add('Noto Serif');
+  if (doc.opener && /^thanmoi/.test(doc.opener.style)) names.add('Cormorant Garamond').add('Noto Serif');
   for (const s of doc.sections) for (const e of s.els) if (e.font) names.add(e.font);
   return fontsUrl([...names]);
 }
@@ -580,10 +586,11 @@ function pageLocals(card, { owner, guestName = '', preview = false, wishes = [],
 }
 
 // ===== Thứ tự mẫu trong kho mẫu / trang chọn mẫu =====
-// featured: 6 = bộ a57–a60 (04/12/2026), 5 = bộ ảnh lớn a52–a56, 4 = a47–a51, 3 = bộ 18/11/2026,
+// featured: 7 = bộ a61–a66 (08/12/2026), 6 = bộ a57–a60 (04/12/2026), 5 = bộ ảnh lớn a52–a56, 4 = a47–a51, 3 = bộ 18/11/2026,
 // 2 = chủ dự án chọn đẩy lên đầu (17/11/2026), 1 = mẫu mới nổi bật
 /** Mẫu tông đỏ xen kẽ lên đầu – 04/12/2026 chủ dự án đổi sang các mẫu đỏ mới thay cho mẫu đỏ cũ */
-const RED_KEYS = ['song-hy-do-tham', 'tim-do-ruc-ro', 'love-story-do-son', 'do-son-song-hy', 'do-do-chu-vang', 'hoa-hong-do'];
+// 08/12/2026: thêm 2 mẫu đỏ mới a65, a66 lên đầu nhóm
+const RED_KEYS = ['song-hy-kim-tuyen', 'phong-thu-do-ruou', 'song-hy-do-tham', 'tim-do-ruc-ro', 'love-story-do-son', 'do-son-song-hy', 'do-do-chu-vang', 'hoa-hong-do'];
 function orderedStarters() {
   const list = STARTERS.map((s, i) => ({ s, i }))
     .sort((a, b) => Number(b.s.featured || 0) - Number(a.s.featured || 0) || a.i - b.i)

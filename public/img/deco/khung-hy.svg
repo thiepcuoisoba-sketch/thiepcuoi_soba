@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="320" height="450" viewBox="0 0 320 450">
+  <!-- Viền vòm Song Hỷ: chỉ đỏ + chỉ vàng hai lớp, chóp hoa sen đỉnh vòm, cung lượn chân vòm (SOBA tự vẽ).
+       Ảnh đặt bên trong: x+12, y+14, rộng w-24, mask 'arch' (đỉnh nửa tròn) -->
+  <g fill="none" stroke-linejoin="round">
+    <path d="M4 418V162A156 156 0 0 1 316 162V418" stroke="#9c1c1c" stroke-width="7"/>
+    <path d="M4 418V162A156 156 0 0 1 316 162V418" stroke="#e8c27a" stroke-width="1.6"/>
+    <path d="M14 412V162A146 146 0 0 1 306 162V412" stroke="#e8c27a" stroke-width="1" stroke-opacity=".8"/>
+    <path d="M0 418h320M4 418c22 0 30 18 56 18s34-18 56-18c18 0 26 22 44 22s26-22 44-22c22 0 30 18 56 18s34-18 56-18" stroke="#9c1c1c" stroke-width="6"/>
+    <path d="M4 418c22 0 30 18 56 18s34-18 56-18c18 0 26 22 44 22s26-22 44-22c22 0 30 18 56 18s34-18 56-18" stroke="#e8c27a" stroke-width="1.6"/>
+  </g>
+  <g fill="#e8c27a" stroke="#9c1c1c" stroke-width="1.5">
+    <path d="M160 0c8 6 12 14 10 22-4 0-8-2-10-6-2 4-6 6-10 6-2-8 2-16 10-22z"/>
+    <circle cx="4" cy="418" r="5"/><circle cx="316" cy="418" r="5"/><circle cx="160" cy="440" r="4.5"/>
+  </g>
+  <g fill="none" stroke="#e8c27a" stroke-width="1.4"><path d="M40 70c-10-4-14-14-8-20 6-6 16-2 14 6"/><path d="M280 70c10-4 14-14 8-20-6-6-16-2-14 6"/></g>
+</svg>

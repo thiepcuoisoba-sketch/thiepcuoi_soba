@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="240" viewBox="0 0 300 240">
+  <!-- Cành hoa mộc lan trắng màu nước (SOBA tự vẽ) -->
+  <defs>
+    <radialGradient id="pt" cx="50%" cy="85%" r="90%"><stop offset="0" stop-color="#d9d3b8"/><stop offset=".45" stop-color="#f6f2e6"/><stop offset="1" stop-color="#ffffff"/></radialGradient>
+    <linearGradient id="lv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a7b083"/><stop offset="1" stop-color="#56653d"/></linearGradient>
+  </defs>
+  <path d="M8 226C60 196 110 160 150 120s70-80 130-102" fill="none" stroke="#6b5a45" stroke-width="3" stroke-linecap="round"/>
+  <path d="M120 150c-10-20-30-30-52-28" fill="none" stroke="#6b5a45" stroke-width="2"/>
+  <g fill="url(#lv)" opacity=".92">
+    <path d="M70 190c-18-26-12-52 6-66 10 22 8 48-6 66z"/>
+    <path d="M190 104c24-14 50-10 66 8-24 12-48 8-66-8z"/>
+    <path d="M150 152c18 16 22 40 10 60-16-16-20-40-10-60z"/>
+    <path d="M232 52c4-22 20-36 40-38-4 22-20 36-40 38z"/>
+  </g>
+  <!-- hoa lớn -->
+  <g transform="translate(150 112)" stroke="#c8c1a2" stroke-width="1">
+    <path fill="url(#pt)" d="M0 0C-34-10-56-44-40-70-14-60-2-30 0 0z"/>
+    <path fill="url(#pt)" d="M0 0C34-10 56-44 40-70 14-60 2-30 0 0z"/>
+    <path fill="url(#pt)" d="M0 0C-44 4-74-14-74-40-44-38-18-22 0 0z"/>
+    <path fill="url(#pt)" d="M0 0C44 4 74-14 74-40 44-38 18-22 0 0z"/>
+    <path fill="url(#pt)" d="M0 0C-16-24-16-60 0-82 16-60 16-24 0 0z"/>
+    <path fill="url(#pt)" d="M0 4C-30 16-58 10-68-6-40-14-16-10 0 4z"/>
+    <path fill="url(#pt)" d="M0 4C30 16 58 10 68-6 40-14 16-10 0 4z"/>
+    <ellipse cy="-6" rx="7" ry="11" fill="#c9b36a" stroke="none"/>
+    <g fill="#8d7a3c" stroke="none"><circle cx="-4" cy="-12" r="1.6"/><circle cx="3" cy="-3" r="1.6"/><circle cx="2" cy="-14" r="1.4"/></g>
+  </g>
+  <!-- hoa nhỏ -->
+  <g transform="translate(58 132) scale(.55) rotate(-20)" stroke="#c8c1a2" stroke-width="1.6">
+    <path fill="url(#pt)" d="M0 0C-34-10-56-44-40-70-14-60-2-30 0 0z"/>
+    <path fill="url(#pt)" d="M0 0C34-10 56-44 40-70 14-60 2-30 0 0z"/>
+    <path fill="url(#pt)" d="M0 0C-16-24-16-60 0-82 16-60 16-24 0 0z"/>
+    <path fill="url(#pt)" d="M0 4C-30 16-58 10-68-6-40-14-16-10 0 4z"/>
+    <path fill="url(#pt)" d="M0 4C30 16 58 10 68-6 40-14 16-10 0 4z"/>
+  </g>
+  <!-- nụ -->
+  <g stroke="#c8c1a2" stroke-width="1"><path fill="url(#pt)" d="M272 20c-10-14-4-30 10-34 6 14 2 28-10 34z"/><path fill="url(#pt)" d="M210 80c-14-6-18-22-8-32 12 8 14 22 8 32z"/></g>
+</svg>

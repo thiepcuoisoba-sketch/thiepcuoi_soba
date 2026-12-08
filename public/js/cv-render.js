@@ -385,8 +385,9 @@
       }
       return h('a', { class: 'cv-btn cv-addcal', href: href, target: '_blank', rel: 'noopener', style: 'color:' + e.color + ';border-color:' + e.color, text: '📅 ' + (e.label || 'Thêm vào lịch') });
     },
-    album: function (e) {
+    album: function (e, ctx) {
       var imgs = e.images || [];
+      if (e.style === 'slide' && imgs.length) return slideAlbum(e, imgs, ctx);
       var rows = Math.max(1, Math.ceil(imgs.length / e.cols));
       var grid = h('div', { class: 'cv-album', style: 'grid-template-columns:repeat(' + e.cols + ',1fr);grid-template-rows:repeat(' + rows + ',1fr);gap:' + e.gap + 'px' });
       if (!imgs.length) grid.appendChild(h('div', { class: 'cv-img-empty', style: 'border-radius:' + e.radius + 'px' }, [h('span', { text: '+ Thêm ảnh vào album' })]));
@@ -421,6 +422,62 @@
 
   function wishItem(w, e) {
     return h('div', { class: 'cv-wish' }, [h('b', { text: w.name, style: e ? 'color:' + e.color : '' }), h('p', { text: w.message })]);
+  }
+
+  /**
+   * Album trượt ngang (coverflow): ảnh giữa nổi lên, hai bên thu nhỏ, số thứ tự + chấm bên dưới.
+   * Trang khách tự chuyển ảnh mỗi 3,5 giây khi album đang hiện trên màn hình (dừng một lúc khi khách tự vuốt).
+   */
+  function slideAlbum(e, imgs, ctx) {
+    var track = h('div', { class: 'cv-slide-track' });
+    imgs.forEach(function (src, i) {
+      track.appendChild(h('button', { type: 'button', class: 'cv-album-item' + (i ? '' : ' on'), 'data-album': i, style: 'border-radius:' + e.radius + 'px', 'aria-label': 'Xem ảnh ' + (i + 1) }, [h('img', { src: src, alt: '', loading: 'lazy', draggable: 'false' })]));
+    });
+    var dots = [];
+    var n = Math.min(imgs.length, 9);
+    for (var d = 0; d < n; d++) dots.push(h('i', { class: d ? '' : 'on' }));
+    var count = h('b', { text: '1 / ' + imgs.length });
+    var bar = h('div', { class: 'cv-slide-bar', style: 'color:' + e.textColor }, dots.slice(0, Math.ceil(n / 2)).concat([count], dots.slice(Math.ceil(n / 2))));
+    var wrap = h('div', { class: 'cv-slide' }, [track, bar]);
+    var cur = 0;
+    var items = track.children;
+    function step() {
+      return items.length > 1 ? items[1].offsetLeft - items[0].offsetLeft : track.clientWidth || 1;
+    }
+    function mark(i) {
+      if (i === cur || i < 0 || i >= items.length) return;
+      items[cur].classList.remove('on');
+      items[i].classList.add('on');
+      cur = i;
+      count.textContent = i + 1 + ' / ' + imgs.length;
+      var on = Math.round((i / Math.max(1, imgs.length - 1)) * (n - 1));
+      dots.forEach(function (dt, k) {
+        dt.className = k === on ? 'on' : '';
+      });
+    }
+    track.addEventListener(
+      'scroll',
+      function () {
+        mark(Math.round(track.scrollLeft / step()));
+      },
+      { passive: true }
+    );
+    if (ctx.mode === 'view' && imgs.length > 1 && 'IntersectionObserver' in window) {
+      var seen = false;
+      var hold = 0;
+      new IntersectionObserver(function (en) {
+        seen = en[0].isIntersecting;
+      }).observe(wrap);
+      track.addEventListener('pointerdown', function () {
+        hold = Date.now() + 7000;
+      });
+      setInterval(function () {
+        if (!seen || Date.now() < hold || document.hidden) return;
+        var next = cur + 1 >= items.length ? 0 : cur + 1;
+        track.scrollTo({ left: next * step(), behavior: 'smooth' });
+      }, 3500);
+    }
+    return wrap;
   }
 
   function widgetEl(e, ctx) {

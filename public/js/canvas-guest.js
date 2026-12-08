@@ -515,6 +515,36 @@
         ]),
       ];
     }
+    if (o.style === 'thanmoi' || o.style === 'thanmoihy') {
+      // Thẻ "Thân mời" (08/12/2026, tham khảo chungdoi.com – vẽ lại bằng CSS của SOBA): thẻ giấy giữa nền màu,
+      // huy hiệu tròn (tim / chữ Hỷ), tên hai bạn, ngày viết chữ, nút "Mở thiệp"; hoạ tiết tim / chữ Hỷ bay lơ lửng.
+      // Mở thì thẻ phóng nhẹ rồi tan, nền mờ dần.
+      var hy = o.style === 'thanmoihy';
+      var floats = [];
+      for (var fi = 0; fi < 14; fi++) {
+        floats.push(
+          h('span', {
+            class: 'cvo-tmo-f',
+            text: hy ? '囍' : fi % 3 ? '♥' : '❀',
+            style: 'left:' + ((fi * 37) % 96) + '%;animation-delay:' + (-fi * 1.3).toFixed(1) + 's;animation-duration:' + (9 + (fi % 5) * 1.6).toFixed(1) + 's;font-size:' + (hy ? 14 + (fi % 4) * 5 : 10 + (fi % 4) * 4) + 'px',
+          })
+        );
+      }
+      var dText = md ? md.getDate() + ' tháng ' + CV.pad(md.getMonth() + 1) + ', ' + md.getFullYear() : '';
+      return [
+        h('div', { class: 'cvo-tmo-floats' }, floats),
+        h('div', { class: 'cvo-tmo-card' }, [
+          h('span', { class: 'cvo-tmo-corner tl' }),
+          h('span', { class: 'cvo-tmo-corner br' }),
+          h('span', { class: 'cvo-tmo-badge', text: hy ? '囍' : '♥' }),
+          h('div', { class: 'cvo-names cvo-names-stack' }, [h('span', { text: gName() }), h('i', { text: '&' }), h('span', { text: bName() })]),
+          h('div', { class: 'cvo-tmo-rule' }, [h('i'), h('b', { text: '❦' }), h('i')]),
+          h('div', { class: 'cvo-tmo-date', text: dText }),
+          h('div', { class: 'cvo-tmo-to' }, [h('span', { text: 'Thân mời' }), boot.guestName ? h('b', { text: boot.guestName }) : null]),
+          h('span', { class: 'cvo-tmo-btn', text: 'Mở thiệp' }),
+        ]),
+      ];
+    }
     if (o.style === 'hyxua') {
       // Vòm đỏ Song Hỷ (04/12/2026, tham khảo ziulove.com "Hỷ Xưa" – vẽ lại): nền đỏ thắm, vòm chỉ vàng hai lớp ôm ảnh,
       // tên viết tay, dấu 囍 làm nút mở; mở thì vòm phóng to và mờ đi, hai dải đỏ kéo sang hai bên
@@ -715,7 +745,7 @@
       if (doc.music && doc.music.autoplay) playMusic(); // trình duyệt cho phát vì đây là thao tác của khách
       root.classList.add('opening');
       if (o.style === 'curtain' && !reduced) butterflies();
-      var WAIT = { fingerprint: 1100, doors: 1100, curtain: 700, stars: 700, stamp: 900, letter: 1100, ribbon: 1000, news: 1000, oval: 800, savedate: 900, scroll: 1000, cinema: 900, lantern: 1100, pill: 800, orbit: 900, vom: 1100, poster: 1000, thiepmoi: 1500, hyxua: 1000 };
+      var WAIT = { fingerprint: 1100, doors: 1100, curtain: 700, stars: 700, stamp: 900, letter: 1100, ribbon: 1000, news: 1000, oval: 800, savedate: 900, scroll: 1000, cinema: 900, lantern: 1100, pill: 800, orbit: 900, vom: 1100, poster: 1000, thiepmoi: 1500, hyxua: 1000, thanmoi: 700, thanmoihy: 700 };
       var wait = reduced ? 50 : WAIT[o.style] || 250;
       setTimeout(function () {
         root.classList.add('open');

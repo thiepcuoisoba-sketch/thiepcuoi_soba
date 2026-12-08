@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="260" height="240" viewBox="0 0 260 240">
+  <!-- Cụm pha lê trong + ngọc trai (SOBA tự vẽ) -->
+  <defs>
+    <linearGradient id="q1" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ffffff" stop-opacity=".95"/><stop offset=".5" stop-color="#e4ece6" stop-opacity=".8"/><stop offset="1" stop-color="#b9c7bd" stop-opacity=".85"/></linearGradient>
+    <linearGradient id="q2" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#cfd9d1"/><stop offset="1" stop-color="#f7faf7"/></linearGradient>
+    <radialGradient id="pr" cx="35%" cy="30%" r="70%"><stop offset="0" stop-color="#ffffff"/><stop offset=".6" stop-color="#efe9df"/><stop offset="1" stop-color="#c9bfae"/></radialGradient>
+  </defs>
+  <g stroke="#9fb0a4" stroke-width="1" stroke-linejoin="round">
+    <path fill="url(#q1)" d="M96 220l-14-130 26-52 24 52-8 130z"/><path fill="url(#q2)" d="M108 38l24 52-12 130-12 0z" opacity=".7"/>
+    <path fill="url(#q1)" d="M140 224l6-96 24-36 20 40-14 92z"/><path fill="url(#q2)" d="M170 92l20 40-14 92-10 0z" opacity=".7"/>
+    <path fill="url(#q1)" d="M50 226l-10-70 16-28 18 30-4 68z"/>
+    <path fill="url(#q1)" d="M186 226l14-56 22-14 8 30-18 40z"/>
+    <path fill="url(#q1)" d="M70 230l40-40 30 6-6 34z"/>
+  </g>
+  <g fill="#ffffff" opacity=".9"><path d="M102 70l4-14 2 30z"/><path d="M164 112l5-10 1 22z"/></g>
+  <g fill="url(#pr)" stroke="#bdb2a0" stroke-width=".6"><circle cx="30" cy="214" r="11"/><circle cx="234" cy="218" r="9"/><circle cx="214" cy="200" r="6"/><circle cx="14" cy="194" r="6"/><circle cx="250" cy="196" r="5"/><circle cx="128" cy="232" r="6"/></g>
+</svg>

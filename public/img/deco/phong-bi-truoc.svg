@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="360" height="200" viewBox="0 0 360 200">
+  <!-- Mặt trước (túi) phong bì đỏ rượu + dấu sáp tim vàng (SOBA tự vẽ) – đặt trên ảnh -->
+  <defs>
+    <linearGradient id="fr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d1925"/><stop offset="1" stop-color="#5a0c17"/></linearGradient>
+    <linearGradient id="sd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f0cf86"/><stop offset=".5" stop-color="#c8963f"/><stop offset="1" stop-color="#8f6224"/></linearGradient>
+  </defs>
+  <path d="M6 4l174 104L354 4v192H6z" fill="url(#fr)"/>
+  <path d="M6 4l174 104L354 4" fill="none" stroke="#3f0710" stroke-opacity=".5" stroke-width="2"/>
+  <path d="M6 196l150-86M354 196l-150-86" stroke="#4a0812" stroke-opacity=".35" stroke-width="2"/>
+  <g transform="translate(180 108)">
+    <path d="M-30-6c-6-18 10-30 22-26 10-12 30-8 34 6 16 4 18 22 8 32 4 16-12 28-26 22-10 12-30 8-34-6-14-2-18-18-4-28z" fill="url(#sd)"/>
+    <circle r="20" fill="none" stroke="#7d5418" stroke-opacity=".5" stroke-width="2"/>
+    <path d="M0 10c-14-10-18-16-14-22 3-5 10-5 14 1 4-6 11-6 14-1 4 6 0 12-14 22z" fill="none" stroke="#7a5016" stroke-width="2.4"/>
+  </g>
+</svg>
