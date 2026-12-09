@@ -338,8 +338,8 @@ module.exports = function make(kit) {
         schedule: { items: [['🥂', '10:30', 'Đón khách & chụp photobooth'], ['💍', '11:00', 'Nghi thức thành hôn'], ['🎂', '11:30', 'Cắt bánh & nâng ly'], ['🍽️', '12:00', 'Khai tiệc'], ['📷', '13:00', 'Chụp ảnh lưu niệm']] },
       }),
       // ảnh 14 (bìa – chủ dự án chọn 09/12/2026, có sẵn chữ "Minimalist" nhỏ góc phải); chú rể ảnh 4 (selfie), cô dâu 12;
-      // ảnh 15–19 vẫn bỏ (chữ in trên ảnh); 4 cho màn mở (ảnh mờ sau khung ngắm)
-      photos: [14, 4, 12, 7, 5, 9, 13, 1, 2, 3, 8, 10, 11, 6, 7, 9, 3, 8, 2, 10, 13, 5, 1, 11, 9, 12, 3, 6, 4],
+      // ảnh 15–19 vẫn bỏ (chữ in trên ảnh); 6 cho màn mở (ảnh đôi cầm máy ảnh – ảnh 4 chỉ thấy chú rể khi cắt dọc trên điện thoại)
+      photos: [14, 4, 12, 7, 5, 9, 13, 1, 2, 3, 8, 10, 11, 6, 7, 9, 3, 8, 2, 10, 13, 5, 1, 11, 9, 12, 3, 4, 6],
     },
     {
       key: 'bach-hong-thanh-lich', thumb: '/img/mau/a68/the-mau.jpg', name: 'Bạch Hồng Thanh Lịch', folder: 'a68', tier: 'basic', want: 'basic', opener: 'thiepmoi', smooth: { tex: '/img/nen/nga-hoa.svg' }, featured: 8, noAuto: true, song: 'canon-in-d', fall: 'petals', autostart: true,

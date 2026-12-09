@@ -5,7 +5,7 @@
     <div class="container">
       <span class="eyebrow">✦ Phông nền sân khấu tiệc cưới</span>
       <h1>Màn hình LED đám cưới<br><em>có tên hai bạn</em></h1>
-      <p>Phông nền chuyển động cho màn LED ở sảnh tiệc: sao băng, ngân hà, kim tuyến, lụa đỏ Song Hỷ… kèm tên cô dâu chú rể, ngày cưới và âm lịch, gia đình hai bên, lời nhắn. Xem trước ngay – mở đường dẫn là trình chiếu.</p>
+      <p>Phông nền chuyển động cho màn LED ở sảnh tiệc: sao băng, ngân hà, kim tuyến, lụa đỏ Song Hỷ… kèm ảnh cưới tự chạy (ảnh lớn phóng chậm, ô vòm, dải ảnh trôi, lưới ảnh), tên cô dâu chú rể, ngày cưới và âm lịch, gia đình hai bên, lời nhắn. Xem trước ngay – mở đường dẫn là trình chiếu.</p>
       <div class="led-cta">
         <a class="led-btn primary" href="#tao-man-hinh">Tạo màn hình miễn phí →</a>
         <a class="led-btn" href="#hieu-ung">Xem các phông nền</a>
@@ -22,7 +22,7 @@
   <section class="led-sec" id="tao-man-hinh">
     <div class="container">
       <span class="led-kick">TRÌNH TẠO MÀN HÌNH</span>
-      <h2>Điền thông tin – xem ngay trên màn hình</h2>
+      <h2>Điền thông tin, thêm ảnh cưới – xem ngay trên màn hình</h2>
       <p class="sub">Mọi thay đổi hiện tức thì bên phải. Nội dung lưu trên máy bạn và nằm trong đường dẫn trình chiếu, SOBA không lưu lên máy chủ.</p>
 
       <div class="led-editor">
@@ -57,8 +57,22 @@
             <label class="led-f"><span>Địa điểm (không bắt buộc)</span><input class="led-in" name="venue" maxlength="80" placeholder="VD: Trung tâm Hội nghị White Palace"></label>
           </div>
 
+          <div class="led-panel" id="anh-cuoi">
+            <h3>3. Ảnh cô dâu chú rể</h3>
+            <p class="led-hint">Chọn 4–12 ảnh cưới. Ảnh tự xếp vào các khung bên dưới và chuyển động liên tục. Ảnh chỉ lưu trên máy này, không tải lên máy chủ.</p>
+            <div class="led-photo-acts">
+              <button class="led-btn sm primary" type="button" id="led-add-photo">＋ Thêm ảnh</button>
+              <button class="led-btn sm" type="button" id="led-sample">Dùng ảnh mẫu để xem thử</button>
+              <button class="led-btn sm" type="button" id="led-clear-photo" hidden>Xoá hết ảnh</button>
+              <input type="file" id="led-file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+            </div>
+            <div class="led-thumbs" id="led-thumbs" aria-live="polite"></div>
+            <label class="led-chk"><input type="checkbox" name="ph"> Hiện các khung ảnh khi chạy slide</label>
+            <div class="led-pl" id="led-pl" style="padding-left:25px"></div>
+          </div>
+
           <div class="led-panel">
-            <h3>3. Gia đình & lời nhắn</h3>
+            <h3>4. Gia đình & lời nhắn</h3>
             <div class="led-row">
               <label class="led-f"><span>Nhà trai</span><textarea class="led-in" name="pg" maxlength="120" rows="2"></textarea></label>
               <label class="led-f"><span>Nhà gái</span><textarea class="led-in" name="pb" maxlength="120" rows="2"></textarea></label>
@@ -67,7 +81,7 @@
           </div>
 
           <div class="led-panel">
-            <h3>4. Chạy slide & màu chữ</h3>
+            <h3>5. Chạy slide & màu chữ</h3>
             <label class="led-chk"><input type="checkbox" name="slides"> Chạy lần lượt các khung (bỏ chọn = giữ cố định khung tên đôi)</label>
             <div style="padding-left:25px">
               <label class="led-chk"><input type="checkbox" name="show.date"> Khung ngày cưới & âm lịch</label>
@@ -98,9 +112,10 @@
             <a class="led-btn primary" id="led-play" href="/man-hinh-led/trinh-chieu" target="_blank" rel="noopener">▶ Trình chiếu toàn màn hình</a>
             <button class="led-btn" type="button" id="led-copy">Sao chép đường dẫn</button>
             <a class="led-btn" id="led-play-col" href="/man-hinh-led/trinh-chieu" target="_blank" rel="noopener">Link cột đứng 9:16</a>
+            <button class="led-btn" type="button" id="led-dl">⬇ Tải file trình chiếu kèm ảnh (.html)</button>
           </div>
           <div class="led-link"><input class="led-in" id="led-url" readonly aria-label="Đường dẫn trình chiếu"></div>
-          <p class="led-note">Gửi đường dẫn cho kỹ thuật viên nhà hàng hoặc tự mở trên máy tính nối màn LED, bấm <b>Toàn màn hình</b> (phím F). Phím ← → chuyển khung, phím cách tạm dừng. Cột đứng hai bên sân khấu dùng link 9:16 (chỉ hiện chữ lồng + ngày cưới).</p>
+          <p class="led-note">Gửi đường dẫn cho kỹ thuật viên nhà hàng hoặc tự mở trên máy tính nối màn LED, bấm <b>Toàn màn hình</b> (phím F). Phím ← → chuyển khung, phím cách tạm dừng. Cột đứng hai bên sân khấu dùng link 9:16 (chỉ hiện chữ lồng + ngày cưới).<br><b>Có ảnh cưới?</b> Đường dẫn chỉ hiện ảnh trên chính máy bạn đã chọn ảnh. Để chiếu ở máy khác (máy của nhà hàng), bấm <b>Tải file trình chiếu kèm ảnh</b>, chép file .html sang máy đó rồi mở bằng Chrome/Edge – không cần mạng.</p>
         </div>
       </div>
     </div>

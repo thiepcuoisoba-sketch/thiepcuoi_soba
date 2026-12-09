@@ -12,7 +12,8 @@
   // ===== Sân khấu minh hoạ đầu trang (màn chính chạy slide, hai cột đứng chỉ khung ngày cưới) =====
   document.querySelectorAll('[data-led-demo]').forEach(function (el) {
     var only = el.dataset.only != null ? Number(el.dataset.only) : null;
-    L.mount(el, Object.assign({}, cfg, { ratio: el.dataset.ratio, sec: 6 }), { only: only });
+    // sân khấu minh hoạ luôn dùng ảnh mẫu của SOBA
+    L.mount(el, Object.assign({}, cfg, { ratio: el.dataset.ratio, sec: 6, ph: true, sp: true }), { only: only });
   });
 
   // ===== Ô chọn phông nền (mỗi ô là một màn LED thu nhỏ, cố định khung tên) =====
@@ -35,9 +36,94 @@
     b.addEventListener('click', function () { cfg.fx = k; cfg.ink = ''; cfg.acc = ''; sync(); changed(); });
   });
 
+  // ===== Ảnh cô dâu chú rể: lưu trong IndexedDB của trình duyệt (không tải lên máy chủ) =====
+  var MAXP = 12;
+  var photos = []; // [{ id, blob, url }]
+  var plBox = document.getElementById('led-pl');
+  Object.keys(L.PHOTO_LAYOUTS).forEach(function (k) {
+    var lb = document.createElement('label');
+    lb.className = 'led-chk';
+    var cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.name = 'pl.' + k;
+    lb.appendChild(cb);
+    lb.appendChild(document.createTextNode(' ' + L.PHOTO_LAYOUTS[k]));
+    plBox.appendChild(lb);
+  });
+  var thumbs = document.getElementById('led-thumbs');
+  var urls = function () { return photos.map(function (p) { return p.url; }); };
+  function drawThumbs() {
+    thumbs.innerHTML = '';
+    photos.forEach(function (p, i) {
+      var d = document.createElement('div');
+      d.className = 'led-thumb';
+      var im = document.createElement('img');
+      im.src = p.url;
+      im.alt = '';
+      var x = document.createElement('button');
+      x.type = 'button';
+      x.textContent = '×';
+      x.setAttribute('aria-label', 'Bỏ ảnh ' + (i + 1));
+      x.addEventListener('click', function () {
+        URL.revokeObjectURL(p.url);
+        photos.splice(i, 1);
+        savePhotos();
+      });
+      var n = document.createElement('small');
+      n.textContent = String(i + 1);
+      d.appendChild(im); d.appendChild(x); d.appendChild(n);
+      thumbs.appendChild(d);
+    });
+    document.getElementById('led-clear-photo').hidden = !photos.length;
+    document.getElementById('led-add-photo').textContent = photos.length ? '＋ Thêm ảnh (' + photos.length + '/' + MAXP + ')' : '＋ Thêm ảnh';
+  }
+  function savePhotos() {
+    drawThumbs();
+    L.store.save(photos.map(function (p) { return { id: p.id, blob: p.blob }; }));
+    stage.update(cfg, urls());
+  }
+  var fileIn = document.getElementById('led-file');
+  document.getElementById('led-add-photo').addEventListener('click', function () {
+    if (photos.length >= MAXP) return say('Tối đa ' + MAXP + ' ảnh – bỏ bớt ảnh trước khi thêm');
+    fileIn.click();
+  });
+  fileIn.addEventListener('change', function () {
+    var list = Array.prototype.slice.call(fileIn.files, 0, MAXP - photos.length);
+    fileIn.value = '';
+    if (!list.length) return;
+    say('Đang xử lý ' + list.length + ' ảnh…');
+    Promise.all(list.map(function (f) { return L.shrink(f, 1920).catch(function () { return null; }); })).then(function (bs) {
+      bs.forEach(function (b) { if (b) photos.push({ id: 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), blob: b, url: URL.createObjectURL(b) }); });
+      cfg.ph = true;
+      cfg.sp = false;
+      sync();
+      savePhotos();
+      changed();
+      say('Đã thêm ảnh – xem các khung ảnh bên phải');
+    });
+  });
+  document.getElementById('led-clear-photo').addEventListener('click', function () {
+    if (!window.confirm('Xoá hết ảnh đã chọn khỏi màn hình LED?')) return;
+    photos.forEach(function (p) { URL.revokeObjectURL(p.url); });
+    photos = [];
+    savePhotos();
+  });
+  document.getElementById('led-sample').addEventListener('click', function () {
+    cfg.ph = true;
+    cfg.sp = true;
+    changed();
+    if (photos.length) say('Bạn đã có ảnh riêng – màn hình dùng ảnh của bạn trước');
+    else say('Đang dùng ảnh mẫu của SOBA – thay bằng ảnh cưới của bạn khi sẵn sàng');
+  });
+
   // ===== Xem trước chính =====
   var pv = document.getElementById('led-preview');
   var stage = L.mount(pv, cfg);
+  L.store.load().then(function (list) {
+    photos = list.filter(function (p) { return p && p.blob; }).map(function (p) { return { id: p.id, blob: p.blob, url: URL.createObjectURL(p.blob) }; });
+    drawThumbs();
+    if (photos.length) stage.update(cfg, urls());
+  });
   document.getElementById('led-next').addEventListener('click', function () { stage.next(); });
   var ratioBtns = document.querySelectorAll('#led-ratio button');
   ratioBtns.forEach(function (b) {
@@ -112,6 +198,52 @@
     (navigator.clipboard ? navigator.clipboard.writeText(urlIn.value) : Promise.reject())
       .then(function () { say('Đã sao chép đường dẫn trình chiếu'); })
       .catch(function () { document.execCommand('copy'); say('Đã sao chép đường dẫn trình chiếu'); });
+  });
+
+  // ===== Tải file trình chiếu .html (kèm ảnh, chạy không cần mạng trên máy nối màn LED) =====
+  function toDataUrl(blob) {
+    return new Promise(function (res, rej) { var r = new FileReader(); r.onload = function () { res(r.result); }; r.onerror = rej; r.readAsDataURL(blob); });
+  }
+  var esc = function (t) { return String(t).replace(/[&<>"]/g, function (ch) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]; }); };
+  var js = function (o) { return JSON.stringify(o).replace(/</g, '\\u003c'); };
+  document.getElementById('led-dl').addEventListener('click', function () {
+    var btn = this;
+    btn.disabled = true;
+    say('Đang đóng gói file trình chiếu…');
+    var c2 = L.clean(cfg);
+    // âm lịch tính sẵn (file tải về không kèm bộ lịch)
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(c2.date || '');
+    if (!c2.lunar && m && window.SobaCV) c2.lunar = window.SobaCV.lunarText(new Date(+m[1], +m[2] - 1, +m[3]));
+    var srcs = !c2.ph ? [] : photos.length ? photos.map(function (p) { return p.blob; }) : c2.sp ? L.SAMPLE : [];
+    var pics = Promise.all(srcs.map(function (x) {
+      return (typeof x === 'string' ? fetch(x).then(function (r) { return r.blob(); }) : Promise.resolve(x)).then(toDataUrl);
+    }));
+    Promise.all([
+      fetch('/css/led.css').then(function (r) { return r.text(); }),
+      fetch('/js/led.js').then(function (r) { return r.text(); }),
+      pics,
+    ]).then(function (all) {
+      var boot = '(function(){var cfg=' + js(c2) + ',ph=' + js(all[2]) + ';var L=window.SobaLED;document.body.style.setProperty("--ar",String(L.RATIOS[cfg.ratio]));' +
+        'var st=L.mount(document.getElementById("led-show-stage"),cfg,{photos:ph});' +
+        'function full(){if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen().catch(function(){});}' +
+        'document.addEventListener("dblclick",full);window.addEventListener("keydown",function(e){if(e.key==="f"||e.key==="F")full();else if(e.key==="ArrowRight")st.next(1);else if(e.key==="ArrowLeft")st.next(-1);else if(e.key===" "){e.preventDefault();st.pause();}});' +
+        'if("wakeLock" in navigator)navigator.wakeLock.request("screen").catch(function(){});})();';
+      var html = '<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">' +
+        '<title>Màn hình LED – ' + esc(c2.g + ' & ' + c2.b) + '</title>' +
+        '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Alex+Brush&family=Dancing+Script:wght@500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Playfair+Display:wght@500&family=Noto+Serif:wght@500&family=Be+Vietnam+Pro:wght@500;600&display=swap">' +
+        '<style>' + all[0] + '\n.led-file-hint{position:fixed;left:0;right:0;bottom:14px;text-align:center;font:500 13px/1.4 sans-serif;color:#fff;opacity:.8;animation:ledHintOut 1s ease 6s forwards;pointer-events:none}@keyframes ledHintOut{to{opacity:0}}</style></head>' +
+        '<body class="led-show"><div id="led-show-stage"></div><p class="led-file-hint">Nhấp đúp hoặc phím F: toàn màn hình · ← → chuyển khung · phím cách: tạm dừng</p>' +
+        '<script>' + all[1].replace(/<\/script/gi, '<\\/script') + '<\/script><script>' + boot + '<\/script></body></html>';
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([html], { type: 'text/html' }));
+      var slug = (c2.g + '-' + c2.b).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/gi, 'd').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase();
+      a.download = 'man-hinh-led-' + (slug || 'soba') + '.html';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { URL.revokeObjectURL(a.href); }, 2000);
+      say('Đã tải file – mở bằng Chrome/Edge trên máy nối màn LED');
+    }).catch(function () { say('Chưa đóng gói được file, thử lại'); }).then(function () { btn.disabled = false; });
   });
 
   // Mở lại từ đường dẫn trình chiếu (nút "Sửa")

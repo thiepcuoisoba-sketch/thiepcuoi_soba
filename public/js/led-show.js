@@ -15,6 +15,11 @@
   var column = /[#&]k=1/.test(location.hash);
   document.body.style.setProperty('--ar', String(L.RATIOS[cfg.ratio]));
   var stage = L.mount(host, cfg, column ? { only: 1 } : {});
+  // Ảnh cưới đã chọn trên máy này (IndexedDB) – máy khác không có ảnh thì dùng file .html tải về
+  if (!column && cfg.ph) L.store.load().then(function (list) {
+    var ph = list.filter(function (p) { return p && p.blob; }).map(function (p) { return URL.createObjectURL(p.blob); });
+    if (ph.length) stage.update(cfg, ph);
+  });
   document.getElementById('led-edit').href = '/man-hinh-led#d=' + m[1];
 
   // Thanh điều khiển chỉ hiện khi rê chuột / chạm, tự ẩn sau 2.5 giây

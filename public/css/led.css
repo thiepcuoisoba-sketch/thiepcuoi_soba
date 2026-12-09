@@ -62,8 +62,92 @@
   .led-fam-sep { height: 1px; width: 30cqmin; margin: 0 auto; background: linear-gradient(90deg, transparent, var(--led-acc), transparent); }
   .led-msg { font-size: 7.4cqmin; }
 }
+
+/* ===== Khung ảnh cô dâu chú rể (09/12/2026) – tự chạy: phóng chậm, dải ảnh trôi, ô ảnh hiện lần lượt ===== */
+.led-ph { color: #fff; }
+.led-ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.led-ph figure { margin: 0; overflow: hidden; }
+.led-name2 { font-family: var(--led-script); font-size: 10cqmin; line-height: 1.15; }
+.led-ph-kick { font: 500 2.4cqmin/1.2 'Cormorant Garamond', 'Noto Serif', serif; letter-spacing: .5em; padding-left: .5em; text-transform: uppercase; color: var(--led-acc); }
+.led-script { font-family: var(--led-script); font-size: 7.6cqmin; line-height: 1.1; }
+.led-and { font: italic 400 3.2cqmin/1 'Cormorant Garamond', serif; margin: .2cqmin 0; }
+.led-stage:not(.led-light) .led-ph, .led-ph.led-s-ken, .led-ph.led-s-col, .led-ph.led-s-grid { text-shadow: 0 2px 16px rgba(0,0,0,.5); }
+.led-light .led-ph.led-s-trio, .led-light .led-ph.led-s-strip { color: var(--led-ink); }
+/* ken: ảnh tràn màn, phóng chậm suốt thời gian khung hiện, chữ dưới */
+.led-ph.led-s-ken, .led-ph.led-s-col, .led-ph.led-s-grid { inset: 0; }
+.led-ken { position: absolute; inset: 0; overflow: hidden; }
+.led-ken img { transform-origin: 50% 35%; }
+/* ảnh cưới dọc đặt vào khung ngang: giữ phần mặt (phía trên) */
+.led-ken img, .led-grid img, .led-col-bg img { object-position: 50% 26%; }
+.led-s-ken.on .led-ken img { animation: ledKen var(--led-sec, 10s) linear both; }
+@keyframes ledKen { from { transform: scale(1.02) translateX(-1.5%); } to { transform: scale(1.16) translateX(1.5%); } }
+.led-ken::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 45%, rgba(20,14,24,.62)); }
+.led-ph-txt { position: absolute; left: 0; right: 0; bottom: 7cqmin; display: flex; flex-direction: column; align-items: center; }
+.led-ph-txt .led-title { color: #fff; opacity: .9; margin-bottom: 1cqmin; }
+/* trio: 3 ô vòm / viên thuốc nhô lên lần lượt */
+.led-trio { display: flex; align-items: center; gap: 3cqw; height: 58cqh; margin: 2.4cqmin 0; }
+.led-trio figure { width: 19cqw; height: 88%; box-shadow: 0 1.6cqmin 4cqmin rgba(0,0,0,.35); }
+.led-trio figure.arch { border-radius: 50% 50% 0 0 / 28% 28% 0 0; }
+.led-trio figure.pill { height: 100%; border-radius: 1000px; }
+.led-s-trio.on .led-trio figure { animation: ledRise 1.4s cubic-bezier(.2,.8,.2,1) both; }
+.led-s-trio.on .led-trio figure:nth-child(2) { animation-delay: .25s; } .led-s-trio.on .led-trio figure:nth-child(3) { animation-delay: .5s; }
+.led-s-trio.on .led-trio img { animation: ledDrift var(--led-sec, 10s) ease-in-out both; }
+@keyframes ledRise { from { opacity: 0; transform: translateY(6cqmin); } }
+@keyframes ledDrift { from { transform: scale(1.12); } to { transform: scale(1); } }
+.led-s-trio .led-name2 { font-size: 8cqmin; }
+/* strip: dải ảnh trôi ngang liên tục */
+.led-ph.led-s-strip { inset: 6cqmin 0; }
+.led-strip { width: 100%; overflow: hidden; margin: 3cqmin 0; }
+.led-strip-in { display: flex; gap: 2cqmin; width: max-content; animation: ledMarq calc(var(--n, 6) * 6s) linear infinite; }
+.led-strip-in figure { flex: none; width: 26cqmin; height: 38cqmin; padding: .8cqmin; background: #fff; box-shadow: 0 1cqmin 3cqmin rgba(0,0,0,.3); }
+.led-strip-in figure:nth-child(odd) { transform: rotate(-1.6deg); } .led-strip-in figure:nth-child(even) { transform: rotate(1.4deg) translateY(1.4cqmin); }
+@keyframes ledMarq { to { transform: translateX(-50%); } }
+/* grid: lưới 9 ô, ô giữa ảnh mờ + tên viết tay */
+.led-grid { position: absolute; inset: 0; display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); gap: .5cqmin; background: rgba(255,255,255,.9); }
+.led-grid figure { animation: none; }
+.led-s-grid.on .led-grid figure { animation: ledCell 1s ease both; }
+.led-s-grid.on .led-grid figure img { animation: ledDrift var(--led-sec, 10s) ease-out both; }
+@keyframes ledCell { from { opacity: 0; transform: scale(.94); } }
+.led-grid-mid { position: relative; overflow: hidden; display: grid; place-items: center; }
+.led-grid-mid img { position: absolute; inset: 0; opacity: .32; filter: saturate(.8); }
+.led-grid-mid::before { content: ''; position: absolute; inset: 0; background: rgba(255,255,255,.55); }
+.led-grid-txt { position: relative; display: flex; flex-direction: column; align-items: center; color: #3a3330; text-shadow: none; }
+.led-grid-txt .led-script { font-size: 6cqmin; }
+.led-s-grid.on .led-grid-txt { animation: ledRise 1.4s cubic-bezier(.2,.8,.2,1) .9s both; }
+/* col: ảnh nền + 3 khung viền trắng bên phải, chữ bên trái */
+.led-col-bg { position: absolute; inset: 0; overflow: hidden; }
+.led-col-bg img { filter: saturate(1.05) brightness(.92); }
+.led-s-col.on .led-col-bg img { animation: ledDrift var(--led-sec, 10s) ease-out both; }
+.led-col-bg::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, rgba(20,24,18,.55), rgba(20,24,18,.1) 55%, transparent); }
+.led-col-txt { position: absolute; left: 7cqw; top: 0; bottom: 0; width: 38cqw; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; text-align: left; }
+.led-col-txt .led-ph-kick { padding-left: 0; margin-bottom: 2cqmin; }
+.led-col-txt .led-and { margin-left: 6cqmin; }
+.led-col-msg { margin: 3cqmin 0 2cqmin; max-width: 34cqw; font: italic 500 3cqmin/1.45 'Cormorant Garamond', serif; opacity: .95; }
+.led-col-txt .led-dots { padding-left: 0; font-size: 2.8cqmin; }
+.led-col-fr { position: absolute; right: 6cqw; top: 0; bottom: 0; display: flex; align-items: center; gap: 2.4cqw; }
+.led-col-fr figure { width: 13cqw; height: 62cqh; outline: .9cqmin solid #fff; box-shadow: 0 2cqmin 5cqmin rgba(0,0,0,.4); }
+.led-col-fr figure:nth-child(2) { transform: translateY(-5cqh); }
+.led-s-col.on .led-col-fr figure { animation: ledRise 1.3s cubic-bezier(.2,.8,.2,1) both; }
+.led-s-col.on .led-col-fr figure:nth-child(1) { animation-delay: .5s; } .led-s-col.on .led-col-fr figure:nth-child(2) { animation-delay: .8s; } .led-s-col.on .led-col-fr figure:nth-child(3) { animation-delay: 1.1s; }
+/* màn đứng: các khung ảnh xếp lại theo chiều dọc */
+@container (max-aspect-ratio: 1/1) {
+  .led-name2 { font-size: 12cqmin; }
+  .led-ph-kick { font-size: 3.8cqmin; }
+  .led-trio { height: 44cqh; gap: 2.4cqw; }
+  .led-trio figure { width: 25cqw; }
+  .led-strip-in figure { width: 40cqmin; height: 58cqmin; }
+  .led-grid-txt .led-script { font-size: 7cqmin; }
+  .led-col-bg::after { background: linear-gradient(transparent 30%, rgba(20,24,18,.65)); }
+  .led-col-txt { left: 0; right: 0; top: auto; bottom: 6cqh; width: auto; align-items: center; text-align: center; }
+  .led-col-txt .led-and { margin-left: 0; }
+  .led-col-msg { max-width: 80cqw; font-size: 4.4cqmin; }
+  .led-col-fr { left: 0; right: 0; top: 7cqh; bottom: auto; justify-content: center; gap: 3cqw; }
+  .led-col-fr figure { width: 26cqw; height: 26cqh; }
+  .led-script { font-size: 10cqmin; }
+}
 @media (prefers-reduced-motion: reduce) {
   .led-slide, .led-slide > * { transition-duration: .01s !important; transition-delay: 0s !important; }
+  .led-ph *, .led-strip-in { animation: none !important; }
 }
 
 /* ===== Trang giới thiệu + trình chỉnh sửa ===== */
@@ -156,3 +240,14 @@ textarea.led-in { resize: vertical; min-height: 58px; line-height: 1.45; }
 .led-show-bar button:hover, .led-show-bar a:hover { background: #ffffff2a; }
 .led-show-err { color: #fff; font: 16px/1.6 'Be Vietnam Pro', sans-serif; text-align: center; padding: 20px; }
 .led-show-err a { color: #f6b7c9; }
+
+/* Ảnh cô dâu chú rể trong trình tạo (09/12/2026) */
+.led-hint { margin: -4px 0 12px; font-size: 13px; line-height: 1.5; opacity: .75; }
+.led-photo-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+.led-thumbs { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 8px; margin-bottom: 12px; }
+.led-thumbs:empty { display: none; }
+.led-thumb { position: relative; aspect-ratio: 3 / 4; border-radius: 8px; overflow: hidden; background: #ffffff14; }
+.led-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.led-thumb button { position: absolute; top: 3px; right: 3px; width: 22px; height: 22px; border: 0; border-radius: 50%; background: rgba(0,0,0,.6); color: #fff; font-size: 14px; line-height: 22px; cursor: pointer; padding: 0; }
+.led-thumb small { position: absolute; left: 4px; bottom: 3px; font-size: 10px; color: #fff; text-shadow: 0 1px 3px #000; }
+.led-pl .led-chk { margin-bottom: 4px; }

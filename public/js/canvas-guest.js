@@ -937,6 +937,27 @@
       );
     }
   }
+  // Lỗ tròn nở từ giữa (iris): cập nhật mask từng khung hình bằng JS để chạy giống nhau trên mọi điện thoại
+  // (Safari iPhone không vẽ lại mask khi biến @property đổi). Đường cong "chậm – nhanh – chậm" 1.6s.
+  function irisOpen(root) {
+    root.classList.add('iris');
+    var hasMask = window.CSS && CSS.supports && (CSS.supports('mask-image', 'radial-gradient(#000, #000)') || CSS.supports('-webkit-mask-image', 'radial-gradient(#000, #000)'));
+    if (!hasMask || reduced) return; // không có mask: chỉ mờ dần (lớp .iris)
+    var t0 = 0, dur = 1600;
+    var ease = function (x) {
+      return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+    };
+    function frame(t) {
+      if (!t0) t0 = t;
+      var k = Math.min(1, (t - t0) / dur);
+      var r = (ease(k) * 104).toFixed(2);
+      var m = 'radial-gradient(circle farthest-corner at 50% 46%, transparent ' + Math.max(0, r - 1) + '%, #000 ' + r + '%)';
+      root.style.webkitMaskImage = m;
+      root.style.maskImage = m;
+      if (k < 1 && root.isConnected) requestAnimationFrame(frame);
+    }
+    requestAnimationFrame(frame);
+  }
   var afterOpen = [];
   function showOpener() {
     var o = boot.opener;
@@ -956,7 +977,7 @@
       if ((o.style === 'curtain' || o.style === 'vomkinh') && !reduced) butterflies();
       if (!reduced && BURST[o.style]) burst(root, BURST[o.style]);
       // Màn mở "vòng tròn" (iris): lỗ tròn từ giữa nở to dần để lộ thiệp
-      if (IRIS[o.style] != null) setTimeout(function () { root.classList.add('iris'); }, reduced ? 0 : IRIS[o.style]);
+      if (IRIS[o.style] != null) setTimeout(function () { irisOpen(root); }, reduced ? 0 : IRIS[o.style]);
       // Bìa thiệp bắt đầu chạy hiệu ứng ngay lúc màn mở hé ra
       setTimeout(startReveal, reduced ? 0 : REVEAL_AT[o.style] != null ? REVEAL_AT[o.style] : 350);
       var WAIT = { fingerprint: 1100, doors: 1100, curtain: 700, stars: 700, stamp: 900, letter: 1100, ribbon: 1000, news: 1000, oval: 800, savedate: 900, scroll: 1000, cinema: 900, lantern: 1100, pill: 800, orbit: 900, vom: 1100, poster: 1000, thiepmoi: 1500, hyxua: 1000, thanmoi: 700, thanmoihy: 700, cuaan: 2000, cuaantim: 2000, phongbi: 2300, vomkinh: 1700, ovalsang: 1500, gapthu: 2200, gapthula: 2200, ongkinh: 2200, ruybang: 2100 };

@@ -20,6 +20,12 @@
     hoadao: { name: 'Hoa Đào Rơi', note: 'Cánh hoa hồng phấn rơi chậm', ink: '#5b2f3c', acc: '#c9577a', dark: false },
   };
   var RATIOS = { '16:9': 16 / 9, '4:3': 4 / 3, '9:16': 9 / 16, '3:4': 3 / 4 };
+  // Khung ảnh cô dâu chú rể (09/12/2026 – bố cục theo các trang album chủ dự án gửi tham khảo), tự chạy:
+  // ken: ảnh tràn màn phóng chậm · trio: 3 ô vòm / viên thuốc · strip: dải ảnh chạy ngang liên tục
+  // grid: lưới 9 ô, tên ở ô giữa · col: ảnh nền + 3 khung viền trắng nổi lên lần lượt
+  var PHOTO_LAYOUTS = { ken: 'Ảnh lớn phóng chậm', trio: '3 ô vòm', strip: 'Dải ảnh chạy ngang', grid: 'Lưới 9 ô · tên ở giữa', col: 'Ảnh nền + 3 khung' };
+  // Ảnh mẫu (bộ a70 của SOBA) – chỉ dùng khi người dùng bấm "Dùng ảnh mẫu" hoặc ở sân khấu minh hoạ
+  var SAMPLE = [20, 6, 23, 4, 5, 21, 19, 17, 2, 16, 22, 3].map(function (n) { return '/img/mau/a70/' + String(n).padStart(2, '0') + '.jpg'; });
 
   function defaults() {
     var d = new Date();
@@ -31,6 +37,7 @@
       pg: 'Ông Nguyễn Văn An\nBà Trần Thị Bình', pb: 'Ông Lê Văn Cường\nBà Phạm Thị Dung', venue: '',
       msg: 'Từ khoảnh khắc này, mình có nhau.', slides: true, sec: 8, density: 0.55, speed: 0.4, font: 'Great Vibes', ink: '', acc: '',
       show: { date: true, family: true, msg: true },
+      ph: true, sp: false, pl: { ken: true, trio: true, strip: true, grid: true, col: true },
     };
   }
 
@@ -73,6 +80,8 @@
       slides: c.slides !== false, sec: num(c.sec, 4, 30, 8), density: num(c.density, 0, 1, 0.55), speed: num(c.speed, 0, 1, 0.4),
       font: fonts.indexOf(c.font) >= 0 ? c.font : d.font, ink: col(c.ink), acc: col(c.acc),
       show: { date: !c.show || c.show.date !== false, family: !c.show || c.show.family !== false, msg: !c.show || c.show.msg !== false },
+      ph: c.ph !== false, sp: c.sp === true,
+      pl: Object.keys(PHOTO_LAYOUTS).reduce(function (o, k) { o[k] = !c.pl || c.pl[k] !== false; return o; }, {}),
     };
   }
   function initials(cfg) {
@@ -107,7 +116,64 @@
   }
   var pad = function (n) { return String(n).padStart(2, '0'); };
 
-  function buildSlides(cfg) {
+  /** Các khung ảnh (theo thứ tự chèn xen giữa các khung chữ). P: danh sách đường dẫn ảnh */
+  function photoSlides(cfg, P, dots) {
+    var out = {};
+    if (!P.length) return out;
+    var pick = function (i) { return P[i % P.length]; };
+    var im = function (src) { return h('img', { src: src, alt: '', decoding: 'async', draggable: 'false' }); };
+    var names = cfg.g + ' & ' + cfg.b;
+    var title = function () { return h('div', { class: 'led-title', text: cfg.title }); };
+    var name2 = function () { return h('div', { class: 'led-name2', text: names }); };
+    var dotsEl = function () { return h('div', { class: 'led-dots', text: dots }); };
+    var sl = function (k, kids) { var el = h('div', { class: 'led-slide led-ph led-s-' + k }, kids); el.dataset.k = k; return el; };
+    if (cfg.pl.ken) {
+      out.ken = sl('ken', [
+        h('div', { class: 'led-ken' }, [im(pick(0))]),
+        h('div', { class: 'led-ph-txt' }, [title(), name2(), dotsEl()]),
+      ]);
+    }
+    if (cfg.pl.trio && P.length >= 3) {
+      out.trio = sl('trio', [
+        title(),
+        name2(),
+        h('div', { class: 'led-trio' }, [h('figure', { class: 'arch' }, [im(pick(1))]), h('figure', { class: 'pill' }, [im(pick(2))]), h('figure', { class: 'arch' }, [im(pick(3))])]),
+        dotsEl(),
+      ]);
+    }
+    if (cfg.pl.strip && P.length >= 3) {
+      // nhân đôi dãy ảnh để chạy vòng liền mạch (dịch -50%)
+      var row = [];
+      for (var r = 0; r < 2; r++) P.forEach(function (src) { row.push(h('figure', {}, [im(src)])); });
+      out.strip = sl('strip', [
+        h('div', { class: 'led-ph-kick', text: 'Our wedding day' }),
+        name2(),
+        h('div', { class: 'led-strip' }, [h('div', { class: 'led-strip-in', style: '--n:' + P.length }, row)]),
+        dotsEl(),
+      ]);
+    }
+    if (cfg.pl.grid && P.length >= 4) {
+      var cells = [];
+      for (var g = 0; g < 9; g++) {
+        if (g === 4) {
+          cells.push(h('div', { class: 'led-grid-mid' }, [im(pick(0)), h('div', { class: 'led-grid-txt' }, [h('div', { class: 'led-script', text: cfg.g }), h('div', { class: 'led-and', text: 'and' }), h('div', { class: 'led-script', text: cfg.b })])]));
+        } else {
+          cells.push(h('figure', { style: 'animation-delay:' + (0.12 * (g < 4 ? g : g - 1)).toFixed(2) + 's' }, [im(pick(g < 4 ? g + 1 : g))]));
+        }
+      }
+      out.grid = sl('grid', [h('div', { class: 'led-grid' }, cells)]);
+    }
+    if (cfg.pl.col && P.length >= 4) {
+      out.col = sl('col', [
+        h('div', { class: 'led-col-bg' }, [im(pick(4))]),
+        h('div', { class: 'led-col-txt' }, [h('div', { class: 'led-ph-kick', text: cfg.title }), h('div', { class: 'led-script', text: cfg.g }), h('div', { class: 'led-and', text: 'and' }), h('div', { class: 'led-script', text: cfg.b }), cfg.msg ? h('div', { class: 'led-col-msg', text: cfg.msg }) : null, dotsEl()]),
+        h('div', { class: 'led-col-fr' }, [h('figure', {}, [im(pick(5))]), h('figure', {}, [im(pick(6))]), h('figure', {}, [im(pick(7))])]),
+      ]);
+    }
+    return out;
+  }
+
+  function buildSlides(cfg, photos) {
     var d = parseDate(cfg.date);
     var dots = d ? pad(d.getDate()) + ' . ' + pad(d.getMonth() + 1) + ' . ' + d.getFullYear() : '';
     var lunar = lunarOf(cfg, d);
@@ -116,8 +182,9 @@
       return h('div', { class: 'led-mono', 'aria-hidden': 'true' }, [h('span', { text: mono.charAt(0) }), h('i'), h('span', { text: mono.charAt(1) })]);
     };
     var list = [];
+    var ps = photoSlides(cfg, photos || [], dots);
     // 1. Tên đôi
-    list.push(h('div', { class: 'led-slide led-s-couple' }, [
+    list.push(h('div', { class: 'led-slide led-s-couple', 'data-k': 'couple' }, [
       monoEl(),
       h('div', { class: 'led-title', text: cfg.title }),
       h('div', { class: 'led-name', text: cfg.g }),
@@ -126,8 +193,9 @@
       h('div', { class: 'led-line' }),
       h('div', { class: 'led-dots', text: dots }),
     ]));
+    if (ps.ken) list.push(ps.ken);
     // 2. Ngày cưới (ba cột) + âm lịch
-    if (cfg.show.date && d) list.push(h('div', { class: 'led-slide led-s-date' }, [
+    if (cfg.show.date && d) list.push(h('div', { class: 'led-slide led-s-date', 'data-k': 'date' }, [
       monoEl(),
       h('div', { class: 'led-thu', text: THU[d.getDay()] + (cfg.time ? '  ·  ' + cfg.time : '') }),
       h('div', { class: 'led-date3' }, [
@@ -138,8 +206,9 @@
       lunar ? h('div', { class: 'led-lunar', text: 'Tức ngày ' + lunar }) : null,
       cfg.venue ? h('div', { class: 'led-venue', text: cfg.venue }) : null,
     ]));
+    if (ps.trio) list.push(ps.trio);
     // 3. Gia đình hai bên
-    if (cfg.show.family && (cfg.pg || cfg.pb)) list.push(h('div', { class: 'led-slide led-s-family' }, [
+    if (cfg.show.family && (cfg.pg || cfg.pb)) list.push(h('div', { class: 'led-slide led-s-family', 'data-k': 'family' }, [
       h('div', { class: 'led-title', text: 'TRÂN TRỌNG CẢM ƠN' }),
       h('div', { class: 'led-fam' }, [
         h('div', {}, [h('div', { class: 'led-fam-h', text: 'NHÀ TRAI' }), h('div', { class: 'led-fam-n', text: cfg.pg })]),
@@ -148,12 +217,15 @@
       ]),
       h('div', { class: 'led-fam-foot', text: 'đã đến chung vui cùng gia đình' }),
     ]));
+    if (ps.strip) list.push(ps.strip);
     // 4. Lời nhắn
-    if (cfg.show.msg && cfg.msg) list.push(h('div', { class: 'led-slide led-s-msg' }, [
+    if (cfg.show.msg && cfg.msg) list.push(h('div', { class: 'led-slide led-s-msg', 'data-k': 'msg' }, [
       monoEl(),
       h('div', { class: 'led-msg', text: cfg.msg }),
       h('div', { class: 'led-sign', text: cfg.g + ' & ' + cfg.b }),
     ]));
+    if (ps.grid) list.push(ps.grid);
+    if (ps.col) list.push(ps.col);
     return list;
   }
 
@@ -447,6 +519,9 @@
     var painter = Painter(canvas, cfg);
     var raf = 0, idx = 0, timer = 0, alive = true, visible = true, paused = false;
     var slides = [];
+    var photos = opts.photos || [];
+    // ảnh riêng của đôi ưu tiên; không có thì ảnh mẫu nếu đã chọn "Dùng ảnh mẫu"
+    var photoList = function () { return !cfg.ph ? [] : photos.length ? photos : cfg.sp ? SAMPLE : []; };
 
     function applyTheme() {
       var f = FX[cfg.fx];
@@ -456,14 +531,20 @@
       host.style.setProperty('--led-ink', cfg.ink || f.ink);
       host.style.setProperty('--led-acc', cfg.acc || f.acc);
       host.style.setProperty('--led-script', '"' + cfg.font + '", "Great Vibes", cursive');
+      host.style.setProperty('--led-sec', cfg.sec + 2 + 's');
     }
     function render() {
       applyTheme();
       layer.innerHTML = '';
-      slides = buildSlides(cfg);
+      slides = buildSlides(cfg, photoList());
       // Chế độ cố định: chỉ khung tên đôi
       if (!cfg.slides || opts.fixed) slides = slides.slice(0, 1);
-      if (opts.only != null && slides[opts.only]) slides = [slides[opts.only]];
+      if (opts.only != null) {
+        // only: 0 / 'couple' = khung tên, 1 / 'date' = khung ngày (cột đứng)
+        var key = typeof opts.only === 'number' ? ['couple', 'date'][opts.only] : opts.only;
+        var one = slides.filter(function (s) { return s.dataset.k === key; })[0];
+        if (one) slides = [one];
+      }
       slides.forEach(function (s) { layer.appendChild(s); });
       idx = 0;
       show(0, true);
@@ -502,12 +583,57 @@
     else raf = requestAnimationFrame(loop);
 
     return {
-      update: function (c) { cfg = clean(c); painter.setCfg(cfg); render(); },
+      update: function (c, ph) { cfg = clean(c); if (ph) photos = ph; painter.setCfg(cfg); render(); },
       next: next,
       pause: function (v) { paused = v == null ? !paused : v; if (paused) clearTimeout(timer); else schedule(); return paused; },
       destroy: function () { alive = false; cancelAnimationFrame(raf); clearTimeout(timer); ro.disconnect(); io.disconnect(); host.innerHTML = ''; },
     };
   }
 
-  window.SobaLED = { mount: mount, encode: encode, decode: decode, clean: clean, FX: FX, RATIOS: RATIOS, defaults: defaults, initials: initials };
+  // ===== Ảnh lưu trên máy (IndexedDB) – không tải lên máy chủ =====
+  var store = {
+    open: function () {
+      return new Promise(function (res, rej) {
+        if (!window.indexedDB) return rej(new Error('no-idb'));
+        var r = indexedDB.open('soba-led', 1);
+        r.onupgradeneeded = function () { r.result.createObjectStore('kv'); };
+        r.onsuccess = function () { res(r.result); };
+        r.onerror = function () { rej(r.error); };
+      });
+    },
+    /** → Promise<[{ id, blob }]> */
+    load: function () {
+      return store.open().then(function (db) {
+        return new Promise(function (res) {
+          var q = db.transaction('kv').objectStore('kv').get('photos');
+          q.onsuccess = function () { res(Array.isArray(q.result) ? q.result : []); };
+          q.onerror = function () { res([]); };
+        });
+      }).catch(function () { return []; });
+    },
+    save: function (list) {
+      return store.open().then(function (db) {
+        return new Promise(function (res) {
+          var tx = db.transaction('kv', 'readwrite');
+          tx.objectStore('kv').put(list, 'photos');
+          tx.oncomplete = res;
+          tx.onerror = res;
+        });
+      }).catch(function () {});
+    },
+  };
+  /** Thu ảnh về cạnh dài tối đa max px (JPEG) cho màn LED */
+  function shrink(file, max) {
+    return createImageBitmap(file, { imageOrientation: 'from-image' }).then(function (bmp) {
+      var k = Math.min(1, max / Math.max(bmp.width, bmp.height));
+      var c = document.createElement('canvas');
+      c.width = Math.round(bmp.width * k);
+      c.height = Math.round(bmp.height * k);
+      c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+      bmp.close && bmp.close();
+      return new Promise(function (res) { c.toBlob(res, 'image/jpeg', 0.86); });
+    });
+  }
+
+  window.SobaLED = { mount: mount, encode: encode, decode: decode, clean: clean, FX: FX, RATIOS: RATIOS, defaults: defaults, initials: initials, PHOTO_LAYOUTS: PHOTO_LAYOUTS, SAMPLE: SAMPLE, store: store, shrink: shrink };
 })();

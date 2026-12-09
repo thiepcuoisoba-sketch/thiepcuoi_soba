@@ -774,10 +774,10 @@ body.cv-playing .cv-anim-spin > * { animation-play-state: running; }
 /* ===== 4 kiểu mở mượt (08/12/2026) – cuaan / cuaantim / phongbi / vomkinh / ovalsang =====
    Nhịp chung học từ các thiệp mở mượt: chạm → chữ tan + phóng nhẹ (0.6s) → điểm nhấn loé sáng → cánh cửa / lỗ tròn
    chạy 1.5–1.8s với đường cong "chậm – nhanh – chậm" → bìa thiệp hiện lần lượt bên dưới. */
-@property --cvo-r { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
 .cvo-burst { position: absolute; left: 50%; top: 50%; z-index: 6; pointer-events: none; font-style: normal; color: #f6d79a; text-shadow: 0 0 8px rgba(255,214,140,.8); }
-.cvo.iris { --cvo-r: 102%; transition: --cvo-r 1.6s cubic-bezier(.62,0,.22,1), opacity .6s ease 1.2s; opacity: 0; }
-.cvo-phongbi, .cvo-ovalsang, .cvo-ongkinh { -webkit-mask: radial-gradient(circle farthest-corner at 50% 46%, transparent calc(var(--cvo-r) - 1%), #000 var(--cvo-r)); mask: radial-gradient(circle farthest-corner at 50% 46%, transparent calc(var(--cvo-r) - 1%), #000 var(--cvo-r)); }
+/* Lỗ tròn (iris): bán kính chạy bằng JS (irisOpen trong canvas-guest.js) – không dùng @property vì Safari iPhone
+   và nhiều trình duyệt Android không vẽ lại mask khi biến CSS đổi → màn mở đứng/giật trên điện thoại (sửa 09/12/2026). */
+.cvo.iris { transition: opacity .6s ease 1.2s; opacity: 0; }
 /* Chữ hiện lần lượt khi màn mở xuất hiện */
 @keyframes cvoRise { from { opacity: 0; translate: 0 26px; filter: blur(5px); } }
 @keyframes cvoPulse { 50% { scale: 1.06; } }
@@ -1015,11 +1015,11 @@ body.cv-playing .cv-anim-spin > * { animation-play-state: running; }
 .cvo-gapthula.opening .cvo-gt-seal { animation: none !important; }
 
 /* ===== ongkinh (09/12/2026 – Thước Phim Lá Xanh): khung ngắm máy ảnh trên ảnh mờ → lấy nét → chớp sáng → mở vòng tròn ===== */
-.cvo-ongkinh { background: #141513; color: #fff; }
+.cvo-ongkinh { background: var(--cvo-paper); color: #fff; }
 .cvo-ok-bg { position: absolute; inset: -4%; overflow: hidden; }
-.cvo-ok-bg img { width: 100%; height: 100%; object-fit: cover; filter: blur(9px) brightness(.62) saturate(.9); scale: 1.08; transition: filter 1s cubic-bezier(.3,.7,.2,1), scale 1.6s cubic-bezier(.3,.7,.2,1); animation: cvoOkBreath 7s ease-in-out infinite alternate; }
+.cvo-ok-bg img { width: 100%; height: 100%; object-fit: cover; filter: blur(9px) brightness(.86) saturate(1.05); scale: 1.08; transition: filter 1s cubic-bezier(.3,.7,.2,1), scale 1.6s cubic-bezier(.3,.7,.2,1); animation: cvoOkBreath 7s ease-in-out infinite alternate; }
 @keyframes cvoOkBreath { to { scale: 1.14; } }
-.cvo-ok-bg::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, transparent 35%, rgba(0,0,0,.55)); }
+.cvo-ok-bg::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(40,50,38,.18) 30%, rgba(40,50,38,.42)); }
 .cvo-ok-vf { position: absolute; inset: max(22px, 4vh) max(18px, 5vw); pointer-events: none; font: 500 10.5px/1 'Be Vietnam Pro', sans-serif; letter-spacing: .14em; color: rgba(255,255,255,.82); animation: cvoFadeIn 1.2s ease .2s both; }
 @keyframes cvoFadeIn { from { opacity: 0; } }
 .cvo-ok-c { position: absolute; width: 30px; height: 30px; border: 0 solid rgba(255,255,255,.9); }

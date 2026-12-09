@@ -60,6 +60,10 @@
 .alb-slot { position: absolute; overflow: hidden; background: #0000000d; }
 .alb-slot img { position: absolute; max-width: none; pointer-events: none; }
 .alb-slot.arch { border-radius: 50% 50% 0 0 / 30% 30% 0 0; }
+/* Bố cục thiết kế: ô viên thuốc, ô khung viền trắng + bóng (đặt trên ảnh nền), lớp giấy mờ làm nền chữ */
+.alb-slot.pill { border-radius: 1000px; }
+.alb-slot.framed { box-shadow: 0 0 0 calc(var(--pw) * .012) #fff, 0 calc(var(--pw) * .008) calc(var(--pw) * .03) calc(var(--pw) * .012) rgba(0,0,0,.3); }
+.alb-veil { position: absolute; inset: 0; background: var(--paper, #fff); opacity: .62; pointer-events: none; }
 .alb-slot.empty { display: grid; place-items: center; border: 1px dashed #00000033; color: #0000004d; font-size: calc(var(--pw) * .08); }
 .alb-stage .alb-slot { cursor: pointer; touch-action: none; }
 .alb-stage .alb-slot:hover { box-shadow: inset 0 0 0 2px #ffffffb0; }
@@ -71,7 +75,10 @@
 .alb-text { position: absolute; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; color: var(--ink); z-index: 2; }
 .alb-text.right { align-items: flex-end; text-align: right; }
 .alb-text.on-img { text-shadow: 0 2px calc(var(--pw) * .02) rgba(0,0,0,.45); }
-.alb-t1 { font-family: 'Great Vibes', cursive; font-size: calc(var(--pw) * .1); line-height: 1.2; }
+.alb-t1 { font-family: 'Great Vibes', cursive; font-size: calc(var(--pw) * .1 * var(--fs, 1)); line-height: 1.2; }
+.alb-text.ttl .alb-t1 { font: 500 calc(var(--pw) * .09 * var(--fs, 1))/1.17 'Cormorant Garamond', serif; text-transform: uppercase; letter-spacing: .07em; }
+.alb-text.left { align-items: flex-start; text-align: left; }
+.alb-text .alb-t2, .alb-text .alb-t3 { font-size: calc(var(--pw) * .03 * max(.75, var(--fs, 1))); }
 .alb-t2 { font: 500 calc(var(--pw) * .03)/1.6 'Cormorant Garamond', serif; letter-spacing: .27em; text-transform: uppercase; }
 .alb-t3 { font: italic 500 calc(var(--pw) * .032)/1.5 'Cormorant Garamond', serif; }
 .alb-q { font: italic 500 calc(var(--pw) * .045)/1.38 'Cormorant Garamond', serif; max-width: 92%; }
@@ -84,6 +91,7 @@
 .alb-lay.on { border-color: var(--a-acc); box-shadow: 0 0 0 2px #c9577a33; }
 .alb-lay i { position: relative; display: block; width: 100%; max-height: 64px; background: #f3efe9; }
 .alb-lay i b { position: absolute; background: #b9aea3; }
+.alb-lay i b.fr { background: #8a8076; box-shadow: 0 0 0 1px #fff; }
 .alb-lay i em { position: absolute; background: repeating-linear-gradient(#c9577a66 0 2px, transparent 2px 5px); }
 .alb-lay small { font-size: 10.5px; color: var(--a-soft); }
 
@@ -137,3 +145,15 @@
 /* nút bản in bị khoá (gói Free) */
 .alb-locked { text-decoration: none; opacity: .92; }
 .alb-locked small { margin-left: 4px; padding: 1px 6px; border-radius: 99px; background: rgba(255,255,255,.2); font-size: 10px; font-weight: 700; letter-spacing: .04em; }
+
+/* ===== Chữ, thẻ tên, trang trí (09/12/2026 – học phong cách các mẫu album Canva) ===== */
+.alb-text { box-sizing: border-box; }
+.alb-r { max-width: 100%; overflow-wrap: break-word; }
+.alb-text.alb-card { border-radius: 0; padding: calc(var(--pw) * .04); box-shadow: 0 calc(var(--pw) * .01) calc(var(--pw) * .04) rgba(0,0,0,.18); }
+.alb-slot.oval { border-radius: 50%; }
+.alb-orn { position: absolute; top: 0; bottom: 0; pointer-events: none; overflow: hidden; }
+.alb-orn.line::after, .alb-orn.both::after, .alb-orn.double::after { content: ''; position: absolute; inset: calc(var(--pw) * .028); border: max(1px, calc(var(--pw) * .0025)) solid var(--acc); opacity: .75; }
+.alb-orn.double::after { border-width: max(3px, calc(var(--pw) * .01)); border-style: double; }
+.alb-orn .fl { position: absolute; width: calc(var(--pw) * .3); aspect-ratio: 300 / 380; background: var(--acc); opacity: .85; -webkit-mask: url('/img/deco/hong-net-hong.svg') center / contain no-repeat; mask: url('/img/deco/hong-net-hong.svg') center / contain no-repeat; }
+.alb-orn .fl.bl { left: 0; bottom: 0; } .alb-orn .fl.tr { right: 0; top: 0; transform: rotate(180deg); }
+.alb-lay i em.card { background: #fff; box-shadow: 0 0 0 1px #c9577a66; }

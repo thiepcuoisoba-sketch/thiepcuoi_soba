@@ -1,5 +1,5 @@
 <link rel="stylesheet" href="/css/album.css?v=<%= assetVersion %>">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&display=swap">
 <div class="alb-page" id="alb-app">
   <section class="alb-hero">
     <div class="container">
@@ -52,8 +52,10 @@
           <label class="alb-f"><span>Số tờ</span><input class="alb-in" id="alb-sheets" type="number" min="4" max="30" value="10"></label>
           <label class="alb-f"><span>Màu giấy</span><select class="alb-in" id="alb-theme"></select></label>
         </div>
+        <label class="alb-f"><span>Trang trí trang</span><select class="alb-in" id="alb-orn"></select></label>
         <label class="alb-f"><span>Lề trang</span><input class="alb-range" id="alb-margin" type="range" min="0" max="0.12" step="0.005" value="0.05"></label>
         <label class="alb-f"><span>Khoảng cách giữa ảnh</span><input class="alb-range" id="alb-gap" type="range" min="0" max="0.04" step="0.002" value="0.012"></label>
+        <label class="alb-f"><span>Dòng nhỏ trên tên</span><input class="alb-in" id="alb-kicker" maxlength="40" value="Happy Wedding"></label>
         <label class="alb-f"><span>Tên đôi (bìa, trang chữ)</span><input class="alb-in" id="alb-names" maxlength="60" value="Minh Anh & Thu Hà"></label>
         <label class="alb-f"><span>Ngày cưới / dòng phụ</span><input class="alb-in" id="alb-date" maxlength="60" value="20 . 12 . 2026"></label>
         <div id="alb-sel"></div>
