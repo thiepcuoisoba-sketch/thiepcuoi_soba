@@ -1399,7 +1399,8 @@ function buildAll() {
       tier: d.tier,
       tags: d.tags,
       // Ảnh thẻ mẫu: ảnh cô dâu chú rể đẹp nhất (thumb = số ảnh trong thư mục), mặc định ảnh bìa
-      thumb: d.thumb ? img(d.folder, [d.thumb])[0] : ph[0],
+      // thumb là chuỗi = đường dẫn ảnh riêng (vd. ảnh đã cắt bỏ logo)
+      thumb: typeof d.thumb === 'string' ? d.thumb : d.thumb ? img(d.folder, [d.thumb])[0] : ph[0],
       song: d.song,
       opener: op.style,
       // 3 = bộ mẫu mới nhất (18/11/2026), 2 = chủ dự án chọn đẩy lên đầu hàng phổ biến (17/11/2026), 1 = mẫu mới nổi bật

@@ -611,7 +611,8 @@ function pageLocals(card, { owner, guestName = '', preview = false, wishes = [],
 // 08/12/2026: thêm 2 mẫu đỏ mới a65, a66 lên đầu nhóm
 const RED_KEYS = ['song-hy-kim-tuyen', 'phong-thu-do-ruou', 'song-hy-do-tham', 'tim-do-ruc-ro', 'love-story-do-son', 'do-son-song-hy', 'do-do-chu-vang', 'hoa-hong-do'];
 // 08/12/2026: chủ dự án đánh số thứ tự 6 mẫu đứng đầu (trang chủ, kho mẫu, trang chọn mẫu)
-const PIN_KEYS = ['phong-thu-do-ruou', 'hien-nang-xanh-lam', 'song-hy-kim-tuyen', 'tinh-ca-trang-den', 'moc-lan-trang', 'cam-thach-ngoc-bich'];
+// 09/12/2026: chủ dự án muốn 4 mẫu mới a67–a70 đứng đầu mọi mục
+const PIN_KEYS = ['mai-me-khoi-xam', 'vuon-ngoc-ruy-bang', 'thuoc-phim-la-xanh', 'bach-hong-thanh-lich', 'phong-thu-do-ruou', 'hien-nang-xanh-lam', 'song-hy-kim-tuyen', 'tinh-ca-trang-den', 'moc-lan-trang', 'cam-thach-ngoc-bich'];
 function orderedStarters() {
   const pinned = PIN_KEYS.map((k) => STARTERS.find((s) => s.key === k)).filter(Boolean);
   const list = STARTERS.filter((s) => !PIN_KEYS.includes(s.key)).map((s, i) => ({ s, i }))

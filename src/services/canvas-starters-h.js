@@ -19,7 +19,7 @@ module.exports = function make(kit) {
   const L = kit.G7; // trang dùng chung của bộ g (album trượt, thẻ thông tin, lịch…)
 
   const ROSE_W = '/img/deco/hong-net-trang.svg';
-  const ROSE_D = '/img/deco/hong-net-den.svg';
+  const ROSE_D = '/img/deco/hong-net-hong.svg'; // 09/12/2026: chủ dự án muốn hạn chế màu đen → nét hồng
   const ROSE_G = '/img/deco/hong-net-xanh.svg';
   const BLOOM = '/img/deco/chum-hoa-phan.svg';
   const RINGS = '/img/deco/nhan-doi.svg';
@@ -69,7 +69,7 @@ module.exports = function make(kit) {
   /** Dải ảnh photobooth 4 khung (nghiêng nhẹ) + chữ bên phải */
   function booth(p, ph, o = {}) {
     const x = 34;
-    const els = [S(x, 50, 170, 690, 'rect', { fill: o.strip || '#1c1c1a', radius: 3, shadow: true, anim: 'up' })];
+    const els = [S(x, 50, 170, 690, 'rect', { fill: o.strip || p.accent, radius: 3, shadow: true, anim: 'up' })];
     ph.slice(0, 4).forEach((src, i) => els.push(I(x + 12, 64 + i * 156, 146, 144, src, { anim: 'fade', delay: 0.15 + i * 0.12, filter: o.filter || 'none' })));
     els.push(T(x, 692, 170, 30, o.stamp || '{ngay_so}.{thang}.{nam}', { font: p.sans, size: 11, ls: 3, color: '#ffffffcc' }));
     const rotated = L.rot(els, x + 85, 395, -3);
@@ -85,30 +85,31 @@ module.exports = function make(kit) {
   /** Tờ ảnh liên hoàn (contact sheet): nền tối, 3×3 khung có số, một khung khoanh đỏ */
   function contact(p, ph, o = {}) {
     const els = [
-      // khối nền tối phủ lên texture giấy mà polish() gắn cho mọi trang
-      S(0, 0, W, 750, 'rect', { fill: o.dark || '#1b1c1a' }),
-      T(20, 40, 380, 20, o.kick || 'CONTACT SHEET · CUỘN 01', caps(p, { size: 10.5, ls: 5, color: '#ffffffaa' })),
-      T(20, 64, 380, 50, o.title || 'Những khung hình được chọn', big(p, { size: 26, color: '#ffffff', anim: 'blur' })),
+      // 09/12/2026: bản sáng (chủ dự án muốn hạn chế màu đen) – khung ảnh trắng có bóng trên nền giấy
+      T(20, 40, 380, 20, o.kick || 'CONTACT SHEET · CUỘN 01', caps(p, { size: 10.5, ls: 5, color: p.accent })),
+      T(20, 64, 380, 50, o.title || 'Những khung hình được chọn', big(p, { size: 26, anim: 'blur' })),
     ];
     ph.slice(0, 9).forEach((src, i) => {
       const x = 22 + (i % 3) * 128;
       const y = 138 + Math.floor(i / 3) * 176;
-      els.push(I(x, y, 120, 150, src, { anim: 'fade', delay: (i % 3) * 0.08 + Math.floor(i / 3) * 0.1 }), T(x, y + 152, 120, 18, String(i + 12) + 'A  ▸', { font: p.sans, size: 9.5, ls: 2, color: '#f2b15b', align: 'left' }));
+      els.push(S(x - 4, y - 4, 128, 158, 'rect', { fill: '#ffffff', shadow: true }), I(x, y, 120, 150, src, { anim: 'fade', delay: (i % 3) * 0.08 + Math.floor(i / 3) * 0.1 }), T(x, y + 152, 120, 18, String(i + 12) + 'A  ▸', { font: p.sans, size: 9.5, ls: 2, color: p.accent, align: 'left' }));
     });
     els.push(S(144, 306, 132, 162, 'rect', { stroke: '#e4473a', sw: 2.5, radius: 40, anim: 'pop', delay: 0.9 }));
-    els.push(T(20, 680, 380, 40, o.line || 'khung số 16 – tấm hai đứa thích nhất', scr(p, { size: 26, color: '#f4e9d8' })));
-    return sec(750, o.dark || '#1b1c1a', els);
+    els.push(T(20, 680, 380, 40, o.line || 'khung số 16 – tấm hai đứa thích nhất', scr(p, { size: 26 })));
+    return S2(p, 750, els, o.bg);
   }
   /** Trang lời hứa nền tối: câu văn lớn, tên hai đứa ký dưới */
   function vows(p, src, o = {}) {
-    return sec(780, o.dark || '#141414', [
-      S(0, 0, W, 780, 'rect', { fill: o.dark || '#141414' }),
+    // 09/12/2026: nền sáng (màu giấy của mẫu), ảnh tan dần vào nền
+    const bgc = o.light || p.bg;
+    return sec(780, bgc, [
+      S(0, 0, W, 780, 'rect', { fill: bgc }),
       I(0, 0, W, 430, src, { oy: o.oy == null ? 35 : o.oy, anim: 'slowzoom', filter: o.filter || 'none' }),
-      S(0, 250, W, 180, 'rect', { fill: o.dark || '#141414', grad: 'up' }),
-      T(30, 440, 360, 20, o.kick || 'LỜI HỨA', caps(p, { size: 11, ls: 8, color: '#ffffff99' })),
-      T(30, 474, 360, 170, o.text || '“Anh không hứa những điều lớn lao.\nAnh chỉ hứa mỗi sáng\nđều chọn em thêm một lần nữa.”', { font: p.serif, size: 21, italic: true, color: '#f5f1ea', lh: 1.55, anim: 'up' }),
-      S(180, 666, 60, 1, 'line', { fill: '#ffffff66' }),
-      T(30, 684, 360, 50, '{chu_re} & {co_dau}', scr(p, { size: 30, color: '#f5f1ea', anim: 'fade', delay: 0.3 })),
+      S(0, 250, W, 180, 'rect', { fill: bgc, grad: 'up' }),
+      T(30, 440, 360, 20, o.kick || 'LỜI HỨA', caps(p, { size: 11, ls: 8, color: p.accent })),
+      T(30, 474, 360, 170, o.text || '“Anh không hứa những điều lớn lao.\nAnh chỉ hứa mỗi sáng\nđều chọn em thêm một lần nữa.”', { font: p.serif, size: 21, italic: true, color: p.ink, lh: 1.55, anim: 'up' }),
+      S(180, 666, 60, 1, 'line', { fill: p.accent, o: 0.5 }),
+      T(30, 684, 360, 50, '{chu_re} & {co_dau}', scr(p, { size: 30, anim: 'fade', delay: 0.3 })),
     ]);
   }
   /** Tạp chí: chữ rất lớn chồng mép ảnh, chữ dọc bên phải, đoạn văn */
@@ -182,7 +183,8 @@ module.exports = function make(kit) {
         I(270, 690, 190, 241, ROSE_D, { r: -15, o: 0.75, anim: 'fade', delay: 0.3 }),
         T(20, 56, 380, 18, 'THE WEDDING OF', caps(p, { size: 11, ls: 8, color: p.soft, anim: 'fade' })),
         S(62, 92, 296, 430, 'rect', { stroke: p.ink, sw: 0.8, anim: 'fade' }),
-        I(72, 102, 276, 410, src, { oy: 30, anim: 'curtain' }),
+        // phóng to 1.25 và lấy phần dưới để cắt bỏ logo studio ở mép trên ảnh bìa
+        I(72, 102, 276, 410, src, { zoom: 1.25, oy: 85, anim: 'curtain' }),
         T(20, 548, 380, 52, '{chu_re}', big(p, { size: 34, ls: 6, upper: true, anim: 'blur' })),
         T(20, 598, 380, 44, 'and', scr(p, { size: 32, color: p.accent })),
         T(20, 640, 380, 52, '{co_dau}', big(p, { size: 34, ls: 6, upper: true, anim: 'blur', delay: 0.2 })),
@@ -192,13 +194,14 @@ module.exports = function make(kit) {
         T(20, 782, 380, 44, '{ten_khach}', scr(p, { size: 30, color: p.ink, anim: 'up', delay: 0.5 })),
       ]);
     },
-    /** Khói Xám: chữ cực lớn dọc mép trái, ảnh lệch phải tràn xuống, "est." năm cưới */
+    /** Khói Xám: chữ "MẢI MÊ" cực lớn giãn cách, ảnh đôi lớn tan vào nền, "est." năm cưới */
     smoke(p, src) {
       return S2(p, 900, [
-        I(120, 0, 300, 700, src, { oy: 30, anim: 'slowzoom' }),
-        S(120, 520, 300, 180, 'rect', { fill: p.bg, grad: 'up' }),
-        T(16, 40, 120, 600, 'M\nẢ\nI\n\nM\nÊ', big(p, { size: 58, lh: 1.02, color: p.ink, anim: 'left' })),
-        T(130, 30, 270, 18, 'EST. {nam}', caps(p, { size: 11, ls: 6, color: '#ffffffee', align: 'right', shadow: true })),
+        // 09/12/2026: ảnh bìa mới (đôi đứng hai bên) cần khung rộng → chữ "MẢI MÊ" nằm ngang phía trên
+        T(20, 34, 380, 18, 'EST. {nam}  ·  A LOVE STORY', caps(p, { size: 10.5, ls: 6, color: p.accent, anim: 'fade' })),
+        T(10, 54, 400, 90, 'MẢI MÊ', big(p, { size: 74, ls: 12, color: p.ink, anim: 'blur' })),
+        I(24, 150, 372, 510, src, { oy: 30, anim: 'slowzoom' }),
+        S(24, 580, 372, 80, 'rect', { fill: p.bg, grad: 'up', o: 0.85 }),
         T(20, 690, 380, 20, 'WE ARE GETTING MARRIED', caps(p, { size: 11, ls: 6, color: p.accent })),
         T(20, 718, 380, 60, '{chu_re} & {co_dau}', scr(p, { size: 42, color: p.ink, anim: 'write' })),
         T(20, 786, 380, 22, '{ngay_so} . {thang} . {nam}', caps(p, { size: 13, ls: 6 })),
@@ -252,7 +255,7 @@ module.exports = function make(kit) {
       L.albumSlide(p, [16, 17, 18, 19, 20, 21, 22].map(at), { title: 'NHỮNG THƯỚC PHIM', line: 'Vuốt sang để xem tiếp · chạm để phóng to', radius: 2 }),
       L.schedule(p, o.schedule),
       L.dressRow(p),
-      vows(p, at(23), { text: o.vow, dark: '#1d211c' }),
+      vows(p, at(23), { text: o.vow }),
       ...close(p, at, { vinyl: 24, sign: 25, thanks: 26, song: o.song }),
     ];
   }
@@ -267,7 +270,7 @@ module.exports = function make(kit) {
       spread(p, [at(4), at(5)], { word: 'Forever', vert: 'C H A P T E R  0 1', text: 'Chúng mình gặp nhau ở tuổi chưa biết nhiều về tình yêu, rồi cùng nhau lớn lên, học cách nhường nhịn, học cách giữ lấy nhau.', quote: 'Có những người đến để dạy ta bài học.\nCòn em đến để ở lại.' }),
       L.partyCard(p, o.party),
       L.venue(p, o.venue),
-      vows(p, at(6), { filter: 'bw', text: '“Em không cần một chuyện tình như phim.\nEm chỉ cần một người\ncùng em xem hết những bộ phim cũ.”', kick: 'LỜI HẸN' }),
+      vows(p, at(6), { text: '“Em không cần một chuyện tình như phim.\nEm chỉ cần một người\ncùng em xem hết những bộ phim cũ.”', kick: 'LỜI HẸN' }),
       L.albumSlide(p, [7, 8, 9, 10, 11, 12, 13, 14].map(at), { title: 'KHOẢNH KHẮC', line: 'Vuốt sang để xem thêm · chạm để phóng to', radius: 0 }),
       numbers(p, { kick: 'A LOVE STORY IN NUMBERS', items: [['7', 'năm thương nhau'], ['2', 'thành phố xa'], ['1', 'lời cầu hôn'], ['100', 'năm phía trước']] }),
       L.saveDateCal(p),
@@ -292,7 +295,7 @@ module.exports = function make(kit) {
       L.albumSlide(p, [8, 9, 10, 11, 12, 13, 14].map(at), { title: 'MOMENTS', line: 'Những khoảnh khắc mải mê · vuốt sang để xem', radius: 0 }),
       B.timeline(p, o.timeline),
       L.dressRow(p),
-      vows(p, at(15), { dark: '#262624', filter: 'bw', text: '“Giữa thành phố vội vã,\nanh chỉ muốn chậm lại\nđể đi cùng em đến hết đời.”' }),
+      vows(p, at(15), { text: '“Giữa thành phố vội vã,\nanh chỉ muốn chậm lại\nđể đi cùng em đến hết đời.”' }),
       ...close(p, at, { vinyl: 16, sign: 17, thanks: 18, song: o.song }),
     ].slice(0, 19);
   }
@@ -318,15 +321,15 @@ module.exports = function make(kit) {
 
   const defs = [
     {
-      key: 'thuoc-phim-la-xanh', thumb: 6, name: 'Thước Phim Lá Xanh', folder: 'a67', tier: 'basic', want: 'basic', opener: 'ongkinh', smooth: { tex: '/img/nen/giay-la.svg' }, featured: 8, noAuto: true, song: 'rest-of-my-life', fall: 'leaves', autostart: true,
-      tags: ['Tối giản', 'Hàn Quốc', 'Studio'],
+      key: 'thuoc-phim-la-xanh', thumb: 14, name: 'Thước Phim Lá Xanh', folder: 'a67', tier: 'basic', want: 'basic', opener: 'ongkinh', smooth: { tex: '/img/nen/giay-la.svg' }, featured: 8, noAuto: true, song: 'rest-of-my-life', fall: 'leaves', autostart: true,
+      tags: ['Tối giản', 'Hàn Quốc', 'Studio', 'Tươi sáng'],
       desc: 'Trắng tối giản và máy ảnh film: mở thiệp bằng khung ngắm máy ảnh – lấy nét, chớp đèn, mở vòng tròn; bìa có dấu ngày màu cam, dải ảnh photobooth, tờ ảnh liên hoàn, trang "những con số" và cành khuynh diệp.',
       op: { color: '#5f7a5a', paper: '#f7f6f1', photoIdx: 28 },
       p: {
         page: '#e9ebe4', bg: '#fbfbf8', bg2: '#f2f3ee', tex: '/img/nen/giay-la.svg', card: '#ffffff', cardLine: '#e2e5dc', ink: '#2d322b', soft: '#7c8277', gold: '#a39469', accent: '#5f7a5a', accent2: '#c7d3bd', line: '#dcdfd5', head: '#2d322b',
-        kick: '#5f7a5a', frame: '#ffffff', film: '#1d211c', deco: 'leaf', r: 4, calBg: '#ffffff', tape: '#e4e8dc',
+        kick: '#5f7a5a', frame: '#ffffff', film: '#5f7a5a', deco: 'leaf', r: 4, calBg: '#ffffff', tape: '#e4e8dc',
         flower: EUCA, flowerRatio: 1.6, sprig: EUCA, script: F.vibes, title: F.corm, serif: F.corm, display: F.corm, sans: F.mont,
-        t: { dress: [{ c: '#ffffff', n: 'Trắng' }, { c: '#1f1f1f', n: 'Đen' }, { c: '#9fb394', n: 'Xanh Lá Nhạt' }, { c: '#e9e4d6', n: 'Be' }] },
+        t: { dress: [{ c: '#ffffff', n: 'Trắng' }, { c: '#7d9472', n: 'Xanh Rêu' }, { c: '#9fb394', n: 'Xanh Lá Nhạt' }, { c: '#e9e4d6', n: 'Be' }] },
       },
       build: (p, ph) => filmBook(p, ph, {
         song: '♪  Rest Of My Life  ♪',
@@ -334,42 +337,42 @@ module.exports = function make(kit) {
         vow: '“Anh sẽ chụp em\nở mọi tuổi của đời mình –\nđể sau này mình cùng xem lại.”',
         schedule: { items: [['🥂', '10:30', 'Đón khách & chụp photobooth'], ['💍', '11:00', 'Nghi thức thành hôn'], ['🎂', '11:30', 'Cắt bánh & nâng ly'], ['🍽️', '12:00', 'Khai tiệc'], ['📷', '13:00', 'Chụp ảnh lưu niệm']] },
       }),
-      // ảnh 6 (bìa – đôi, chú rể cầm máy ảnh); chú rể ảnh 4 (selfie), cô dâu 12; bỏ ảnh 14–19 (chữ "Minimalist" in trên ảnh);
-      // 4 cho màn mở (ảnh mờ sau khung ngắm)
-      photos: [6, 4, 12, 7, 5, 9, 13, 1, 2, 3, 8, 10, 11, 6, 7, 9, 3, 8, 2, 10, 13, 5, 1, 11, 9, 12, 3, 6, 4],
+      // ảnh 14 (bìa – chủ dự án chọn 09/12/2026, có sẵn chữ "Minimalist" nhỏ góc phải); chú rể ảnh 4 (selfie), cô dâu 12;
+      // ảnh 15–19 vẫn bỏ (chữ in trên ảnh); 4 cho màn mở (ảnh mờ sau khung ngắm)
+      photos: [14, 4, 12, 7, 5, 9, 13, 1, 2, 3, 8, 10, 11, 6, 7, 9, 3, 8, 2, 10, 13, 5, 1, 11, 9, 12, 3, 6, 4],
     },
     {
-      key: 'bach-hong-thanh-lich', thumb: 8, name: 'Bạch Hồng Thanh Lịch', folder: 'a68', tier: 'basic', want: 'basic', opener: 'thiepmoi', smooth: { tex: '/img/nen/nga-hoa.svg' }, featured: 8, noAuto: true, song: 'canon-in-d', fall: 'petals', autostart: true,
-      tags: ['Sang trọng', 'Hàn Quốc', 'Cổ điển'],
-      desc: 'Trắng – đen cổ điển kiểu Hàn: hoa hồng nét mực, ảnh đen trắng xen ảnh vườn hoa, tên chữ hoa giãn cách, trang lời hẹn nền tối, chữ "Forever" chồng ảnh kiểu tạp chí – mở thiệp phong bì dọc dấu sáp mực đen, nhạc Canon in D.',
-      op: { color: '#232323', paper: '#f4efe6', photoIdx: 28 },
+      key: 'bach-hong-thanh-lich', thumb: '/img/mau/a68/the-mau.jpg', name: 'Bạch Hồng Thanh Lịch', folder: 'a68', tier: 'basic', want: 'basic', opener: 'thiepmoi', smooth: { tex: '/img/nen/nga-hoa.svg' }, featured: 8, noAuto: true, song: 'canon-in-d', fall: 'petals', autostart: true,
+      tags: ['Sang trọng', 'Hàn Quốc', 'Hoa', 'Tươi sáng'],
+      desc: 'Trắng – hồng phấn thanh lịch kiểu Hàn: hoa hồng nét hồng, vòm hoa trắng, tên chữ hoa giãn cách, trang lời hẹn ảnh tan vào nền ngà, chữ "Forever" chồng ảnh kiểu tạp chí – mở thiệp phong bì dọc dấu sáp hồng, nhạc Canon in D.',
+      op: { color: '#c0707e', paper: '#fbf3f1', photoIdx: 28 },
       p: {
-        page: '#e7e2d8', bg: '#f8f5ef', bg2: '#f0ebe2', tex: '/img/nen/nga-hoa.svg', card: '#ffffff', cardLine: '#e3ddd0', ink: '#1f1f1f', soft: '#7a746b', gold: '#b39b6b', accent: '#8a6f4a', accent2: '#d9c9a8', line: '#d8d1c3', head: '#1f1f1f',
-        kick: '#8a6f4a', frame: '#ffffff', film: '#141414', deco: 'none', r: 0, calBg: '#ffffff', tape: '#e6dfd0',
+        page: '#f3e6e4', bg: '#fdf8f6', bg2: '#f8eeec', tex: '/img/nen/nga-hoa.svg', card: '#ffffff', cardLine: '#f0dcdc', ink: '#4a3a3c', soft: '#8c7a78', gold: '#c9a26b', accent: '#c0707e', accent2: '#f2c9cf', line: '#ead6d4', head: '#4a3a3c',
+        kick: '#c0707e', frame: '#ffffff', film: '#c0707e', deco: 'none', r: 0, calBg: '#ffffff', tape: '#e6dfd0',
         flower: ROSE_D, flowerRatio: 1.27, sprig: ROSE_D, script: F.vibes, title: F.playfair, serif: F.corm, display: F.playfair, sans: F.mont,
-        t: { dress: [{ c: '#1f1f1f', n: 'Đen' }, { c: '#ffffff', n: 'Trắng' }, { c: '#d9c9a8', n: 'Be Champagne' }, { c: '#8f8a83', n: 'Xám Ghi' }] },
+        t: { dress: [{ c: '#f2c9cf', n: 'Hồng Phấn' }, { c: '#ffffff', n: 'Trắng' }, { c: '#e8d6b8', n: 'Be Champagne' }, { c: '#c0707e', n: 'Hồng Đất' }] },
       },
       build: (p, ph) => roseBook(p, ph, {
         song: '♪  Canon in D  ♪',
-        g: { zoom: 1.6, ox: 30, oy: 25, filter: 'bw' }, b: { zoom: 1.6, ox: 70, oy: 25, filter: 'bw' },
-        quote: { en: 'In a world full of colors,\nyou are my favourite\nblack and white.', vi: 'Giữa muôn màu của cuộc đời,\nanh chọn em – giản dị mà vẹn tròn.', oy: 30 },
+        g: { zoom: 1.6, ox: 30, oy: 25 }, b: { zoom: 1.6, ox: 70, oy: 25 },
+        quote: { en: 'In a garden\nof a thousand roses,\nI would still choose you.', vi: 'Giữa muôn màu của cuộc đời,\nanh chọn em – giản dị mà vẹn tròn.', oy: 30 },
         schedule: { items: [['🥂', '17:30', 'Đón khách'], ['🎻', '18:00', 'Nghi thức cưới · Canon in D'], ['🥂', '18:30', 'Nâng ly chúc mừng'], ['🍽️', '19:00', 'Khai tiệc'], ['💃', '20:30', 'Điệu nhảy đầu tiên']] },
         party: { welcome: '17:30' },
       }),
-      // ảnh 8 (bìa – đôi trong vườn); chú rể/cô dâu cắt từ ảnh đôi trắng đen 3; mọi ảnh bộ a68 có logo nhỏ "WEDDING PLEDGE"
+      // ảnh 1 (bìa – chủ dự án chọn 09/12/2026; bìa phóng to cắt bỏ logo phía trên); chú rể/cô dâu cắt từ ảnh đôi 3; mọi ảnh bộ a68 có logo nhỏ "WEDDING PLEDGE"
       // ở mép trên/dưới (có sẵn từ trước) – ưu tiên khung cắt tránh mép; 4 cho màn mở
-      photos: [8, 13, 3, 3, 1, 2, 5, 4, 6, 7, 9, 10, 12, 14, 16, 11, 19, 17, 15, 18, 1, 9, 13, 2, 16, 10, 7, 8, 4],
+      photos: [1, 13, 3, 3, 8, 2, 5, 4, 6, 7, 9, 10, 12, 14, 16, 11, 19, 17, 15, 18, 1, 9, 13, 2, 16, 10, 7, 8, 4],
     },
     {
-      key: 'mai-me-khoi-xam', thumb: 6, name: 'Mải Mê Khói Xám', folder: 'a69', tier: 'basic', want: 'basic', opener: 'ovalsang', smooth: { tex: '/img/nen/khoi-xam.svg' }, featured: 8, noAuto: true, song: 'mai-me', fall: 'sparkle', autostart: true,
-      tags: ['Tối giản', 'Tạp chí', 'Hàn Quốc'],
-      desc: 'Tạp chí xám khói: chữ "MẢI MÊ" xếp dọc cạnh ảnh lớn, chữ thật lớn chồng mép ảnh từng chương, trang lời hứa đen trắng, những con số của hai đứa, album trượt – mở thiệp khung bầu dục loé sáng, nhạc Mải Mê.',
-      op: { color: '#4b4a47', paper: '#eeedea', photoIdx: 28 },
+      key: 'mai-me-khoi-xam', thumb: 22, name: 'Mải Mê Khói Xám', folder: 'a69', tier: 'basic', want: 'basic', opener: 'ovalsang', smooth: { tex: '/img/nen/khoi-xam.svg' }, featured: 8, noAuto: true, song: 'mai-me', fall: 'sparkle', autostart: true,
+      tags: ['Tối giản', 'Tạp chí', 'Hàn Quốc', 'Tươi sáng'],
+      desc: 'Tạp chí sương khói nhẹ: chữ "MẢI MÊ" cực lớn trên ảnh đôi, chữ thật lớn chồng mép ảnh từng chương, trang lời hứa ảnh tan vào nền, những con số của hai đứa, album trượt – mở thiệp khung bầu dục loé sáng, nhạc Mải Mê.',
+      op: { color: '#b07d6e', paper: '#f6f1ee', photoIdx: 28 },
       p: {
-        page: '#e2e1dd', bg: '#f3f2ef', bg2: '#ebeae6', tex: '/img/nen/khoi-xam.svg', card: '#ffffffd9', cardLine: '#dedcd6', ink: '#262624', soft: '#7d7b75', gold: '#a8987a', accent: '#6d6a63', accent2: '#cfcac0', line: '#d3d1cb', head: '#262624',
-        kick: '#6d6a63', frame: '#ffffff', film: '#1e1e1d', deco: 'none', r: 2, calBg: '#ffffff', tape: '#e2dfd8',
+        page: '#ece6e2', bg: '#f8f5f2', bg2: '#f1ebe7', tex: '/img/nen/khoi-xam.svg', card: '#ffffffd9', cardLine: '#e6dcd6', ink: '#3d3734', soft: '#857c76', gold: '#c4a27a', accent: '#b07d6e', accent2: '#ecd3c6', line: '#e0d5ce', head: '#3d3734',
+        kick: '#b07d6e', frame: '#ffffff', film: '#b07d6e', deco: 'none', r: 2, calBg: '#ffffff', tape: '#e2dfd8',
         script: F.vibes, title: F.corm, serif: F.corm, display: F.playfair, sans: F.mont,
-        t: { dress: [{ c: '#2a2a28', n: 'Đen Than' }, { c: '#8f8d88', n: 'Xám Khói' }, { c: '#ffffff', n: 'Trắng' }, { c: '#d8cfc0', n: 'Be Sữa' }] },
+        t: { dress: [{ c: '#ecd3c6', n: 'Hồng Đào' }, { c: '#b8b4ae', n: 'Xám Khói' }, { c: '#ffffff', n: 'Trắng' }, { c: '#d8cfc0', n: 'Be Sữa' }] },
       },
       build: (p, ph) => smokeBook(p, ph, {
         song: '♪  Mải Mê (First Dance)  ♪',
@@ -377,29 +380,29 @@ module.exports = function make(kit) {
         quote: { en: 'I could get lost in you\nand never ask\nfor the way back.', vi: 'Lạc vào nhau rồi,\nchẳng muốn tìm đường quay lại.', oy: 30 },
         timeline: { items: [['08:30', '⚭', 'Lễ Vu Quy'], ['11:00', '♡', 'Đón khách'], ['11:30', '✦', 'Khai tiệc'], ['13:00', '♫', 'First dance · Mải Mê']] },
       }),
-      // ảnh 6 (bìa – đôi đứng toàn thân, không chữ); chú rể cắt từ ảnh đôi 4, cô dâu ảnh 5; bỏ ảnh 1 (AOUD), 7–10, 19 (chữ / logo
+      // ảnh 22 (bìa – chủ dự án chọn 09/12/2026); chú rể cắt từ ảnh đôi 4, cô dâu ảnh 5; bỏ ảnh 1 (AOUD), 7–10, 19 (chữ / logo
       // KOREA WEDDING PLEDGE lớn), 12, 15 (chữ in), 20, 23 (FIA); 11, 14, 16 có chữ rất nhỏ – dùng ít; 3 cho màn mở
-      photos: [6, 21, 2, 4, 5, 17, 22, 18, 5, 13, 24, 3, 16, 14, 11, 21, 6, 18, 22, 5, 2, 13, 24, 17, 6, 22, 3, 21, 3],
+      photos: [22, 21, 2, 4, 5, 17, 6, 18, 5, 13, 24, 3, 16, 14, 11, 21, 6, 18, 22, 5, 2, 13, 24, 17, 6, 22, 3, 21, 3],
     },
     {
-      key: 'vuon-ngoc-ruy-bang', thumb: 4, name: 'Vườn Ngọc Ruy Băng', folder: 'a70', tier: 'basic', want: 'basic', opener: 'ruybang', smooth: { tex: '/img/nen/cam-thach.svg' }, featured: 8, noAuto: true, song: 'ben-do-hanh-phuc', fall: 'petals', autostart: true,
-      tags: ['Thiên nhiên', 'Lãng mạn', 'Hàn Quốc'],
+      key: 'vuon-ngoc-ruy-bang', thumb: 6, name: 'Vườn Ngọc Ruy Băng', folder: 'a70', tier: 'basic', want: 'basic', opener: 'ruybang', smooth: { tex: '/img/nen/cam-thach.svg' }, featured: 8, noAuto: true, song: 'ben-do-hanh-phuc', fall: 'petals', autostart: true,
+      tags: ['Thiên nhiên', 'Lãng mạn', 'Hàn Quốc', 'Tươi sáng'],
       desc: 'Vườn kính xanh ngọc: mở thiệp hai cánh cửa vữa ngọc có ruy băng và ảnh tròn viền vàng; bìa ảnh vòm chỉ vàng với dải ruy băng mang tên đôi, chùm hoa phấn, thư mời từ khu vườn, chuyện tình ba chương.',
       op: { color: '#3f6b5e', paper: '#2f5a4f', photoIdx: 28 },
       p: {
         page: '#dfe8e2', bg: '#f6f8f4', bg2: '#edf2ec', tex: '/img/nen/cam-thach.svg', card: '#ffffffd6', cardLine: '#d3e0d6', ink: '#24413a', soft: '#6e837b', gold: '#c4a463', accent: '#3f6b5e', accent2: '#e7b9c2', line: '#cfdcd3', head: '#24413a',
-        kick: '#3f6b5e', frame: '#ffffff', film: '#1d2e29', deco: 'leaf', r: 14, calBg: '#ffffff', calHeart: '#d98a9b', tape: '#dfe9e1',
+        kick: '#3f6b5e', frame: '#ffffff', film: '#3f6b5e', deco: 'leaf', r: 14, calBg: '#ffffff', calHeart: '#d98a9b', tape: '#dfe9e1',
         flower: BLOOM, flowerRatio: 0.69, sprig: ROSE_G, script: F.vibes, title: F.vibes, serif: F.corm, display: F.corm, sans: F.mont,
         t: { dress: [{ c: '#3f6b5e', n: 'Xanh Ngọc' }, { c: '#e7b9c2', n: 'Hồng Phấn' }, { c: '#f6f1e6', n: 'Trắng Kem' }, { c: '#c4a463', n: 'Vàng Nhạt' }] },
       },
       build: (p, ph) => gardenBook(p, ph, {
         song: '♪  Bến Đỗ Hạnh Phúc  ♪',
-        g: { zoom: 1.8, ox: 30, oy: 22 }, b: { zoom: 1.3, ox: 50, oy: 20 },
+        g: { zoom: 1.7, ox: 25, oy: 22 }, b: { zoom: 1.3, ox: 50, oy: 20 },
         quote: { en: 'Love grows best\nin little gardens\ntended by two.', vi: 'Tình yêu như khu vườn nhỏ,\ncần hai người cùng vun.', oy: 35 },
         schedule: { items: [['🌿', '10:30', 'Đón khách giữa vườn'], ['💍', '11:00', 'Nghi thức thành hôn'], ['🥂', '11:30', 'Nâng ly chúc mừng'], ['🍽️', '12:00', 'Khai tiệc'], ['💐', '13:00', 'Tung hoa cưới']] },
       }),
-      // ảnh 4 (bìa – đôi ở cửa vườn kính); chú rể/cô dâu cắt từ ảnh đôi 6, cô dâu 13; 20 cho màn mở (ảnh tròn)
-      photos: [4, 7, 6, 13, 3, 16, 22, 1, 2, 5, 8, 11, 17, 19, 21, 9, 23, 14, 10, 12, 15, 18, 20, 3, 5, 11, 19, 4, 20],
+      // ảnh 6 (bìa – chủ dự án chọn 09/12/2026); chú rể cắt từ ảnh đôi 23, cô dâu 13; 20 cho màn mở (ảnh tròn)
+      photos: [6, 7, 23, 13, 3, 16, 22, 1, 2, 5, 8, 11, 17, 19, 21, 9, 23, 14, 10, 12, 15, 18, 20, 3, 5, 11, 19, 4, 20],
     },
   ];
 
