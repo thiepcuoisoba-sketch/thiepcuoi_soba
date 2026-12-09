@@ -598,6 +598,52 @@
       };
       return [h('div', { class: 'cvo-gt-flap l' }, [face()]), h('div', { class: 'cvo-gt-flap r', 'aria-hidden': 'true' }, [face()])];
     }
+    if (o.style === 'ongkinh') {
+      // Ống kính máy ảnh (09/12/2026 – mẫu "Thước Phim Lá Xanh"): ảnh cưới mờ sau khung ngắm (góc ngắm, ô lấy nét,
+      // REC nhấp nháy, số khung hình). Chạm: ảnh lấy nét rõ dần, chớp đèn trắng, rồi màn mở nở vòng tròn lộ thiệp.
+      return [
+        photo ? h('div', { class: 'cvo-ok-bg' }, [h('img', { src: photo, alt: '' })]) : h('div', { class: 'cvo-ok-bg' }),
+        h('div', { class: 'cvo-ok-vf' }, [
+          h('i', { class: 'cvo-ok-c tl' }), h('i', { class: 'cvo-ok-c tr' }), h('i', { class: 'cvo-ok-c bl' }), h('i', { class: 'cvo-ok-c br' }),
+          h('div', { class: 'cvo-ok-top' }, [h('span', { class: 'cvo-ok-rec', text: 'REC' }), h('span', { text: 'ISO 200  ·  1/125  ·  f2.8' })]),
+          h('div', { class: 'cvo-ok-bot' }, [h('span', { text: 'KHUNG 01 / 36' }), h('span', { class: 'cvo-ok-stamp', text: dateDots.replace(/ · /g, ' ') })]),
+          h('i', { class: 'cvo-ok-focus' }),
+        ]),
+        h('div', { class: 'cvo-ok-txt' }, [
+          h('div', { class: 'cvo-ok-pre', text: 'Thước phim của chúng mình' }),
+          h('div', { class: 'cvo-ok-name', text: gName() }),
+          h('div', { class: 'cvo-ok-and', text: '&' }),
+          h('div', { class: 'cvo-ok-name', text: bName() }),
+          h('div', { class: 'cvo-ok-to' }, [h('span', { text: 'Thân gửi' }), h('b', { text: to })]),
+        ]),
+        h('div', { class: 'cvo-ok-shutter' }, [h('i'), h('span', { text: 'Chạm để bấm máy' })]),
+        h('i', { class: 'cvo-ok-flash' }),
+      ];
+    }
+    if (o.style === 'ruybang') {
+      // Cửa vữa ngọc ruy băng (09/12/2026 – mẫu "Vườn Ngọc Ruy Băng"): hai cánh cửa màu nền, khung chỉ vàng đôi, hoa hồng
+      // nét trắng hai góc, dải ruy băng ngang với ảnh tròn viền vàng ở giữa. Mỗi cánh vẽ cả bố cục (rộng 200%) nên ruy băng,
+      // ảnh tròn và chữ tách đôi theo khe cửa. Chạm: chữ tan, ảnh tròn nảy nhẹ, hai cánh trượt sang hai bên.
+      var rbFace = function () {
+        return h('div', { class: 'cvo-rb-in' }, [
+          h('img', { class: 'cvo-rb-rose tl', src: '/img/deco/hong-net-trang.svg', alt: '' }),
+          h('img', { class: 'cvo-rb-rose br', src: '/img/deco/hong-net-trang.svg', alt: '' }),
+          h('div', { class: 'cvo-rb-top' }, [
+            h('div', { class: 'cvo-rb-pre', text: 'Thiệp mời cưới' }),
+            h('div', { class: 'cvo-rb-name', text: gName() + ' & ' + bName() }),
+            h('div', { class: 'cvo-rb-hint', text: 'Chạm vào ảnh để mở cánh cửa' }),
+          ]),
+          h('div', { class: 'cvo-rb-band' }),
+          h('div', { class: 'cvo-rb-medal' }, [photo ? h('img', { src: photo, alt: '' }) : null]),
+          h('div', { class: 'cvo-rb-bot' }, [
+            h('div', { class: 'cvo-rb-sub', text: 'Trân trọng kính mời' }),
+            h('div', { class: 'cvo-rb-to', text: to }),
+            h('span', { class: 'cvo-rb-btn', text: 'Mở thiệp' }),
+          ]),
+        ]);
+      };
+      return [h('div', { class: 'cvo-rb-door l' }, [rbFace()]), h('div', { class: 'cvo-rb-door r', 'aria-hidden': 'true' }, [rbFace()])];
+    }
     if (o.style === 'phongbi') {
       // Phong bì mở sẵn, thẻ ảnh cắm bên trong, các lớp lần lượt hiện vào. Chạm: chữ tan, thẻ ảnh rút lên khỏi phong bì
       // (nghiêng nhẹ), rồi cả màn mở nở lỗ tròn từ giữa để lộ thiệp.
@@ -871,9 +917,9 @@
   // ===== Nhịp mở thiệp (08/12/2026) =====
   // IRIS: ms sau khi chạm thì màn mở nở lỗ tròn · REVEAL_AT: ms sau khi chạm thì bìa thiệp bắt đầu hiện
   // BURST: hạt bung ra từ giữa lúc chạm (cánh hoa / lấp lánh / tim)
-  var IRIS = { phongbi: 950, ovalsang: 350 };
-  var REVEAL_AT = { cuaan: 600, cuaantim: 600, phongbi: 1100, vomkinh: 450, ovalsang: 500, gapthu: 700, gapthula: 700 };
-  var BURST = { gapthu: ['❀', '✦', '❁', '✧'], gapthula: ['✦', '✧', '·'], cuaan: ['✦', '❀', '✧', '❁'], cuaantim: ['♥', '✦', '❤', '✧'], ovalsang: ['✦', '✧', '♥'] };
+  var IRIS = { phongbi: 950, ovalsang: 350, ongkinh: 1050 };
+  var REVEAL_AT = { cuaan: 600, cuaantim: 600, phongbi: 1100, vomkinh: 450, ovalsang: 500, gapthu: 700, gapthula: 700, ongkinh: 1150, ruybang: 650 };
+  var BURST = { gapthu: ['❀', '✦', '❁', '✧'], gapthula: ['✦', '✧', '·'], cuaan: ['✦', '❀', '✧', '❁'], cuaantim: ['♥', '✦', '❤', '✧'], ovalsang: ['✦', '✧', '♥'], ruybang: ['❀', '✿', '✦', '·'] };
   function burst(root, chars) {
     var n = 22;
     for (var i = 0; i < n; i++) {
@@ -913,7 +959,7 @@
       if (IRIS[o.style] != null) setTimeout(function () { root.classList.add('iris'); }, reduced ? 0 : IRIS[o.style]);
       // Bìa thiệp bắt đầu chạy hiệu ứng ngay lúc màn mở hé ra
       setTimeout(startReveal, reduced ? 0 : REVEAL_AT[o.style] != null ? REVEAL_AT[o.style] : 350);
-      var WAIT = { fingerprint: 1100, doors: 1100, curtain: 700, stars: 700, stamp: 900, letter: 1100, ribbon: 1000, news: 1000, oval: 800, savedate: 900, scroll: 1000, cinema: 900, lantern: 1100, pill: 800, orbit: 900, vom: 1100, poster: 1000, thiepmoi: 1500, hyxua: 1000, thanmoi: 700, thanmoihy: 700, cuaan: 2000, cuaantim: 2000, phongbi: 2300, vomkinh: 1700, ovalsang: 1500, gapthu: 2200, gapthula: 2200 };
+      var WAIT = { fingerprint: 1100, doors: 1100, curtain: 700, stars: 700, stamp: 900, letter: 1100, ribbon: 1000, news: 1000, oval: 800, savedate: 900, scroll: 1000, cinema: 900, lantern: 1100, pill: 800, orbit: 900, vom: 1100, poster: 1000, thiepmoi: 1500, hyxua: 1000, thanmoi: 700, thanmoihy: 700, cuaan: 2000, cuaantim: 2000, phongbi: 2300, vomkinh: 1700, ovalsang: 1500, gapthu: 2200, gapthula: 2200, ongkinh: 2200, ruybang: 2100 };
       var wait = reduced ? 50 : WAIT[o.style] || 250;
       setTimeout(function () {
         root.classList.add('open');

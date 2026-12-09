@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Trình chiếu màn hình LED – SOBA</title>
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Alex+Brush&family=Dancing+Script:wght@500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Playfair+Display:wght@500&family=Noto+Serif:wght@500&family=Be+Vietnam+Pro:wght@500;600&display=swap">
+  <link rel="stylesheet" href="/css/led.css?v=<%= assetVersion %>">
+</head>
+<body class="led-show">
+  <div id="led-show-stage"></div>
+  <div class="led-show-bar" id="led-show-bar">
+    <button type="button" data-act="prev" aria-label="Khung trước">‹</button>
+    <button type="button" data-act="pause">Tạm dừng</button>
+    <button type="button" data-act="next" aria-label="Khung tiếp">›</button>
+    <button type="button" data-act="full">⛶ Toàn màn hình</button>
+    <a href="/man-hinh-led" id="led-edit">Sửa</a>
+  </div>
+  <script src="/js/cv-render.js?v=<%= assetVersion %>" defer></script>
+  <script src="/js/led.js?v=<%= assetVersion %>" defer></script>
+  <script src="/js/led-show.js?v=<%= assetVersion %>" defer></script>
+</body>
+</html>

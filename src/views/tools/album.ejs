@@ -1,0 +1,87 @@
+<link rel="stylesheet" href="/css/album.css?v=<%= assetVersion %>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap">
+<div class="alb-page" id="alb-app">
+  <section class="alb-hero">
+    <div class="container">
+      <span class="alb-eyebrow">✦ Dùng thử ngay trên trình duyệt</span>
+      <h1>Thiết kế album cưới <em>trong 1 phút</em></h1>
+      <p>Chọn ảnh cưới, SOBA tự dàn trang thành album 25×35, 30×30 hoặc bài đăng mạng xã hội. Đổi bố cục từng trang, kéo thả đổi ảnh, thêm tên đôi và ngày cưới, lật xem như album thật rồi xuất ảnh JPG để gửi nhà in. <b>Ảnh xử lý ngay trên máy bạn, không tải lên máy chủ.</b></p>
+      <div class="alb-cta">
+        <button class="alb-btn primary" type="button" id="alb-pick">Chọn ảnh của bạn</button>
+        <button class="alb-btn" type="button" id="alb-sample">Thử bằng ảnh mẫu</button>
+      </div>
+      <p class="alb-small">JPG / PNG / WEBP · tối đa 80 ảnh · có thể kéo thả ảnh vào trang</p>
+      <input type="file" id="alb-file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+    </div>
+  </section>
+
+  <section class="alb-work" aria-label="Trình thiết kế album">
+    <div class="alb-bar">
+      <button class="alb-btn sm primary" type="button" id="alb-auto">✨ Tự dàn trang</button>
+      <button class="alb-btn sm" type="button" id="alb-pick2">＋ Thêm ảnh</button>
+      <span class="alb-count" id="alb-count"></span>
+      <span class="alb-sp"></span>
+      <button class="alb-btn sm" type="button" id="alb-play">📖 Lật xem</button>
+      <button class="alb-btn sm" type="button" id="alb-exp-view">Xuất ảnh xem</button>
+      <% if (printOk) { %><button class="alb-btn sm dark" type="button" id="alb-exp-print">Xuất file in 300dpi</button><% } else { %><a class="alb-btn sm dark alb-locked" id="alb-exp-print" data-locked="1" href="/nang-cap?goi=basic" title="Bản in 300dpi dành cho gói Basic trở lên">🔒 Xuất file in 300dpi <small>Basic</small></a><% } %>
+    </div>
+    <div class="alb-grid">
+      <aside class="alb-side">
+        <h3>Ảnh của bạn</h3>
+        <div class="alb-tray" id="alb-tray"></div>
+        <p class="alb-hint">Kéo ảnh thả vào ô trên trang. Ảnh có dấu ✓ đã được dùng.</p>
+      </aside>
+      <div class="alb-center">
+        <div class="alb-empty">
+          <b>Chưa có ảnh nào</b>
+          <span>Bấm “Chọn ảnh của bạn” hoặc “Thử bằng ảnh mẫu” ở trên để bắt đầu.</span>
+        </div>
+        <div class="alb-stage" id="alb-stage"></div>
+        <div class="alb-nav">
+          <button class="alb-btn sm" type="button" id="alb-prev" aria-label="Tờ trước">‹ Trước</button>
+          <button class="alb-btn sm ghost" type="button" id="alb-add">＋ Thêm tờ sau</button>
+          <button class="alb-btn sm ghost" type="button" id="alb-del">Xoá tờ này</button>
+          <button class="alb-btn sm" type="button" id="alb-next" aria-label="Tờ sau">Sau ›</button>
+        </div>
+        <div class="alb-strip" id="alb-strip"></div>
+      </div>
+      <aside class="alb-panel" id="alb-panel">
+        <h3>Album</h3>
+        <label class="alb-f"><span>Khổ album</span><select class="alb-in" id="alb-size"></select></label>
+        <div class="alb-row">
+          <label class="alb-f"><span>Số tờ</span><input class="alb-in" id="alb-sheets" type="number" min="4" max="30" value="10"></label>
+          <label class="alb-f"><span>Màu giấy</span><select class="alb-in" id="alb-theme"></select></label>
+        </div>
+        <label class="alb-f"><span>Lề trang</span><input class="alb-range" id="alb-margin" type="range" min="0" max="0.12" step="0.005" value="0.05"></label>
+        <label class="alb-f"><span>Khoảng cách giữa ảnh</span><input class="alb-range" id="alb-gap" type="range" min="0" max="0.04" step="0.002" value="0.012"></label>
+        <label class="alb-f"><span>Tên đôi (bìa, trang chữ)</span><input class="alb-in" id="alb-names" maxlength="60" value="Minh Anh & Thu Hà"></label>
+        <label class="alb-f"><span>Ngày cưới / dòng phụ</span><input class="alb-in" id="alb-date" maxlength="60" value="20 . 12 . 2026"></label>
+        <div id="alb-sel"></div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="alb-how">
+    <div class="container">
+      <div class="alb-steps">
+        <div><b>01</b><h3>Chọn ảnh</h3><p>Chọn tối đa 80 ảnh cưới. SOBA đọc ảnh ngay trên máy bạn, xếp theo thời gian chụp.</p></div>
+        <div><b>02</b><h3>Tự dàn trang</h3><p>Ảnh ngang vào ô ngang, ảnh dọc vào ô dọc; trang chữ mở đầu, ảnh tràn hai trang, lưới ảnh xen kẽ cho nhịp album thật.</p></div>
+        <div><b>03</b><h3>Chỉnh &amp; xuất</h3><p>Đổi bố cục, kéo đổi ảnh, căn khung, thêm chữ; lật xem rồi xuất JPG (bản xem hoặc bản in 300dpi đúng khổ cho gói Basic).</p></div>
+      </div>
+      <p class="alb-note">Mẹo: tải về bản in rồi gửi nhà in kèm khổ album. Ảnh xuất ra chưa có lề xén (bleed) – hỏi nhà in nếu cần thêm 3 mm mỗi cạnh. Đóng tab là mất bản thiết kế, nên xuất ảnh trước khi rời trang.</p>
+    </div>
+  </section>
+
+  <div class="alb-flip" id="alb-flip" hidden role="dialog" aria-modal="true" aria-label="Lật xem album">
+    <button class="alb-flip-x" type="button" id="alb-flip-close" aria-label="Đóng">×</button>
+    <div class="alb-flip-stage" id="alb-flip-stage"></div>
+    <div class="alb-flip-bar">
+      <button class="alb-btn sm" type="button" id="alb-flip-prev">‹ Lật lại</button>
+      <span id="alb-flip-cap"></span>
+      <button class="alb-btn sm" type="button" id="alb-flip-next">Lật tiếp ›</button>
+    </div>
+  </div>
+  <div class="alb-busy" id="alb-busy" hidden></div>
+  <div class="alb-toast" id="alb-toast" role="status" aria-live="polite"></div>
+</div>
+<script src="/js/album.js?v=<%= assetVersion %>" defer></script>

@@ -59,6 +59,9 @@ const SONGS = [
   { key: 'ordinary-wedding', name: 'Ordinary – Alex Warren (bản cưới)', file: 'ordinary-wedding.mp3' },
   { key: 'call-of-silence', name: 'Call of Silence (dàn nhạc cưới)', file: 'call-of-silence.mp3' },
   { key: 'sweet-dream', name: 'Sweet Dream (pop rock cover)', file: 'sweet-dream.mp3' },
+  // Thêm 09/12/2026 (chủ dự án thêm vào thư viện nhạc; Bến Đỗ Hạnh Phúc đã có sẵn ở trên)
+  { key: 'rest-of-my-life', name: 'Rest Of My Life – Keenan Te', file: 'rest-of-my-life.mp3' },
+  { key: 'mai-me', name: 'Mải Mê (First Dance) – UPRIZE', file: 'mai-me.mp3' },
 ].map((s) => ({ ...s, url: '/music/' + s.file }));
 const songUrl = (key) => (SONGS.find((s) => s.key === key) || {}).url || '';
 const musicUrl = (u) => {
@@ -106,6 +109,9 @@ const OPENERS = [
   { key: 'ovalsang', name: 'Khung bầu dục loé sáng – mở vòng tròn' },
   { key: 'gapthu', name: 'Thiệp gập dấu sáp – hai cánh mở như cửa sách' },
   { key: 'gapthula', name: 'Thiệp gập cành lá – dấu sáp, hai cánh mở' },
+  // 09/12/2026: ống kính máy ảnh (khung ngắm, chớp sáng, mở vòng tròn) · cửa vữa ngọc ruy băng (hai cánh trượt)
+  { key: 'ongkinh', name: 'Ống kính máy ảnh – chớp sáng mở thiệp' },
+  { key: 'ruybang', name: 'Cửa ngọc ruy băng – ảnh tròn, hai cánh trượt' },
 ];
 const OPENER_KEYS = OPENERS.map((o) => o.key);
 // spin: xoay liên tục (đĩa nhạc) – chạy khi nhạc đang phát
@@ -322,7 +328,7 @@ function docFontsUrl(doc) {
   if (doc.opener && doc.opener.style === 'thiepmoi') names.add('Cormorant Garamond');
   if (doc.opener && doc.opener.style === 'hyxua') names.add('Noto Serif');
   if (doc.opener && /^thanmoi/.test(doc.opener.style)) names.add('Cormorant Garamond').add('Noto Serif');
-  if (doc.opener && /^(cuaan|ovalsang|gapthu)/.test(doc.opener.style)) names.add('Cormorant Garamond').add('Noto Serif');
+  if (doc.opener && /^(cuaan|ovalsang|gapthu|ongkinh|ruybang)/.test(doc.opener.style)) names.add('Cormorant Garamond').add('Noto Serif');
   for (const s of doc.sections) for (const e of s.els) if (e.font) names.add(e.font);
   return fontsUrl([...names]);
 }

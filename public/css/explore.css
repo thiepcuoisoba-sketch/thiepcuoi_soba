@@ -427,3 +427,6 @@ body.explore { background: var(--bg); }
 .pr-gift-free { background: var(--pink-50); border-color: var(--pink-200); }
 .pr-gift-free b { color: var(--primary); }
 #plan-cuoi { scroll-margin-top: 90px; }
+/* 09/12/2026: menu thêm "Màn hình LED" + "Thiết kế album" (dài hơn "Tiện ích" / "Cẩm nang") – thu gọn để không tràn ngang */
+@media (max-width: 1440px) { .hw-head-in { gap: 18px; } .hw-nav { margin-left: 0; gap: 0; } .hw-nav a { padding: 9px 10px; font-size: 14.5px; } }
+@media (max-width: 1320px) { .hw-head-in { gap: 12px; } .hw-nav a { padding: 8px 8px; font-size: 14px; } .hw-nav a[href="/#cach-tao"] { display: none; } }

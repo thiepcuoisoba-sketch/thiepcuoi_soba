@@ -773,5 +773,6 @@ module.exports = function make(kit) {
     },
   ];
 
-  return { defs };
+  // lib: bộ h (a67–a70) dùng lại các trang thông tin / lịch / album trượt
+  return { defs, lib: { albumSlide, saveDateCal, dressRow, venue, quotePhoto, partyCard, schedule, lamEvents, infoCard, pola, rot } };
 };

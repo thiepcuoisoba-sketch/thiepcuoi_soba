@@ -94,6 +94,7 @@ function createApp() {
   app.use(require('./routes/billing'));
   app.use(require('./routes/plan'));
   app.use(require('./routes/vendors'));
+  app.use(require('./routes/tools'));
   app.use('/quan-tri', require('./routes/admin'));
 
   // 404

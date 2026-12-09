@@ -286,7 +286,7 @@ router.get('/robots.txt', (req, res) => {
 });
 
 router.get('/sitemap.xml', (req, res) => {
-  const urls = ['/', '/gioi-thieu', '/mau-thiep', '/bang-gia', '/tinh-nang', '/thiep-khach-hang', '/huong-dan', '/cam-nang', '/danh-sach-khach-moi', '/plan-cuoi', '/plan-cuoi/kim-lau', '/plan-cuoi/xem-tuoi', '/nha-cung-cap', '/cau-hoi-thuong-gap', '/lien-he']
+  const urls = ['/', '/gioi-thieu', '/mau-thiep', '/bang-gia', '/tinh-nang', '/thiep-khach-hang', '/huong-dan', '/cam-nang', '/danh-sach-khach-moi', '/plan-cuoi', '/plan-cuoi/kim-lau', '/plan-cuoi/xem-tuoi', '/man-hinh-led', '/thiet-ke-album', '/nha-cung-cap', '/cau-hoi-thuong-gap', '/lien-he']
     .concat(ARTICLES.map((a) => `/cam-nang/${a.slug}`));
   res
     .type('application/xml')

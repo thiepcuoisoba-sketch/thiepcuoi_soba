@@ -1,0 +1,136 @@
+<link rel="stylesheet" href="/css/led.css?v=<%= assetVersion %>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Alex+Brush&family=Dancing+Script:wght@500&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Playfair+Display:wght@500&family=Noto+Serif:wght@500&display=swap">
+<div class="led-page">
+  <section class="led-hero">
+    <div class="container">
+      <span class="eyebrow">✦ Phông nền sân khấu tiệc cưới</span>
+      <h1>Màn hình LED đám cưới<br><em>có tên hai bạn</em></h1>
+      <p>Phông nền chuyển động cho màn LED ở sảnh tiệc: sao băng, ngân hà, kim tuyến, lụa đỏ Song Hỷ… kèm tên cô dâu chú rể, ngày cưới và âm lịch, gia đình hai bên, lời nhắn. Xem trước ngay – mở đường dẫn là trình chiếu.</p>
+      <div class="led-cta">
+        <a class="led-btn primary" href="#tao-man-hinh">Tạo màn hình miễn phí →</a>
+        <a class="led-btn" href="#hieu-ung">Xem các phông nền</a>
+      </div>
+    </div>
+    <div class="led-rig" aria-label="Minh hoạ sân khấu: màn chính và hai cột LED đứng">
+      <div class="r-col" data-led-demo data-ratio="9:16" data-only="1"></div>
+      <div class="r-main" data-led-demo data-ratio="16:9"></div>
+      <div class="r-col" data-led-demo data-ratio="9:16" data-only="1"></div>
+    </div>
+    <p class="led-rig-cap">Màn chính 16:9 + hai cột LED đứng 9:16 hai bên sân khấu</p>
+  </section>
+
+  <section class="led-sec" id="tao-man-hinh">
+    <div class="container">
+      <span class="led-kick">TRÌNH TẠO MÀN HÌNH</span>
+      <h2>Điền thông tin – xem ngay trên màn hình</h2>
+      <p class="sub">Mọi thay đổi hiện tức thì bên phải. Nội dung lưu trên máy bạn và nằm trong đường dẫn trình chiếu, SOBA không lưu lên máy chủ.</p>
+
+      <div class="led-editor">
+        <form class="led-form" id="led-form" autocomplete="off">
+          <div class="led-panel" id="hieu-ung">
+            <h3>1. Phông nền chuyển động</h3>
+            <div class="led-fx-grid" id="led-fx-grid" role="group" aria-label="Chọn phông nền"></div>
+            <label class="led-f" style="margin-top:12px"><span>Mật độ hiệu ứng</span><input class="led-range" type="range" name="density" min="0" max="1" step="0.05"></label>
+            <label class="led-f"><span>Tốc độ chuyển động</span><input class="led-range" type="range" name="speed" min="0" max="1" step="0.05"></label>
+          </div>
+
+          <div class="led-panel">
+            <h3>2. Tên & ngày cưới</h3>
+            <label class="led-f"><span>Dòng tiêu đề</span><input class="led-in" name="title" maxlength="40"></label>
+            <div class="led-row">
+              <label class="led-f"><span>Chú rể</span><input class="led-in" name="g" maxlength="40"></label>
+              <label class="led-f"><span>Cô dâu</span><input class="led-in" name="b" maxlength="40"></label>
+            </div>
+            <div class="led-row">
+              <label class="led-f"><span>Ngày cưới</span><input class="led-in" type="date" name="date"></label>
+              <label class="led-f"><span>Giờ (không bắt buộc)</span><input class="led-in" type="time" name="time"></label>
+            </div>
+            <label class="led-f"><span>Âm lịch <small id="led-lunar-auto"></small></span><input class="led-in" name="lunar" maxlength="60" placeholder="Để trống để SOBA tự tính"></label>
+            <div class="led-row">
+              <label class="led-f"><span>Chữ lồng (2 chữ)</span><input class="led-in" name="mono" maxlength="4" placeholder="Tự lấy chữ đầu tên"></label>
+              <label class="led-f"><span>Kiểu chữ tên</span>
+                <select class="led-in" name="font">
+                  <option>Great Vibes</option><option>Alex Brush</option><option>Dancing Script</option><option>Cormorant Garamond</option><option>Playfair Display</option><option>Noto Serif</option>
+                </select>
+              </label>
+            </div>
+            <label class="led-f"><span>Địa điểm (không bắt buộc)</span><input class="led-in" name="venue" maxlength="80" placeholder="VD: Trung tâm Hội nghị White Palace"></label>
+          </div>
+
+          <div class="led-panel">
+            <h3>3. Gia đình & lời nhắn</h3>
+            <div class="led-row">
+              <label class="led-f"><span>Nhà trai</span><textarea class="led-in" name="pg" maxlength="120" rows="2"></textarea></label>
+              <label class="led-f"><span>Nhà gái</span><textarea class="led-in" name="pb" maxlength="120" rows="2"></textarea></label>
+            </div>
+            <label class="led-f"><span>Lời nhắn</span><textarea class="led-in" name="msg" maxlength="120" rows="2"></textarea></label>
+          </div>
+
+          <div class="led-panel">
+            <h3>4. Chạy slide & màu chữ</h3>
+            <label class="led-chk"><input type="checkbox" name="slides"> Chạy lần lượt các khung (bỏ chọn = giữ cố định khung tên đôi)</label>
+            <div style="padding-left:25px">
+              <label class="led-chk"><input type="checkbox" name="show.date"> Khung ngày cưới & âm lịch</label>
+              <label class="led-chk"><input type="checkbox" name="show.family"> Khung gia đình hai bên</label>
+              <label class="led-chk"><input type="checkbox" name="show.msg"> Khung lời nhắn</label>
+              <label class="led-f"><span>Mỗi khung hiện (giây): <b id="led-sec-v"></b></span><input class="led-range" type="range" name="sec" min="4" max="30" step="1"></label>
+            </div>
+            <div class="led-row">
+              <label class="led-f"><span>Màu chữ chính</span><input class="led-in" type="color" name="ink" style="height:42px;padding:4px"></label>
+              <label class="led-f"><span>Màu nhấn</span><input class="led-in" type="color" name="acc" style="height:42px;padding:4px"></label>
+            </div>
+            <button class="led-btn sm" type="button" id="led-reset-color">Dùng màu mặc định của phông nền</button>
+          </div>
+        </form>
+
+        <div class="led-preview-wrap">
+          <div class="led-preview" id="led-preview" data-r="16:9"></div>
+          <div class="led-pv-bar">
+            <div class="led-seg" id="led-ratio" role="group" aria-label="Tỉ lệ màn hình">
+              <button type="button" data-r="16:9">16:9<small>Màn tiêu chuẩn</small></button>
+              <button type="button" data-r="4:3">4:3<small>Màn chiếu</small></button>
+              <button type="button" data-r="9:16">9:16<small>Cột đứng</small></button>
+              <button type="button" data-r="3:4">3:4<small>Màn đứng thấp</small></button>
+            </div>
+            <button class="led-btn sm" type="button" id="led-next">Khung tiếp ›</button>
+          </div>
+          <div class="led-actions">
+            <a class="led-btn primary" id="led-play" href="/man-hinh-led/trinh-chieu" target="_blank" rel="noopener">▶ Trình chiếu toàn màn hình</a>
+            <button class="led-btn" type="button" id="led-copy">Sao chép đường dẫn</button>
+            <a class="led-btn" id="led-play-col" href="/man-hinh-led/trinh-chieu" target="_blank" rel="noopener">Link cột đứng 9:16</a>
+          </div>
+          <div class="led-link"><input class="led-in" id="led-url" readonly aria-label="Đường dẫn trình chiếu"></div>
+          <p class="led-note">Gửi đường dẫn cho kỹ thuật viên nhà hàng hoặc tự mở trên máy tính nối màn LED, bấm <b>Toàn màn hình</b> (phím F). Phím ← → chuyển khung, phím cách tạm dừng. Cột đứng hai bên sân khấu dùng link 9:16 (chỉ hiện chữ lồng + ngày cưới).</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="led-sec">
+    <div class="container">
+      <span class="led-kick">CÁCH LÀM</span>
+      <h2>Ba bước, vài phút</h2>
+      <div class="led-steps" style="margin-top:24px">
+        <div><b>01</b><h3>Chọn phông nền</h3><p>Sao băng, ngân hà, kim tuyến, lụa đỏ Song Hỷ, lụa trắng hay hoa đào rơi – chỉnh mật độ và tốc độ cho hợp sảnh tiệc.</p></div>
+        <div><b>02</b><h3>Điền thông tin</h3><p>Tên đôi, ngày cưới (âm lịch tự tính), gia đình hai bên, lời nhắn; chọn kiểu chữ và màu chữ.</p></div>
+        <div><b>03</b><h3>Trình chiếu</h3><p>Mở đường dẫn trên máy nối màn LED, bấm toàn màn hình. Không cần cài phần mềm, không cần mạng nhanh.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="led-sec led-faq">
+    <div class="container container-sm">
+      <span class="led-kick">HỎI ĐÁP</span>
+      <h2 style="margin-bottom:20px">Câu hỏi thường gặp</h2>
+      <details><summary>Màn hình LED đám cưới dùng để làm gì?</summary><p>Màn LED phía sau sân khấu tiệc cưới thường chiếu phông nền có tên cô dâu chú rể và ngày cưới. Với SOBA bạn tự tạo phông nền chuyển động thay vì đặt thiết kế riêng hay dùng ảnh tĩnh.</p></details>
+      <details><summary>Cần chuẩn bị gì để trình chiếu?</summary><p>Một máy tính (hoặc TV thông minh có trình duyệt) nối với màn LED. Mở đường dẫn trình chiếu bằng Chrome/Edge, bấm Toàn màn hình. Hiệu ứng vẽ trực tiếp trên máy nên chạy mượt cả khi mạng yếu (chỉ cần tải trang một lần).</p></details>
+      <details><summary>Màn LED của nhà hàng không phải 16:9 thì sao?</summary><p>Chọn tỉ lệ gần nhất (16:9, 4:3, 9:16 hoặc 3:4). Màn hình trình chiếu tự canh giữa và giữ đúng tỉ lệ, phần dư là nền đen nên không bị méo chữ.</p></details>
+      <details><summary>Có mất phí không?</summary><p>Hiện tại tạo và trình chiếu màn hình LED trên SOBA là miễn phí.</p></details>
+      <div style="text-align:center;margin-top:26px"><a class="led-btn primary" href="/mau-thiep">Tạo luôn thiệp cưới online cùng bộ →</a></div>
+    </div>
+  </section>
+</div>
+<div class="led-toast" id="led-toast" role="status" aria-live="polite"></div>
+<script src="/js/cv-render.js?v=<%= assetVersion %>" defer></script>
+<script src="/js/led.js?v=<%= assetVersion %>" defer></script>
+<script src="/js/led-editor.js?v=<%= assetVersion %>" defer></script>

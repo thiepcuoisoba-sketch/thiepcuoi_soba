@@ -777,7 +777,7 @@ body.cv-playing .cv-anim-spin > * { animation-play-state: running; }
 @property --cvo-r { syntax: '<percentage>'; inherits: false; initial-value: 0%; }
 .cvo-burst { position: absolute; left: 50%; top: 50%; z-index: 6; pointer-events: none; font-style: normal; color: #f6d79a; text-shadow: 0 0 8px rgba(255,214,140,.8); }
 .cvo.iris { --cvo-r: 102%; transition: --cvo-r 1.6s cubic-bezier(.62,0,.22,1), opacity .6s ease 1.2s; opacity: 0; }
-.cvo-phongbi, .cvo-ovalsang { -webkit-mask: radial-gradient(circle farthest-corner at 50% 46%, transparent calc(var(--cvo-r) - 1%), #000 var(--cvo-r)); mask: radial-gradient(circle farthest-corner at 50% 46%, transparent calc(var(--cvo-r) - 1%), #000 var(--cvo-r)); }
+.cvo-phongbi, .cvo-ovalsang, .cvo-ongkinh { -webkit-mask: radial-gradient(circle farthest-corner at 50% 46%, transparent calc(var(--cvo-r) - 1%), #000 var(--cvo-r)); mask: radial-gradient(circle farthest-corner at 50% 46%, transparent calc(var(--cvo-r) - 1%), #000 var(--cvo-r)); }
 /* Chữ hiện lần lượt khi màn mở xuất hiện */
 @keyframes cvoRise { from { opacity: 0; translate: 0 26px; filter: blur(5px); } }
 @keyframes cvoPulse { 50% { scale: 1.06; } }
@@ -1013,3 +1013,86 @@ body.cv-playing .cv-anim-spin > * { animation-play-state: running; }
 .cvo-gapthula .cvo-gt-seal { animation: cvoSealDrop 1.1s cubic-bezier(.3,1.5,.5,1) .7s both, cvoSealBlue 3s ease-in-out 2s infinite !important; }
 @keyframes cvoSealBlue { 50% { filter: drop-shadow(0 0 14px rgba(170,200,235,.75)); } }
 .cvo-gapthula.opening .cvo-gt-seal { animation: none !important; }
+
+/* ===== ongkinh (09/12/2026 – Thước Phim Lá Xanh): khung ngắm máy ảnh trên ảnh mờ → lấy nét → chớp sáng → mở vòng tròn ===== */
+.cvo-ongkinh { background: #141513; color: #fff; }
+.cvo-ok-bg { position: absolute; inset: -4%; overflow: hidden; }
+.cvo-ok-bg img { width: 100%; height: 100%; object-fit: cover; filter: blur(9px) brightness(.62) saturate(.9); scale: 1.08; transition: filter 1s cubic-bezier(.3,.7,.2,1), scale 1.6s cubic-bezier(.3,.7,.2,1); animation: cvoOkBreath 7s ease-in-out infinite alternate; }
+@keyframes cvoOkBreath { to { scale: 1.14; } }
+.cvo-ok-bg::after { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, transparent 35%, rgba(0,0,0,.55)); }
+.cvo-ok-vf { position: absolute; inset: max(22px, 4vh) max(18px, 5vw); pointer-events: none; font: 500 10.5px/1 'Be Vietnam Pro', sans-serif; letter-spacing: .14em; color: rgba(255,255,255,.82); animation: cvoFadeIn 1.2s ease .2s both; }
+@keyframes cvoFadeIn { from { opacity: 0; } }
+.cvo-ok-c { position: absolute; width: 30px; height: 30px; border: 0 solid rgba(255,255,255,.9); }
+.cvo-ok-c.tl { left: 0; top: 0; border-width: 1.5px 0 0 1.5px; } .cvo-ok-c.tr { right: 0; top: 0; border-width: 1.5px 1.5px 0 0; }
+.cvo-ok-c.bl { left: 0; bottom: 0; border-width: 0 0 1.5px 1.5px; } .cvo-ok-c.br { right: 0; bottom: 0; border-width: 0 1.5px 1.5px 0; }
+.cvo-ok-top, .cvo-ok-bot { position: absolute; left: 42px; right: 42px; display: flex; justify-content: space-between; align-items: center; }
+.cvo-ok-top { top: 10px; } .cvo-ok-bot { bottom: 10px; }
+.cvo-ok-rec::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 7px; border-radius: 50%; background: #ff4a3d; vertical-align: 0; animation: cvoHintBlink 1.2s steps(2) infinite; }
+.cvo-ok-stamp { font: 600 15px/1 'Be Vietnam Pro', sans-serif; letter-spacing: .12em; color: #ffa63d; text-shadow: 0 0 6px rgba(255,140,40,.7); }
+.cvo-ok-focus { position: absolute; left: 58%; top: 24%; width: 64px; height: 64px; translate: -50% -50%; border: 1px solid rgba(255,255,255,.55); }
+.cvo-ok-focus::before, .cvo-ok-focus::after { content: ''; position: absolute; left: 50%; top: 50%; background: rgba(255,255,255,.7); }
+.cvo-ok-focus::before { width: 12px; height: 1px; translate: -50% 0; } .cvo-ok-focus::after { width: 1px; height: 12px; translate: 0 -50%; }
+.cvo-ok-txt { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 30px; text-shadow: 0 2px 14px rgba(0,0,0,.45); transition: opacity .5s ease, translate .6s ease; }
+.cvo-ok-txt > * { animation: cvoRise 1.3s cubic-bezier(.2,.8,.2,1) both; }
+.cvo-ok-txt > :nth-child(2) { animation-delay: .25s; } .cvo-ok-txt > :nth-child(3) { animation-delay: .4s; } .cvo-ok-txt > :nth-child(4) { animation-delay: .55s; } .cvo-ok-txt > :nth-child(5) { animation-delay: .9s; }
+.cvo-ok-pre { font: 500 11px/1 'Be Vietnam Pro', sans-serif; letter-spacing: .42em; padding-left: .42em; text-transform: uppercase; opacity: .85; margin-bottom: clamp(10px, 2.4vh, 22px); }
+.cvo-ok-name { font-family: var(--cvo-font); font-size: clamp(40px, 7.2vh, 60px); line-height: 1.12; }
+.cvo-ok-and { font: italic 400 clamp(20px, 3.2vh, 28px)/1 'Cormorant Garamond', serif; color: color-mix(in srgb, var(--cvo-c) 55%, #fff); }
+.cvo-ok-to { margin-top: clamp(16px, 3.4vh, 30px); }
+.cvo-ok-to span { display: block; font: 500 11px/1 'Be Vietnam Pro', sans-serif; letter-spacing: .3em; text-transform: uppercase; opacity: .75; }
+.cvo-ok-to b { display: block; margin-top: 6px; font: italic 500 clamp(22px, 3.6vh, 28px)/1.2 'Cormorant Garamond', serif; }
+.cvo-ok-shutter { position: absolute; z-index: 2; left: 50%; bottom: max(58px, 9vh); translate: -50% 0; display: flex; flex-direction: column; align-items: center; gap: 10px; animation: cvoRise 1.2s ease 1.2s both; }
+.cvo-ok-shutter i { width: 58px; height: 58px; border-radius: 50%; border: 2px solid rgba(255,255,255,.9); background: radial-gradient(circle, #fff 0 19px, transparent 20px); box-shadow: 0 0 0 0 rgba(255,255,255,.5); animation: cvoOkPulse 2.2s ease-out 2s infinite; }
+@keyframes cvoOkPulse { 0% { box-shadow: 0 0 0 0 rgba(255,255,255,.45); } 100% { box-shadow: 0 0 0 18px rgba(255,255,255,0); } }
+.cvo-ok-shutter span { font: 500 10.5px/1 'Be Vietnam Pro', sans-serif; letter-spacing: .26em; text-transform: uppercase; opacity: .85; }
+.cvo-ok-flash { position: absolute; inset: 0; z-index: 5; background: #fff; opacity: 0; pointer-events: none; }
+.cvo-ongkinh.opening .cvo-ok-bg img { filter: blur(0) brightness(1) saturate(1); scale: 1; animation: none; }
+.cvo-ongkinh.opening .cvo-ok-txt, .cvo-ongkinh.opening .cvo-ok-shutter { opacity: 0; translate: 0 -10px; transition: opacity .45s ease, translate .6s ease; animation: none; }
+.cvo-ongkinh.opening .cvo-ok-shutter { translate: -50% 10px; }
+.cvo-ongkinh.opening .cvo-ok-focus { border-color: #8bff9a; transition: border-color .2s ease .55s, scale .35s ease .5s; scale: .8; }
+.cvo-ongkinh.opening .cvo-ok-flash { animation: cvoOkFlash .75s ease-out .75s both; }
+@keyframes cvoOkFlash { 0% { opacity: 0; } 18% { opacity: .95; } 100% { opacity: 0; } }
+.cvo-ongkinh.opening .cvo-ok-vf { opacity: 0; transition: opacity .4s ease .9s; }
+
+/* ===== ruybang (09/12/2026 – Vườn Ngọc Ruy Băng): cửa vữa ngọc, khung chỉ vàng đôi, ruy băng ngang + ảnh tròn, hai cánh trượt ===== */
+.cvo-ruybang { --m: min(150px, 20vh); background: transparent; color: #fff; }
+.cvo-rb-door { position: absolute; top: 0; bottom: 0; width: 50%; overflow: hidden; z-index: 1; transition: transform 1.7s cubic-bezier(.7,0,.2,1) .4s; }
+.cvo-rb-door.l { left: 0; } .cvo-rb-door.r { right: 0; }
+.cvo-rb-door::after { content: ''; position: absolute; top: 0; bottom: 0; width: 26px; pointer-events: none; z-index: 4; }
+.cvo-rb-door.l::after { right: 0; background: linear-gradient(to left, rgba(0,0,0,.22), transparent); }
+.cvo-rb-door.r::after { left: 0; background: linear-gradient(to right, rgba(0,0,0,.16), rgba(255,255,255,.18) 1px, transparent 3px); }
+.cvo-rb-in { position: absolute; top: 0; bottom: 0; width: 200%; background: url('/img/nen/ngoc-vua.svg') center / cover, var(--cvo-paper); }
+.cvo-rb-door.l .cvo-rb-in { left: 0; } .cvo-rb-door.r .cvo-rb-in { right: 0; }
+.cvo-rb-in::before, .cvo-rb-in::after { content: ''; position: absolute; pointer-events: none; border: 1px solid rgba(226,196,130,.7); }
+.cvo-rb-in::before { inset: 14px; } .cvo-rb-in::after { inset: 20px; border-color: rgba(226,196,130,.35); }
+.cvo-rb-rose { position: absolute; width: min(46%, 220px); opacity: .55; animation: cvoFadeIn 2s ease .3s both; }
+.cvo-rb-rose.tl { left: -4%; top: -3%; rotate: 160deg; } .cvo-rb-rose.br { right: -4%; bottom: -3%; rotate: -20deg; }
+.cvo-rb-top, .cvo-rb-bot { position: absolute; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; text-align: center; padding: 0 40px; }
+.cvo-rb-top { bottom: calc(50% + var(--m) / 2 + clamp(18px, 4vh, 40px)); }
+.cvo-rb-bot { top: calc(50% + var(--m) / 2 + clamp(18px, 4vh, 40px)); }
+.cvo-rb-top > *, .cvo-rb-bot > * { animation: cvoRise 1.3s cubic-bezier(.2,.8,.2,1) both; }
+.cvo-rb-top > :nth-child(2) { animation-delay: .2s; } .cvo-rb-top > :nth-child(3) { animation-delay: 1.1s; }
+.cvo-rb-bot > :nth-child(1) { animation-delay: .6s; } .cvo-rb-bot > :nth-child(2) { animation-delay: .75s; } .cvo-rb-bot > :nth-child(3) { animation-delay: .95s; }
+.cvo-rb-pre { font: 500 12px/1 'Cormorant Garamond', 'Noto Serif', serif; letter-spacing: .42em; padding-left: .42em; text-transform: uppercase; color: #f1e2bd; }
+.cvo-rb-name { margin-top: clamp(8px, 1.8vh, 16px); font-family: var(--cvo-font); font-size: clamp(34px, 6vh, 50px); line-height: 1.15; color: #fff8e8; text-shadow: 0 0 18px rgba(255,236,190,.55), 0 2px 6px rgba(0,0,0,.25); }
+.cvo-rb-hint { margin-top: 12px; font: italic 500 14px/1.3 'Cormorant Garamond', 'Noto Serif', serif; color: #e9dcc0; }
+.cvo-rb-hint { animation: cvoRise 1.3s cubic-bezier(.2,.8,.2,1) 1.1s both, cvoHintBlink 2.4s ease-in-out 2.6s infinite !important; }
+.cvo-rb-band { position: absolute; left: 0; right: 0; top: 50%; height: 30px; translate: 0 -50%; background: linear-gradient(to bottom, color-mix(in srgb, var(--cvo-c) 78%, #fff) 0 2px, var(--cvo-c) 2px calc(100% - 2px), color-mix(in srgb, var(--cvo-c) 70%, #000) calc(100% - 2px)); box-shadow: 0 4px 10px rgba(0,0,0,.25); animation: cvoRbBand 1.4s cubic-bezier(.3,.8,.2,1) .2s both; }
+.cvo-rb-band::before { content: ''; position: absolute; left: 0; right: 0; top: 6px; bottom: 6px; border-top: 1px dashed rgba(246,224,170,.8); border-bottom: 1px dashed rgba(246,224,170,.8); }
+@keyframes cvoRbBand { from { clip-path: inset(0 50% 0 50%); } to { clip-path: inset(0 0 0 0); } }
+.cvo-rb-medal { position: absolute; left: 50%; top: 50%; width: var(--m); height: var(--m); translate: -50% -50%; border-radius: 50%; padding: 9px; background: radial-gradient(circle, var(--cvo-c) 60%, color-mix(in srgb, var(--cvo-c) 70%, #000)); box-shadow: 0 0 0 3px #e9cf8f, 0 0 0 5px color-mix(in srgb, var(--cvo-c) 60%, #000), 0 0 0 6px #e9cf8f, 0 12px 28px rgba(0,0,0,.35); animation: cvoRbMedal 1.2s cubic-bezier(.3,1.4,.5,1) .55s both, cvoRbGlow 3.2s ease-in-out 2.2s infinite; }
+.cvo-rb-medal img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; border: 2px solid #f3dfa6; }
+@keyframes cvoRbMedal { from { scale: .4; opacity: 0; } }
+@keyframes cvoRbGlow { 50% { filter: drop-shadow(0 0 16px rgba(255,226,160,.7)); } }
+.cvo-rb-btn { display: inline-block; margin-top: clamp(12px, 2.6vh, 22px); padding: 11px 30px; border-radius: 3px; font: 600 12px/1 'Be Vietnam Pro', sans-serif; letter-spacing: .3em; text-transform: uppercase; color: #3b2d14; background: linear-gradient(135deg, #f3dfa6, #c9a45a 55%, #e8cf8e); box-shadow: 0 6px 16px rgba(0,0,0,.25); }
+.cvo-rb-sub { font: 500 13px/1 'Cormorant Garamond', 'Noto Serif', serif; letter-spacing: .26em; text-transform: uppercase; color: #eadcc0; }
+.cvo-rb-to { margin-top: 8px; font: 600 clamp(22px, 3.6vh, 28px)/1.2 'Cormorant Garamond', 'Noto Serif', serif; color: #fff; }
+.cvo-ruybang.opening .cvo-rb-top, .cvo-ruybang.opening .cvo-rb-bot, .cvo-ruybang.opening .cvo-rb-rose { opacity: 0; transition: opacity .45s ease; }
+.cvo-ruybang.opening .cvo-rb-top > *, .cvo-ruybang.opening .cvo-rb-hint, .cvo-ruybang.opening .cvo-rb-medal { animation: none !important; }
+.cvo-ruybang.opening .cvo-rb-medal { scale: 1.07; transition: scale .4s cubic-bezier(.3,1.6,.5,1); }
+.cvo-ruybang.opening .cvo-rb-door.l { transform: translateX(-101%); }
+.cvo-ruybang.opening .cvo-rb-door.r { transform: translateX(101%); }
+@media (prefers-reduced-motion: reduce) {
+  .cvo-rb-door { transition-duration: .01s; transition-delay: 0s; }
+  .cvo-ok-bg img, .cvo-ok-txt > *, .cvo-ok-shutter, .cvo-ok-shutter i, .cvo-ok-vf, .cvo-ok-flash, .cvo-rb-top > *, .cvo-rb-bot > *, .cvo-rb-band, .cvo-rb-medal, .cvo-rb-rose, .cvo-rb-hint { animation: none !important; }
+}

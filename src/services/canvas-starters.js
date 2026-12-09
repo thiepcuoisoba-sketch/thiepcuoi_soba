@@ -1222,6 +1222,9 @@ DEFS.push(...SET_F.defs);
 // Bộ mẫu thứ bảy (a61–a66, 08/12/2026): học bố cục chungdoi.com / ziulove.com; kiểu mở thanmoi / thanmoihy, album trượt ngang
 const SET_G = require('./canvas-starters-g')({ T, I, S, G, sec, W, ...DEFS_B.lib, E: SET_E.lib });
 DEFS.push(...SET_G.defs);
+// Bộ mẫu thứ tám (a67–a70, 09/12/2026): phim / photobooth, hoa hồng nét mực, tạp chí khói xám, vườn ngọc ruy băng; kiểu mở ongkinh / ruybang
+const SET_H = require('./canvas-starters-h')({ T, I, S, G, sec, W, ...DEFS_B.lib, E: SET_E.lib, G7: SET_G.lib });
+DEFS.push(...SET_H.defs);
 
 function futureDate() {
   const d = new Date();
